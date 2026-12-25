@@ -209,10 +209,7 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
 #dayList .meter { grid-column: span 2; height: 8px; } #dayList .meter b { background: #4fae5b; }
 #matchGo { margin-right: 13px; margin-bottom: 10px; }
 
-#bedOut, #albOut { margin-left: auto; font-size: 14px; white-space: nowrap; }
-#bedList { margin: 0; padding: 3px; list-style: none; display: grid; gap: 12px; } #garden .rows { gap: 14px; } #garden .rows > .hint { margin: 0; }
-#bedList li { display: grid; grid-template-columns: 60px 1fr auto; gap: 11px; align-items: center; background: #fff; box-shadow: 0 0 0 3px var(--ink); padding-right: 9px; min-height: 54px; } #bedList li.done { background: #c3ec86; }
-#bedList canvas { width: 60px; image-rendering: pixelated; display: block; } #bedList b, #bedList small { display: block; } #bedList small { font-weight: 400; font-size: 12px; margin-top: 2px; } #bedList .meter { height: 6px; margin: 7px 3px 4px; } #bedList .meter b { background: #4fae5b; } #bedList .go { padding: 9px 8px; font-size: 12px; }
+#albOut { margin-left: auto; font-size: 14px; white-space: nowrap; }
 #albGrid { display: grid; gap: 14px; } #albGrid[hidden] { display: none; } #albGrid .hint { margin: 0; } #albSnap, #albGo { justify-self: start; }
 #albList img { width: 100%; image-rendering: pixelated; display: block; margin-bottom: 4px; } #albList button { align-content: start; } #albList button small { text-decoration: none; }
 #albImg { width: calc(100% - 6px); margin: 3px 3px 14px; image-rendering: pixelated; display: block; box-shadow: 0 0 0 3px var(--ink); } #albName { margin-bottom: 0; overflow-wrap: anywhere; } #albDate { margin: 4px 0 14px; }

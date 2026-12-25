@@ -6,12 +6,12 @@ paint('bulk', 9, 11, 'Db 4 6 4|Yb 4 0 8 5 1 5|EB 4 6 2 3|Rw 2 5 1 3');
 paint('cup', 13, 13, 'Ry 2 0 9 6|Ry 3 6 7 2|Ry 0 1 2 1|Ry 0 2 1 3|Ry 1 5 1 1|Ry 11 1 2 1|Ry 12 2 1 3|Ry 11 5 1 1|Ry 6 8 1 2|Rn 3 10 7 2|Rw 3 1 1 4|Ro 9 1 1 6');
 const ACH_PAY = 10, MEDAL_PAY = [0, 10, 15, 25];
 function ecoFrom(s) {
-  const n = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0, e = { earn: 0, spent: 0, own: [], set: {}, pals: {}, cups: 0, day: null, fed: 0, puz: '', puzN: 0, gift: '', bed: [null, null, null], crops: 0, kit: [], tricks: [] };
+  const n = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0, e = { earn: 0, spent: 0, own: [], set: {}, pals: {}, cups: 0, day: null, fed: 0, puz: '', puzN: 0, gift: '', kit: [], tricks: [] };
   if (!s || typeof s !== 'object') return e;
   e.earn = n(s.earn); e.spent = n(s.spent); e.cups = n(s.cups); e.own = (Array.isArray(s.own) ? s.own : []).filter(id => DECOR[id]);
   for (const k in SLOTS) if (e.own.includes((s.set || {})[k])) e.set[k] = s.set[k];
   for (const k in PALS2) { const p = (s.pals || {})[k]; if (p) e.pals[k] = { love: n(p.love), want: Number.isInteger(p.want) && PALS2[k].ask[p.want] ? p.want : null, bad: n(p.bad), i: n(p.i) }; }
-  e.kit = (Array.isArray(s.kit) ? s.kit : []).filter(id => PAID[id]); e.tricks = (Array.isArray(s.tricks) ? s.tricks : []).filter(id => TRICKS[id]); e.fed = n(s.fed); e.crops = n(s.crops); e.bed = bedFrom(s.bed); e.puzN = n(s.puzN); for (const k of ['puz', 'gift']) if (typeof s[k] === 'string') e[k] = s[k].slice(0, 10); e.day = dayFrom(s.day); return e;
+  e.kit = (Array.isArray(s.kit) ? s.kit : []).filter(id => PAID[id]); e.tricks = (Array.isArray(s.tricks) ? s.tricks : []).filter(id => TRICKS[id]); e.fed = n(s.fed); e.puzN = n(s.puzN); for (const k of ['puz', 'gift']) if (typeof s[k] === 'string') e[k] = s[k].slice(0, 10); e.day = dayFrom(s.day); return e;
 }
 const bulks = () => Math.max(0, gotAch.size * ACH_PAY + mem.eco.earn - mem.eco.spent);
 const bulkWord = n => { const a = n % 100, b = n % 10; return a > 10 && a < 20 || b === 0 || b > 4 ? 'бульков' : b === 1 ? 'бульк' : 'булька'; };
@@ -24,6 +24,11 @@ const gamePay = (id, s, was, m) => { dayDid('game'); let n = Math.round(10 * Mat
 
 /* ── Обстановка ── */
 const SLOTS = { wall: 'Обои', floor: 'Пол', pouf: 'Пуфик', lamp: 'Абажур', rug: 'Коврик', pic: 'Картина', sill: 'Подоконник', hang: 'Под потолком', corner: 'Угол' };
+/* Грядки больше нет: за посаженное и за её достижения бульки возвращаются один раз */
+function dropGarden(s) {
+  const cost = { radish: 5, sun: 10, melon: 15, cookie: 20, bulk: 30 }, gone = k => /^feat:(sow|pour|crop10|crop:.+|fun:grow)$/.test(k);
+  for (const p of [].concat(s.eco.bed)) if (p && cost[p.k]) mem.eco.earn += cost[p.k]; mem.eco.earn += (s.tricks || []).filter(gone).length * ACH_PAY; s.tricks = (s.tricks || []).filter(k => !gone(k));
+}
 const spotOf = k => PLACE_OF[k] ? outAt(k) : ({ wall: [W * .5, FLOOR - 40], floor: [W * .5, FLOOR + 6], pouf: [plats[0].x0 + 21, FLOOR - 6], lamp: [room.lampX - 6, FLOOR - 50], rug: [W * .5, FLOOR], pic: [(plats[1].x0 + plats[1].x1) / 2, plats[1].y - room.win.y > 50 ? room.win.y + 20 : Math.min(FLOOR - 92, room.win.y - 24)], sill: [room.win.x + 22, room.win.y + room.win.h - 3], hang: [W * .5, room.win.y + 5], corner: [room.lampX - 27, FLOOR - 18] })[k];
 const wallGrid = (r, dx, dy, f) => { for (let j = 0; j * dy < FLOOR; j++) for (let i = 0; i * dx < W + dx; i++) f(i * dx + j % 2 * dx / 2, FLOOR - 16 - j * dy, i, j); };
 const skirt = (r, a, b) => { r(a, 0, FLOOR - 6, W, 5); r(b, 0, FLOOR - 7, W, 1); r(b, 0, FLOOR - 1, W, 1); };
@@ -71,7 +76,7 @@ const DECOR = {
   s_cactus: { slot: 'sill', name: 'Кактус Гена', cost: 40, say: 'Гена колючий, но слушает', paint(r, X, Y) { box(r, X + 8, Y - 1, 7, 5, '#c0563f'); box(r, X + 9, Y - 10, 5, 8, '#4fae5b'); r('#4fae5b', X + 15, Y - 8, 2, 3); r('#ffa0c0', X + 10, Y - 12, 3, 2); r('#c3ec86', X + 10, Y - 8, 1, 5); } },
   s_candle: { slot: 'sill', name: 'Свечки', cost: 60, say: 'не дуй. пожалуйста', paint(r, X, Y) { for (const [a, h] of [[-14, 7], [-9, 4], [9, 6]]) box(r, X + a, Y + 4 - h, 3, h, '#fff2dd'); }, live(X, Y) { for (const [a, h] of [[-14, 7], [-9, 4], [9, 6]]) { rect('#ff8a3c', X + a, Y - h, 3, 3); rect('#ffd24a', X + a + 1, Y - h - (Math.sin(time * 9 + a) > 0 ? 2 : 1), 1, 4); } } },
   s_cat: { slot: 'sill', name: 'Кот, который машет', cost: 120, say: 'он всем машет. и мне машет', paint(r, X, Y) { box(r, X + 6, Y - 5, 9, 9, '#ffffff'); box(r, X + 6, Y - 11, 9, 7, '#ffffff'); r('#3a1c33', X + 6, Y - 13, 2, 2); r('#3a1c33', X + 13, Y - 13, 2, 2); r('#2b1024', X + 8, Y - 9, 1, 2); r('#2b1024', X + 12, Y - 9, 1, 2); r('#e8434f', X + 6, Y - 5, 9, 1); r('#ffd24a', X + 10, Y - 4, 2, 2); }, live(X, Y) { const u = Math.sin(time * 4) > 0 ? 0 : 3; rect('#3a1c33', X + 15, Y - 12 + u, 4, 6); rect('#ffffff', X + 16, Y - 11 + u, 2, 5); } },
-  g_hog: { slot: 'sill', name: 'Грибная грядка', gift: 'yard', say: 'Фыр сказал: поливать и хвалить', paint(r, X, Y) { box(r, X - 17, Y, 34, 4, '#7a4630'); for (const [a, h, c] of [[-13, 6, '#e8434f'], [-5, 4, '#d9975a'], [3, 7, '#e8434f'], [11, 5, '#8a5bd0']]) { r('#f3dfb4', X + a + 1, Y - h, 2, h); r('#3a1c33', X + a - 2, Y - h - 3, 8, 4); r(c, X + a - 1, Y - h - 2, 6, 2); r('#ffffff', X + a, Y - h - 2, 1, 1); } } },
+  g_hog: { slot: 'sill', name: 'Грибы в ящике', gift: 'yard', say: 'Фыр сказал: поливать и хвалить', paint(r, X, Y) { box(r, X - 17, Y, 34, 4, '#7a4630'); for (const [a, h, c] of [[-13, 6, '#e8434f'], [-5, 4, '#d9975a'], [3, 7, '#e8434f'], [11, 5, '#8a5bd0']]) { r('#f3dfb4', X + a + 1, Y - h, 2, h); r('#3a1c33', X + a - 2, Y - h - 3, 8, 4); r(c, X + a - 1, Y - h - 2, 6, 2); r('#ffffff', X + a, Y - h - 2, 1, 1); } } },
   s_cup: { slot: 'sill', name: 'Кубок чемпиона', gift: 'cup', say: 'протёр кубок. собой', paint(r, X, Y) { box(r, X - 4, Y - 11, 9, 7, '#ffd24a'); r('#fff2a8', X - 3, Y - 10, 1, 5); r('#3a1c33', X - 7, Y - 10, 3, 4); r('#3a1c33', X + 5, Y - 10, 3, 4); r('#d99a1c', X, Y - 4, 1, 4); box(r, X - 3, Y + 1, 7, 3, '#9b5a35'); }, live(X, Y) { if (time % 3 < .3) { rect('#ffffff', X + 2, Y - 10, 3, 1); rect('#ffffff', X + 3, Y - 11, 1, 3); } } },
   /* под потолком */
   h_flags: { slot: 'hang', name: 'Флажки', cost: 50, say: 'праздник без повода', paint(r, X, Y) { const n = Math.ceil(W / 12); for (let i = 0; i <= W; i++) r('#3a1c33', i, Y - 5 + Math.sin(i / W * Math.PI * 3) ** 2 * 4, 1, 1); for (let i = 0; i < n; i++) { const q = 5 + i * 12, y = Y - 4 + Math.sin(q / W * Math.PI * 3) ** 2 * 4; for (let k = 0; k < 6; k++) r(rainbow[i % 6], q - 3 + k / 2, y + k, 6 - k, 1); } } },

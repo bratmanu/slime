@@ -239,7 +239,7 @@ function draw() {
   const key = holiday() + mdNow() + room.place + sky + room.lamp; if (key !== bgKey) { bgKey = key; paintRoom(sky); } 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (room.shake) ctx.translate(Math.round(rand(-3, 3) * room.shake), Math.round(rand(-3, 3) * room.shake));
-  ctx.drawImage(bg, 0, 0); if (PLACES[room.place].live) PLACES[room.place].live(sky); liveHoliday(); drawBeds();
+  ctx.drawImage(bg, 0, 0); if (PLACES[room.place].live) PLACES[room.place].live(sky); liveHoliday();
   }
   room.lamp = lamp;
   for (const p of props) if (p.back) p.draw(p);

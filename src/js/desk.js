@@ -3,7 +3,7 @@
    mini: маленькое окошко поверх других окон, его умеет Chrome на компьютере */
 const host = window.webkit?.messageHandlers?.slime ? m => window.webkit.messageHandlers.slime.postMessage(m) : window.SlimeApp ? m => window.SlimeApp.post(m) : null;
 const canPip = () => 'documentPictureInPicture' in window;
-const DESK_OFF = ['достаёт реквизит', 'вспоминает сцену', 'предлагает партию', 'залезает на пуфик', 'смотрит в окно', 'любуется обновкой', 'болтает с соседом', 'играет с клоном', 'ухаживает за грядкой', 'радуется празднику', 'зовёт гулять', 'гоняется за бабочкой', 'смотрит на город', 'прыгает по Луне', 'щёлкает лампой', 'что-то мастерит сам', 'играет с клоном в шахматы'];
+const DESK_OFF = ['достаёт реквизит', 'вспоминает сцену', 'предлагает партию', 'залезает на пуфик', 'смотрит в окно', 'любуется обновкой', 'болтает с соседом', 'играет с клоном', 'радуется празднику', 'зовёт гулять', 'гоняется за бабочкой', 'смотрит на город', 'прыгает по Луне', 'щёлкает лампой', 'что-то мастерит сам', 'играет с клоном в шахматы'];
 const deskFree = () => desk === 'free';
 function enterDesk(mode = 'free') {
   if (desk || gameOn || cup) return false; document.querySelectorAll('dialog[open]').forEach(d => d.close()); setAct(null); if (room.place !== 'room') switchPlace('room'); desk = mode; document.documentElement.classList.toggle('desk', mode === 'free'); for (const it of items) it.vx = it.vy = 0; resize(); feat('desk'); speak(mode === 'free' ? 'ого. тут просторно' : 'уютно. как в аквариуме', 2.2); return true;

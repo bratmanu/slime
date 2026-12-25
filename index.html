@@ -219,10 +219,7 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
 #dayList .meter { grid-column: span 2; height: 8px; } #dayList .meter b { background: #4fae5b; }
 #matchGo { margin-right: 13px; margin-bottom: 10px; }
 
-#bedOut, #albOut { margin-left: auto; font-size: 14px; white-space: nowrap; }
-#bedList { margin: 0; padding: 3px; list-style: none; display: grid; gap: 12px; } #garden .rows { gap: 14px; } #garden .rows > .hint { margin: 0; }
-#bedList li { display: grid; grid-template-columns: 60px 1fr auto; gap: 11px; align-items: center; background: #fff; box-shadow: 0 0 0 3px var(--ink); padding-right: 9px; min-height: 54px; } #bedList li.done { background: #c3ec86; }
-#bedList canvas { width: 60px; image-rendering: pixelated; display: block; } #bedList b, #bedList small { display: block; } #bedList small { font-weight: 400; font-size: 12px; margin-top: 2px; } #bedList .meter { height: 6px; margin: 7px 3px 4px; } #bedList .meter b { background: #4fae5b; } #bedList .go { padding: 9px 8px; font-size: 12px; }
+#albOut { margin-left: auto; font-size: 14px; white-space: nowrap; }
 #albGrid { display: grid; gap: 14px; } #albGrid[hidden] { display: none; } #albGrid .hint { margin: 0; } #albSnap, #albGo { justify-self: start; }
 #albList img { width: 100%; image-rendering: pixelated; display: block; margin-bottom: 4px; } #albList button { align-content: start; } #albList button small { text-decoration: none; }
 #albImg { width: calc(100% - 6px); margin: 3px 3px 14px; image-rendering: pixelated; display: block; box-shadow: 0 0 0 3px var(--ink); } #albName { margin-bottom: 0; overflow-wrap: anywhere; } #albDate { margin: 4px 0 14px; }
@@ -257,7 +254,6 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
     <section class="pane" role="tabpanel" id="shopPaneBuy" aria-labelledby="shopBuy"><select id="shopSlot" aria-label="Что обставляем"></select><div id="shopList" class="cards"></div></section>
     <section class="pane" role="tabpanel" id="shopPaneDay" aria-labelledby="shopDay" hidden>
       <div><p class="lab">На сегодня</p><ul id="dayList"></ul><p class="hint" id="dayAll"></p></div>
-      <div><p class="lab">Грядка</p><button id="bedGo" class="go" type="button">Открыть грядку</button><p class="hint" id="bedHint"></p></div>
       <div><p class="lab" id="dayRow"></p><p class="hint">Заходи каждый день: за возвращение дают от 10 до 40 бульков, чем больше дней подряд, тем больше.</p></div>
     </section>
     <section class="pane" role="tabpanel" id="shopPaneCup" aria-labelledby="shopCup" hidden>
@@ -267,10 +263,6 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
       <p class="hint">Ещё бульки дают за достижения, по 10, и за мини-игры: до 10 за партию и 10, 15, 25 за новые медали. За партию в шахматы: 10 за победу, 4 за ничью, 2 за проигрыш.</p>
     </section>
   </div>
-</dialog>
-<dialog id="garden" class="win" aria-labelledby="bedTitle">
-  <header><h2 id="bedTitle">Грядка</h2><b id="bedOut"></b><button id="bedClose" class="x" type="button" aria-label="Закрыть">×</button></header>
-  <div class="rows"><ul id="bedList"></ul><p class="hint">Растёт по настоящим часам, даже когда игра закрыта. Полить можно три раза, каждый полив ускоряет рост.</p><div><p class="lab">Семена</p><div id="seedList" class="cards"></div></div></div>
 </dialog>
 <dialog id="album" class="win" aria-labelledby="albTitle">
   <header><h2 id="albTitle">Фотоальбом</h2><b id="albOut"></b><button id="albClose" class="x" type="button" aria-label="Закрыть">×</button></header>
@@ -330,7 +322,7 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
         <div><p class="lab">Приложение</p><button id="installGo" class="go" type="button" hidden>Установить игру</button><p class="hint" id="installHint"></p></div>
         <fieldset><legend>Разговорчивость</legend><div id="fTalk" class="seg"></div></fieldset>
         <label class="check"><input id="fMeters" type="checkbox"><span>Показывать шкалы</span></label>
-        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды, бульки, покупки, трюки, обстановку, дружбу с соседями, грядку, фотоальбом и достижения. Имя и настройки останутся.</p></div>
+        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды, бульки, покупки, трюки, обстановку, дружбу с соседями, фотоальбом и достижения. Имя и настройки останутся.</p></div>
       </section>
     </div>
   </form>
@@ -2180,7 +2172,7 @@ function draw() {
   const key = holiday() + mdNow() + room.place + sky + room.lamp; if (key !== bgKey) { bgKey = key; paintRoom(sky); } 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (room.shake) ctx.translate(Math.round(rand(-3, 3) * room.shake), Math.round(rand(-3, 3) * room.shake));
-  ctx.drawImage(bg, 0, 0); if (PLACES[room.place].live) PLACES[room.place].live(sky); liveHoliday(); drawBeds();
+  ctx.drawImage(bg, 0, 0); if (PLACES[room.place].live) PLACES[room.place].live(sky); liveHoliday();
   }
   room.lamp = lamp;
   for (const p of props) if (p.back) p.draw(p);
@@ -5029,7 +5021,7 @@ function fillMap() {
   const was = room.place, day = partOfDay(), box = document.getElementById('mapList');
   box.replaceChildren(...Object.entries(PLACES).map(([id, p]) => {
     const b = document.createElement('button'), c = document.createElement('canvas'), n = document.createElement('b'), s = document.createElement('small'), ok = placeOpen(id); room.place = id; paintRoom(day); c.width = Math.min(W, 150); c.height = 84; c.getContext('2d').drawImage(bg, -Math.max(0, Math.round((W - c.width) * .45)), -(FLOOR - 76)); room.place = was;
-    const seen = Object.keys(REFS).filter(k => REFS[k].cat === 'walk' && REFS[k].at === id), got = seen.filter(k => has('ref:' + k)).length; b.type = 'button'; b.disabled = !ok || id === was; b.className = ok ? id === was ? 'here' : '' : 'shut'; n.textContent = p.name; s.textContent = id === 'yard' && ripeN() ? 'урожай созрел!' : !ok ? 'сначала собери космический корабль' : id === was ? 'вы здесь' : seen.length ? `сцен открыто ${got}/${seen.length}` : 'пуфик и лампа'; b.append(c, n, s); b.addEventListener('click', () => { mapDlg.close(); goPlace(id); }); return b;
+    const seen = Object.keys(REFS).filter(k => REFS[k].cat === 'walk' && REFS[k].at === id), got = seen.filter(k => has('ref:' + k)).length; b.type = 'button'; b.disabled = !ok || id === was; b.className = ok ? id === was ? 'here' : '' : 'shut'; n.textContent = p.name; s.textContent = !ok ? 'сначала собери космический корабль' : id === was ? 'вы здесь' : seen.length ? `сцен открыто ${got}/${seen.length}` : 'пуфик и лампа'; b.append(c, n, s); b.addEventListener('click', () => { mapDlg.close(); goPlace(id); }); return b;
   })); bgKey = '';
 }
 whereBtn.addEventListener('click', () => { wakeAudio(); if (gameOn) return; fillMap(); mapDlg.showModal(); document.getElementById('mapClose').focus(); });
@@ -5103,12 +5095,12 @@ paint('bulk', 9, 11, 'Db 4 6 4|Yb 4 0 8 5 1 5|EB 4 6 2 3|Rw 2 5 1 3');
 paint('cup', 13, 13, 'Ry 2 0 9 6|Ry 3 6 7 2|Ry 0 1 2 1|Ry 0 2 1 3|Ry 1 5 1 1|Ry 11 1 2 1|Ry 12 2 1 3|Ry 11 5 1 1|Ry 6 8 1 2|Rn 3 10 7 2|Rw 3 1 1 4|Ro 9 1 1 6');
 const ACH_PAY = 10, MEDAL_PAY = [0, 10, 15, 25];
 function ecoFrom(s) {
-  const n = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0, e = { earn: 0, spent: 0, own: [], set: {}, pals: {}, cups: 0, day: null, fed: 0, puz: '', puzN: 0, gift: '', bed: [null, null, null], crops: 0, kit: [], tricks: [] };
+  const n = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0, e = { earn: 0, spent: 0, own: [], set: {}, pals: {}, cups: 0, day: null, fed: 0, puz: '', puzN: 0, gift: '', kit: [], tricks: [] };
   if (!s || typeof s !== 'object') return e;
   e.earn = n(s.earn); e.spent = n(s.spent); e.cups = n(s.cups); e.own = (Array.isArray(s.own) ? s.own : []).filter(id => DECOR[id]);
   for (const k in SLOTS) if (e.own.includes((s.set || {})[k])) e.set[k] = s.set[k];
   for (const k in PALS2) { const p = (s.pals || {})[k]; if (p) e.pals[k] = { love: n(p.love), want: Number.isInteger(p.want) && PALS2[k].ask[p.want] ? p.want : null, bad: n(p.bad), i: n(p.i) }; }
-  e.kit = (Array.isArray(s.kit) ? s.kit : []).filter(id => PAID[id]); e.tricks = (Array.isArray(s.tricks) ? s.tricks : []).filter(id => TRICKS[id]); e.fed = n(s.fed); e.crops = n(s.crops); e.bed = bedFrom(s.bed); e.puzN = n(s.puzN); for (const k of ['puz', 'gift']) if (typeof s[k] === 'string') e[k] = s[k].slice(0, 10); e.day = dayFrom(s.day); return e;
+  e.kit = (Array.isArray(s.kit) ? s.kit : []).filter(id => PAID[id]); e.tricks = (Array.isArray(s.tricks) ? s.tricks : []).filter(id => TRICKS[id]); e.fed = n(s.fed); e.puzN = n(s.puzN); for (const k of ['puz', 'gift']) if (typeof s[k] === 'string') e[k] = s[k].slice(0, 10); e.day = dayFrom(s.day); return e;
 }
 const bulks = () => Math.max(0, gotAch.size * ACH_PAY + mem.eco.earn - mem.eco.spent);
 const bulkWord = n => { const a = n % 100, b = n % 10; return a > 10 && a < 20 || b === 0 || b > 4 ? 'бульков' : b === 1 ? 'бульк' : 'булька'; };
@@ -5121,6 +5113,11 @@ const gamePay = (id, s, was, m) => { dayDid('game'); let n = Math.round(10 * Mat
 
 /* ── Обстановка ── */
 const SLOTS = { wall: 'Обои', floor: 'Пол', pouf: 'Пуфик', lamp: 'Абажур', rug: 'Коврик', pic: 'Картина', sill: 'Подоконник', hang: 'Под потолком', corner: 'Угол' };
+/* Грядки больше нет: за посаженное и за её достижения бульки возвращаются один раз */
+function dropGarden(s) {
+  const cost = { radish: 5, sun: 10, melon: 15, cookie: 20, bulk: 30 }, gone = k => /^feat:(sow|pour|crop10|crop:.+|fun:grow)$/.test(k);
+  for (const p of [].concat(s.eco.bed)) if (p && cost[p.k]) mem.eco.earn += cost[p.k]; mem.eco.earn += (s.tricks || []).filter(gone).length * ACH_PAY; s.tricks = (s.tricks || []).filter(k => !gone(k));
+}
 const spotOf = k => PLACE_OF[k] ? outAt(k) : ({ wall: [W * .5, FLOOR - 40], floor: [W * .5, FLOOR + 6], pouf: [plats[0].x0 + 21, FLOOR - 6], lamp: [room.lampX - 6, FLOOR - 50], rug: [W * .5, FLOOR], pic: [(plats[1].x0 + plats[1].x1) / 2, plats[1].y - room.win.y > 50 ? room.win.y + 20 : Math.min(FLOOR - 92, room.win.y - 24)], sill: [room.win.x + 22, room.win.y + room.win.h - 3], hang: [W * .5, room.win.y + 5], corner: [room.lampX - 27, FLOOR - 18] })[k];
 const wallGrid = (r, dx, dy, f) => { for (let j = 0; j * dy < FLOOR; j++) for (let i = 0; i * dx < W + dx; i++) f(i * dx + j % 2 * dx / 2, FLOOR - 16 - j * dy, i, j); };
 const skirt = (r, a, b) => { r(a, 0, FLOOR - 6, W, 5); r(b, 0, FLOOR - 7, W, 1); r(b, 0, FLOOR - 1, W, 1); };
@@ -5168,7 +5165,7 @@ const DECOR = {
   s_cactus: { slot: 'sill', name: 'Кактус Гена', cost: 40, say: 'Гена колючий, но слушает', paint(r, X, Y) { box(r, X + 8, Y - 1, 7, 5, '#c0563f'); box(r, X + 9, Y - 10, 5, 8, '#4fae5b'); r('#4fae5b', X + 15, Y - 8, 2, 3); r('#ffa0c0', X + 10, Y - 12, 3, 2); r('#c3ec86', X + 10, Y - 8, 1, 5); } },
   s_candle: { slot: 'sill', name: 'Свечки', cost: 60, say: 'не дуй. пожалуйста', paint(r, X, Y) { for (const [a, h] of [[-14, 7], [-9, 4], [9, 6]]) box(r, X + a, Y + 4 - h, 3, h, '#fff2dd'); }, live(X, Y) { for (const [a, h] of [[-14, 7], [-9, 4], [9, 6]]) { rect('#ff8a3c', X + a, Y - h, 3, 3); rect('#ffd24a', X + a + 1, Y - h - (Math.sin(time * 9 + a) > 0 ? 2 : 1), 1, 4); } } },
   s_cat: { slot: 'sill', name: 'Кот, который машет', cost: 120, say: 'он всем машет. и мне машет', paint(r, X, Y) { box(r, X + 6, Y - 5, 9, 9, '#ffffff'); box(r, X + 6, Y - 11, 9, 7, '#ffffff'); r('#3a1c33', X + 6, Y - 13, 2, 2); r('#3a1c33', X + 13, Y - 13, 2, 2); r('#2b1024', X + 8, Y - 9, 1, 2); r('#2b1024', X + 12, Y - 9, 1, 2); r('#e8434f', X + 6, Y - 5, 9, 1); r('#ffd24a', X + 10, Y - 4, 2, 2); }, live(X, Y) { const u = Math.sin(time * 4) > 0 ? 0 : 3; rect('#3a1c33', X + 15, Y - 12 + u, 4, 6); rect('#ffffff', X + 16, Y - 11 + u, 2, 5); } },
-  g_hog: { slot: 'sill', name: 'Грибная грядка', gift: 'yard', say: 'Фыр сказал: поливать и хвалить', paint(r, X, Y) { box(r, X - 17, Y, 34, 4, '#7a4630'); for (const [a, h, c] of [[-13, 6, '#e8434f'], [-5, 4, '#d9975a'], [3, 7, '#e8434f'], [11, 5, '#8a5bd0']]) { r('#f3dfb4', X + a + 1, Y - h, 2, h); r('#3a1c33', X + a - 2, Y - h - 3, 8, 4); r(c, X + a - 1, Y - h - 2, 6, 2); r('#ffffff', X + a, Y - h - 2, 1, 1); } } },
+  g_hog: { slot: 'sill', name: 'Грибы в ящике', gift: 'yard', say: 'Фыр сказал: поливать и хвалить', paint(r, X, Y) { box(r, X - 17, Y, 34, 4, '#7a4630'); for (const [a, h, c] of [[-13, 6, '#e8434f'], [-5, 4, '#d9975a'], [3, 7, '#e8434f'], [11, 5, '#8a5bd0']]) { r('#f3dfb4', X + a + 1, Y - h, 2, h); r('#3a1c33', X + a - 2, Y - h - 3, 8, 4); r(c, X + a - 1, Y - h - 2, 6, 2); r('#ffffff', X + a, Y - h - 2, 1, 1); } } },
   s_cup: { slot: 'sill', name: 'Кубок чемпиона', gift: 'cup', say: 'протёр кубок. собой', paint(r, X, Y) { box(r, X - 4, Y - 11, 9, 7, '#ffd24a'); r('#fff2a8', X - 3, Y - 10, 1, 5); r('#3a1c33', X - 7, Y - 10, 3, 4); r('#3a1c33', X + 5, Y - 10, 3, 4); r('#d99a1c', X, Y - 4, 1, 4); box(r, X - 3, Y + 1, 7, 3, '#9b5a35'); }, live(X, Y) { if (time % 3 < .3) { rect('#ffffff', X + 2, Y - 10, 3, 1); rect('#ffffff', X + 3, Y - 11, 1, 3); } } },
   /* под потолком */
   h_flags: { slot: 'hang', name: 'Флажки', cost: 50, say: 'праздник без повода', paint(r, X, Y) { const n = Math.ceil(W / 12); for (let i = 0; i <= W; i++) r('#3a1c33', i, Y - 5 + Math.sin(i / W * Math.PI * 3) ** 2 * 4, 1, 1); for (let i = 0; i < n; i++) { const q = 5 + i * 12, y = Y - 4 + Math.sin(q / W * Math.PI * 3) ** 2 * 4; for (let k = 0; k < 6; k++) r(rainbow[i % 6], q - 3 + k / 2, y + k, 6 - k, 1); } } },
@@ -5375,7 +5372,7 @@ function dayDid(kind) {
 function fillDay() {
   const d = mem.eco.day || { key: dayKey(), row: 1, got: {} }, ids = dayTasks(d.key), left = ids.filter(k => !(d.got[k] >= TASKS[k].need)).length;
   sEl('dayList').replaceChildren(...ids.map(k => { const t = TASKS[k], n = d.got[k] || 0, li = document.createElement('li'), a = document.createElement('b'), p = document.createElement('span'), m = document.createElement('div'), b = document.createElement('b'); a.textContent = t.name; p.textContent = n >= t.need ? 'готово' : `${n}/${t.need}, +${t.pay}`; m.className = 'meter'; b.style.transform = `scaleX(${n / t.need})`; m.append(b); if (n >= t.need) li.className = 'done'; li.append(a, p, m); return li; }));
-  sEl('bedHint').textContent = ripeN() ? `Созрело растений: ${ripeN()}. Собери урожай.` : beds().some(Boolean) ? beds().filter(Boolean).map(p => `${SEEDS[p.k].name}: ${waitText(p)}`).join('. ') : 'Пока пусто. Посади что-нибудь.'; sEl('dayAll').textContent = left ? `Сделай все три и получи ещё ${DAY_ALL}. Завтра будут новые.` : 'Всё сделано. Завтра будут новые.'; sEl('dayRow').textContent = `Дней подряд: ${d.row}. Завтра дадут ${rowPay(d.row + 1)}`;
+  sEl('dayAll').textContent = left ? `Сделай все три и получи ещё ${DAY_ALL}. Завтра будут новые.` : 'Всё сделано. Завтра будут новые.'; sEl('dayRow').textContent = `Дней подряд: ${d.row}. Завтра дадут ${rowPay(d.row + 1)}`;
 }
 </script>
 <script>
@@ -5456,78 +5453,6 @@ function* holidayLife() { const h = holiday(); if (!h) return; const X = holiAt(
 </script>
 <script>
 'use strict';
-/* Грядка во дворе. Растёт по настоящим часам, даже когда игра закрыта: хранится только время посадки */
-const HOUR = 36e5, SEEDS = {
-  radish: { name: 'Редиска', h: 1, cost: 5, pay: 15, icon: 'leaf', say: 'она розовая и круглая. родня', ach: 'Хрум', tip: 'за час' },
-  sun: { name: 'Подсолнух', h: 3, cost: 10, pay: 35, icon: 'leaf', say: 'он смотрит на солнце. а я на него', ach: 'Повёрнутый на солнце', tip: 'за три часа' },
-  melon: { name: 'Арбуз', h: 5, cost: 15, pay: 60, icon: 'melon', gives: 'melon', say: 'я вырастил пуфик!', ach: 'Полосатый рейс', tip: 'за пять часов' },
-  cookie: { name: 'Печеньковый куст', h: 7, cost: 20, pay: 85, icon: 'cookie', gives: 'cookie', say: 'печенье растёт на кустах. я знал', ach: 'Мечта сбылась', tip: 'за семь часов' },
-  bulk: { name: 'Бульковое дерево', h: 10, cost: 30, pay: 130, icon: 'bulk', say: 'деньги растут на деревьях. проверено', ach: 'Экономика желе', tip: 'за десять часов' },
-};
-const WATER = .08, bedFrom = s => [0, 1, 2].map(i => { const p = Array.isArray(s) && s[i]; return p && SEEDS[p.k] && Number.isFinite(p.t) ? { k: p.k, t: p.t, w: clamp(Math.floor(p.w) || 0, 0, 3), r: !!p.r } : null; });
-const beds = () => mem.eco.bed, grown = p => { const now = Date.now(); if (now < p.t) p.t = now; return Math.min(1, (now - p.t) / (SEEDS[p.k].h * HOUR) + p.w * WATER); };
-const thirsty = p => p.w < 3 && grown(p) < 1 && grown(p) >= p.w * .3 + p.w * WATER, ripe = p => !!p && grown(p) >= 1, ripeN = () => beds().filter(ripe).length;
-const waitText = p => { const m = Math.ceil((1 - grown(p)) * SEEDS[p.k].h * 60); return m <= 0 ? 'созрело!' : m < 60 ? `ещё ${m} мин` : `ещё ${Math.floor(m / 60)} ч ${m % 60} мин`; };
-
-/* ── Рисунок растения: u от 0 до 1 ── */
-function plant(k, X, Y, u) {
-  const sway = Math.sin(time * 1.6 + X) * u, g = '#3f9150', G2 = '#74c95c'; if (u < .08) { rect('#5a3222', X - 1, Y - 1, 3, 1); return; }
-  if (u < .25) { rect(g, X, Y - 3, 1, 3); rect(G2, X - 1, Y - 4, 1, 1); rect(G2, X + 1, Y - 4, 1, 1); return; }
-  const done = u >= 1;
-  if (k === 'radish') { const h = 3 + u * 5; for (const d of [-1, 0, 1]) for (let j = 0; j < h; j++) rect(d ? g : G2, X + d * j * .45 + sway * j / h, Y - 2 - j, 2, 1); if (u > .6) { disc('#3a1c33', X, Y - 2, 3); disc('#ff5f8f', X, Y - 2, 2); rect('#ffffff', X - 1, Y - 3, 1, 1); } }
-  if (k === 'sun') { const h = Math.round(5 + u * 17); for (let j = 0; j < h; j++) rect(g, X + sway * j / h, Y - 1 - j, 1, 1); rect(G2, X - 3, Y - h * .45, 3, 1); rect(G2, X + 1, Y - h * .6, 3, 1); const x = X + sway, y = Y - h - 1; if (u > .55) { const r = done ? 4 : 2; disc('#3a1c33', x, y, r + 1); disc('#ffd24a', x, y, r); disc('#9b5a35', x, y, r - 2); } else rect(G2, x - 1, y, 3, 2); }
-  if (k === 'melon') { for (let j = 0; j < 4 + u * 4; j++) rect(j % 2 ? g : G2, X - 4 + j, Y - 1 - Math.abs(Math.sin(j)) * 2, 2, 1); if (u > .4) { const r = Math.round(1 + u * 3); disc('#3a1c33', X, Y - r - 1, r + 1); disc('#4fae5b', X, Y - r - 1, r); if (r > 2) for (const d of [-2, 0, 2]) rect('#1d4030', X + d, Y - r - 1 - (d ? 1 : 2), 1, d ? 3 : 5); } }
-  if (k === 'cookie') { const r = Math.round(2 + u * 3), y = Y - r - 3; rect('#7a4630', X, Y - 4, 1, 4); disc('#1d4030', X, y, r + 1); disc('#4fae5b', X, y, r); rect(G2, X - 2, y - r + 1, 2, 1); if (u > .6) for (const [a, b] of [[-3, 1], [2, -2], [2, 3], [-1, -2]]) { rect('#d9a066', X + a, y + b, done ? 3 : 2, done ? 3 : 2); rect('#5a3222', X + a + 1, y + b, 1, 1); } }
-  if (k === 'bulk') { const h = Math.round(5 + u * 11); rect('#3a1c33', X - 1, Y - h, 3, h); rect('#9b5a35', X, Y - h, 1, h); const r = Math.round(1 + u * 4); disc('#1d4030', X + sway, Y - h - 2, r + 1); disc('#8fe3c8', X + sway, Y - h - 2, r); if (u > .6) for (const [a, b] of [[-4, -1], [2, -4], [3, 1], [-1, 2]]) { rect('#1d2c5e', X + a - 1 + sway, Y - h - 3 + b, 3, 4); rect(done ? '#8fd0f5' : '#3f78d6', X + a + sway, Y - h - 2 + b, 1, 2); } }
-  if (done && Math.sin(time * 4 + X) > .7) { rect('#ffffff', X + 3, Y - 12, 3, 1); rect('#ffffff', X + 4, Y - 13, 1, 3); }
-}
-const bedMid = () => Math.round(Math.min(W - 19, W * .84)), bedAt = (X, Y) => room.place === 'yard' && !gameOn && !cup && Math.abs(X - bedMid()) < 17 && Y > FLOOR - 24 && Y < FLOOR + 6;
-function drawBeds() {
-  if (room.place !== 'yard') return; const X = bedMid(); rect('#3a1c33', X - 16, FLOOR - 6, 33, 7); rect('#9b5a35', X - 15, FLOOR - 5, 31, 5); rect('#c08457', X - 15, FLOOR - 5, 31, 1); rect('#5a3222', X - 14, FLOOR - 6, 29, 2);
-  beds().forEach((p, i) => { const x = X - 10 + i * 10; if (!p) return; if (p.w && !thirsty(p)) rect('#3a2218', x - 4, FLOOR - 6, 9, 2); plant(p.k, x, FLOOR - 6, grown(p)); if (thirsty(p) && !ripe(p) && time % 4 < 2.4) spr('drop' in SPR ? 'drop' : 'bulk', x, FLOOR - 32 + Math.sin(time * 3), 0, 1, .6); });
-  if (ripeN()) spr('bang', X, FLOOR - 40 + Math.sin(time * 4) * 1.5);
-}
-
-/* ── Дела на грядке ── */
-function sow(k) { const s = SEEDS[k], i = beds().findIndex(p => !p); if (i < 0 || bulks() < s.cost) return; mem.eco.spent += s.cost; beds()[i] = { k, t: Date.now(), w: 0, r: false }; remember(); feat('sow'); sfx(300, .1, 'sine', .14, 180); noise(.1, .14, 700); speak(pick(['расти! пожалуйста!', 'я буду ждать. я умею. наверное', 'спи, семечко']), 2); }
-function pour(i) { const p = beds()[i]; if (!p || !thirsty(p)) return; p.w++; remember(); noise(.35, .12, 2400); sfx(700, .2, 'sine', .08, 400); feat('pour'); }
-function pickCrop(i) {
-  const p = beds()[i]; if (!ripe(p)) return; const s = SEEDS[p.k], yard = room.place === 'yard', x = yard ? bedMid() - 10 + i * 10 : body.cx; beds()[i] = null; mem.eco.crops++; remember(); earn(s.pay, x, yard ? FLOOR - 24 : body.top - 8); fanfare(); feat('crop:' + p.k); if (mem.eco.crops >= 10) feat('crop10'); speak(s.say, 2.4);
-  if (s.gives && yard && !items.some(q => q.id === s.gives) && !(real() && real().own === s.gives)) { const it = makeItem(s.gives, x, FLOOR - 20); it.vx = -50; it.vy = -90; it.cool = 3; }
-}
-let bedNext = 4;
-function stepGarden() {
-  if (time < bedNext || gameOn || cup) return; bedNext = time + 1; for (const p of beds()) if (p && !p.r && ripe(p)) { p.r = true; remember(); toast(`Созрело: ${SEEDS[p.k].name.toLowerCase()}. Загляни на грядку`, null, SEEDS[p.k].icon); }
-  if (bedDlg.open) tickGarden();
-}
-function* tendBeds() {   // слайм сам ходит к грядке и поливает
-  const X = bedMid(); yield* goTo(clamp(X - 30, 20, W - 20), 10, 6); faceTo(X); const i = beds().findIndex(p => p && thirsty(p));
-  if (i >= 0) { const c = { on: true }; ctl.arms = true; hold(18, -12); front(() => { if (!c.on) return; const x = body.cx + 20, y = body.cy - 14; rect('#3a1c33', x - 5, y - 4, 11, 9); rect('#8fd0f5', x - 4, y - 3, 9, 7); rect('#3a1c33', x + 6, y - 3, 5, 2); for (let k = 0; k < 6; k++) { const t = (time * 2 + k / 6) % 1; rect('#6cb0f0', x + 10 + t * 5 + k % 3, y + t * (FLOOR - y - 6), 1, 2); } }); speak('пей, маленькое', 1.4); yield* wait(1.8); pour(i); c.on = false; ctl.arms = false; ctl.eyes = 'happy'; yield* tell('я помог. оно подросло', 1.5); }
-  else if (ripeN()) { ctl.eyes = 'hearts'; yield* tell('созрело! собирай, а то съем', 1.8); }
-  else { lookAt({ x: X, y: FLOOR - 10 }); ctl.eyes = 'wide'; yield* during(2.4, () => { ctl.squash = .15; }); ctl.squash = 0; yield* tell(pick(['смотрю, как растёт. очень медленное кино', 'кажется, оно пошевелилось', 'я ему спел. шёпотом']), 1.9); }
-  feel({ joy: .07, bore: -.2 });
-}
-
-/* ── Окно ── */
-const bedDlg = document.getElementById('garden'); let bedSig = '', bedView = [];
-const bedState = () => beds().map(p => p ? p.k + (ripe(p) ? 'R' : thirsty(p) ? 'W' : '') : '-').join() + bulks();
-function plantPic(k, u) { const c = document.createElement('canvas'); c.width = 40; c.height = 36; ctxSwap(c.getContext('2d'), () => { rect('#b9e6fa', 0, 0, 40, 30); rect('#9b5a35', 0, 30, 40, 6); rect('#5a3222', 0, 30, 40, 2); if (k) plant(k, 20, 30, u); }); return c; }
-function fillGarden() {
-  bedSig = bedState(); bedView = []; sEl('bedOut').textContent = `${bulks()} ${bulkWord(bulks())}`; const free = beds().some(p => !p);
-  sEl('bedList').replaceChildren(...beds().map((p, i) => {
-    const li = document.createElement('li'), t = document.createElement('div'), n = document.createElement('b'), s = document.createElement('small'), b = document.createElement('button'), pic = plantPic(p && p.k, p ? grown(p) : 0); n.textContent = p ? SEEDS[p.k].name : 'Пустое место'; b.type = 'button'; b.className = 'go';
-    if (!p) { s.textContent = 'выбери семечко ниже'; t.append(n, s); li.append(pic, t); return li; }
-    const m = document.createElement('div'), f = document.createElement('b'); m.className = 'meter'; m.append(f); t.append(n, s, m); const R = ripe(p); if (R) li.className = 'done'; b.textContent = R ? `Собрать, +${SEEDS[p.k].pay}` : thirsty(p) ? 'Полить' : 'Полито'; b.disabled = !R && !thirsty(p); b.addEventListener('click', () => { if (R) pickCrop(i); else pour(i); fillGarden(); const q = bedDlg.querySelector('.go:not(:disabled)'); (q || sEl('bedClose')).focus(); }); li.append(pic, t, b); bedView.push({ p, s, f }); return li;
-  }));
-  sEl('seedList').replaceChildren(...Object.entries(SEEDS).map(([k, s]) => { const b = document.createElement('button'), n = document.createElement('b'), d = document.createElement('small'), poor = bulks() < s.cost; b.type = 'button'; b.disabled = !free || poor; b.className = b.disabled ? 'shut' : ''; b.dataset.seed = k; n.textContent = s.name; d.textContent = !free ? 'нет места' : poor ? `${s.cost}, не хватает ${s.cost - bulks()}` : `посадить за ${s.cost}`; const e = document.createElement('small'); e.textContent = `растёт ${s.tip.replace('за ', '')}, даст ${s.pay}`; b.append(plantPic(k, 1), n, e, d); b.addEventListener('click', () => { sow(k); fillGarden(); const q = bedDlg.querySelector(`[data-seed=${k}]`); (q.disabled ? sEl('bedClose') : q).focus(); }); return b; }));
-  tickGarden(true);
-}
-function tickGarden(now) { if (!now && bedState() !== bedSig) { const had = bedDlg.contains(document.activeElement); fillGarden(); if (had && !bedDlg.contains(document.activeElement)) sEl('bedClose').focus(); return; } for (const { p, s, f } of bedView) { s.textContent = waitText(p); f.style.transform = `scaleX(${grown(p)})`; } }
-function openGarden() { if (gameOn || cup) return; fillGarden(); bedDlg.showModal(); sEl('bedClose').focus(); }
-sEl('bedClose').addEventListener('click', () => bedDlg.close()); bedDlg.addEventListener('click', e => { if (e.target === bedDlg) bedDlg.close(); }); sEl('bedGo').addEventListener('click', () => { shopDlg.close(); openGarden(); });
-</script>
-<script>
-'use strict';
 /* Фотоальбом: на каждое новое достижение игра сама делает снимок. Картинки маленькие и лежат в браузере */
 const ALB_MAX = 30, ALB_W = 96, ALB_H = 72; let album = [], albSel = -1, shotWant = null, shotLast = -99;
 try { const a = JSON.parse(localStorage.getItem('slime-album') || '[]'); if (Array.isArray(a)) album = a.filter(p => p && typeof p.d === 'string' && p.d.startsWith('data:image/png') && Number.isFinite(p.t)).map(p => ({ d: p.d, n: String(p.n || ''), t: p.t })).slice(-ALB_MAX); } catch { /* начнём новый */ }
@@ -5562,7 +5487,6 @@ const FUN = {
   float: { name: 'Невесомость', cost: 20, icon: 'balloon', ach: 'Пол необязателен', tip: 'двенадцать секунд полёта', *run() { speak('ой. пол, ты куда?', 1.6); ctl.grav = 0; ctl.eyes = 'wide'; yield* during(12, (u, t) => { const X = W / 2 + Math.sin(t * .7) * W * .3, Y = FLOOR * .55 + Math.sin(t * 1.1) * FLOOR * .2; push((X - body.cx) * .18 - body.vx * .06, (Y - body.cy) * .18 - body.vy * .06); ctl.lean = Math.sin(t) * .4; if (t > 3) ctl.eyes = 'happy'; if (tick(t, .25)) speak(pick(['я планета', 'тут мягко везде', 'не спускайте меня']), 1.6); }); ctl.lean = 0; ctl.grav = 1; yield* land(4); yield* tell('пол, я скучал', 1.5); feel({ joy: .2, bore: -.4 }); } },
   giant: { name: 'Сироп роста', cost: 25, icon: 'juice', ach: 'Больше не маленький', tip: 'станет огромным ненадолго', *run() { speak('буль-буль-буль', 1); yield* during(1.2, u => { ctl.size = 1 + u * 2.4; }); ctl.eyes = 'angry'; ctl.mouth = 'grin'; yield* tell('Я ОГРОМНЫЙ', 1.6); for (let i = 0; i < 5; i++) { yield* hop((body.cx > W / 2 ? -1 : 1) * rand(18, 36), 12); room.shake = .8; noise(.2, .3, 200); puff(body.cx, FLOOR - 2, 12, { v: 80, c: ['#c9d3de', '#ffffff'] }); } ctl.eyes = 'wide'; yield* tell('ой, проходит...', 1.2); yield* during(1.2, u => { ctl.size = 3.4 - u * 2.4; }); ctl.size = 1; feel({ joy: .2, bore: -.4, fear: -.3 }); yield* tell('зато внутри я такой же', 1.6); } },
   recipe: { name: 'Подсказка рецепта', cost: 20, icon: 'book', ach: 'Записка на полях', tip: 'назовёт обе детали', ok: () => nextCraft().length ? '' : 'всё уже собрано', *run() { const [a, b, r] = pick(nextCraft()); yield* tell('у меня записано...', 1.2); tag(`${nameOf(a)} + ${nameOf(b)}`, W / 2, FLOOR * .4, { cls: 'foe', life: 9, keep: true }); sfx(880, .2, 'triangle', .12, 1320); yield* tell(`получится: ${nameOf(r)}`, 3); } },
-  grow: { name: 'Удобрение', cost: 30, icon: 'leaf', ach: 'Два часа за секунду', tip: 'всё на грядке подрастёт на два часа', ok: () => beds().some(p => p && !ripe(p)) ? '' : 'на грядке нечему расти', *run() { beds().forEach(p => { if (p && !ripe(p)) p.t -= 2 * HOUR; }); remember(); ctl.eyes = 'happy'; emote('leaf', 4); yield* tell('растите большие. как я, только зелёные', 2.2); } },
 };
 const TRICKS = {
   flip: { name: 'Сальто', cost: 60, icon: 'spring', ach: 'Через голову. То есть через всё', tip: 'переворот в воздухе', *run() { ctl.eyes = 'angry'; ctl.squash = .4; yield* wait(.45); ctl.squash = -.1; const d = body.cx < W / 2 ? 1 : -1; dir = d; launch(d * 26, 52); ctl.roll = d * 1.2; yield* land(); ctl.roll = 0; ctl.eyes = 'happy'; emote('star', 3); sfx(784, .15, 'triangle', .12, 1175); yield* tell(pick(['ап!', 'судьи, оценки?', 'все части на месте']), 1.3); } },
@@ -5668,7 +5592,7 @@ const ago = t => time - t;
 try {
   const s = JSON.parse(localStorage.getItem('slime') || '{}');
   if (typeof s.trust === 'number') mood.trust = clamp(s.trust, .15, 1);
-  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.eco = ecoFrom(s.eco); mem.place = s.place; if (!(s.eco && s.eco.kit)) mem.eco.kit = Object.keys(PAID).filter(id => (s.tricks || []).some(k => k.startsWith(id + ':')));   // чем уже играли, то остаётся
+  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.eco = ecoFrom(s.eco); if (s.eco && s.eco.bed) dropGarden(s); mem.place = s.place; if (!(s.eco && s.eco.kit)) mem.eco.kit = Object.keys(PAID).filter(id => (s.tricks || []).some(k => k.startsWith(id + ':')));   // чем уже играли, то остаётся
   (s.tricks || []).forEach(k => { mem.tricks.add(k === 'chessbox:играет сам с собой и жульничает' ? 'chessbox:двигает фигуры, пока ты не смотришь' : k); }); mem.xp = s.xp ?? mem.tricks.size * 2;
 } catch { /* память недоступна, знакомимся заново */ }
 if (!mem.eco) mem.eco = ecoFrom();
@@ -5825,7 +5749,6 @@ const IDLE = [
   ['любуется обновкой', () => !hereSet().length ? 0 : lookNew && isHere(lookNew) ? 6 : .5, admire],
   ['болтает с соседом', () => palHere() ? .9 : 0, palChat],
   ['играет с клоном', () => matchT < 0 && real() ? 1 : 0, () => matchRun(), 'ref'],
-  ['ухаживает за грядкой', () => room.place === 'yard' && beds().some(Boolean) ? beds().some(p => p && thirsty(p)) ? 1.8 : .7 : 0, tendBeds],
   ['показывает трюк', () => mem.eco.tricks.length ? .8 * mood.joy : 0, () => TRICKS[pick(mem.eco.tricks)].run()],
   ['играет с питомцем', () => petHere() ? .9 : 0, petPlay],
   ['выгуливает питомца', () => petHere() ? .45 * mood.energy : 0, petWalk],
@@ -5925,7 +5848,7 @@ function think(dt) {
   if (held && !ptr.held) for (const it of items) if ((it.state === 'loose' && it.thrown > 0 || it.state === 'drag' && ago(it.born || 0) > .15 && (comboOf(held.id, it.id) || held.id === 'cloner' || it.id === 'cloner')) && Math.hypot(it.x - body.cx, it.y - body.cy) < BODYR() + it.r) { it.thrown = 0; if (ptr.item === it) ptr.item = null; give(it); break; }
 
   if ((talkT -= dt) < 0) { talkT = rand(9, 17) * [1, 2.4, 1, .4][opts.talk]; if (!ptr.held && bubble.t <= 0 && actKind === 'idle' && ctl.eyes !== 'closed') chatter(); }
-  carry(dt); stepClones(dt); if (!desk) { stepTriggers(dt); stepGames(dt); } stepPlace(dt); stepPals(dt); stepPet(dt); stepGarden(); stepAlbum(); stepShop(); matchT -= dt; stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
+  carry(dt); stepClones(dt); if (!desk) { stepTriggers(dt); stepGames(dt); } stepPlace(dt); stepPals(dt); stepPet(dt); stepAlbum(); stepShop(); matchT -= dt; stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
 }
 function carry(dt) {
   if (ctl.off) {   // вторая рука
@@ -6862,7 +6785,7 @@ const FEATS = {
   puz1: ['Мат в два', 'Решить шахматную задачу', 'cQw'], puz10: ['Задачник', 'Решить 10 задач дня', 'cNw'],
   petHi: ['Кто у нас хороший', 'Погладить питомца', 'heart'], petFed: ['Сытый зверь', 'Накормить питомца 10 раз', 'cookie'], petWalk: ['Три шага туда', 'Дождаться, пока слайм выгуляет питомца', 'leash'], gift: ['Под ёлкой', 'Забрать подарок из-под ёлки', 'hatSanta'],
   ...Object.fromEntries(Object.entries(HOLI).map(([k, h]) => ['holi:' + k, h.ach])),
-  sow: ['Посадил и ждёт', 'Посадить семечко на грядке', 'leaf'], pour: ['Дождь вручную', 'Полить растение', 'bulk'], crop10: ['Фермер', 'Собрать 10 урожаев', 'melonHat'], ...Object.fromEntries(Object.entries(SEEDS).map(([k, s]) => ['crop:' + k, [s.ach, `Вырастить: ${s.name.toLowerCase()}`, s.icon]])),
+
   cloneWear: ['Близнец, но модный', 'Нарядить клона', 'hatTop'], photo: ['Улыбочку', 'Сделать снимок для альбома', 'camera'],
   day3: ['Дела сделаны', 'Выполнить все три задания за день', 'star'], row3: ['Завсегдатай', 'Зайти три дня подряд', 'heart'], row7: ['Прописан тут', 'Зайти семь дней подряд', 'house'], skin: ['Другая кожа', 'Надеть купленную раскраску', 'wand'],
   buy: ['Первая покупка', 'Купить что-нибудь в лавке', 'bulk'], furnished: ['Ремонт окончен', 'Обставить все девять мест в комнате', 'house'], rich: ['Полная банка', 'Накопить 1000 бульков', 'bulk'], errand: ['Хороший сосед', 'Выполнить поручение соседа', 'heart'], cup1: ['Чемпион комнаты', 'Выиграть турнир', 'cup'], cup5: ['Династия', 'Выиграть пять турниров', 'cup'], match: ['Сам с собой', 'Доиграть матч слайма с клоном', 'ball'],
@@ -6923,7 +6846,7 @@ canvas.addEventListener('pointerdown', e => {
   if (ctl.tap) { ctl.tap(ptr.x, ptr.y); return; }
   const it = itemAt(ptr.x, ptr.y), cl = !it && !inside(ptr.x, ptr.y) && cloneAt(ptr.x, ptr.y);
   const nb = !it && !cl && !inside(ptr.x, ptr.y) && palAt(ptr.x, ptr.y); if (nb) { palTap(nb); return; }
-  if (!it && !cl && !inside(ptr.x, ptr.y)) { const pt = petAt(ptr.x, ptr.y); if (pt) { petTap(pt); return; } if (giftAt(ptr.x, ptr.y)) { takeGift(); return; } if (bedAt(ptr.x, ptr.y)) { openGarden(); return; } }
+  if (!it && !cl && !inside(ptr.x, ptr.y)) { const pt = petAt(ptr.x, ptr.y); if (pt) { petTap(pt); return; } if (giftAt(ptr.x, ptr.y)) { takeGift(); return; } }
   if (cl) { ptr.clone = cl; ptr.id = e.pointerId; ptr.moved = 0; cl.lock = null; cl.goal = null; canvas.setPointerCapture(e.pointerId); return; }
   if (it) {
     if (it.state === 'held') onRob(); else if (it.state === 'act') setAct(null);
@@ -7037,7 +6960,7 @@ let loop = 0;
 function frame(now, my) {
   const dt = clamp((now - last) / 1000 || 1 / 60, .001, .05); last = now;
   advance(dt * ctl.slow); draw(); drawPortrait(); drawFoe(dt);
-  canvas.style.cursor = ctl.curHide ? 'none' : ctl.tap ? 'pointer' : ptr.held || ptr.item || ptr.clone ? 'grabbing' : ptr.seen && (cloneAt(ptr.x, ptr.y) || palAt(ptr.x, ptr.y) || petAt(ptr.x, ptr.y) || giftAt(ptr.x, ptr.y) || bedAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y)) ? 'grab' : 'default';
+  canvas.style.cursor = ctl.curHide ? 'none' : ctl.tap ? 'pointer' : ptr.held || ptr.item || ptr.clone ? 'grabbing' : ptr.seen && (cloneAt(ptr.x, ptr.y) || palAt(ptr.x, ptr.y) || petAt(ptr.x, ptr.y) || giftAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y)) ? 'grab' : 'default';
   (pip || window).requestAnimationFrame(t => { if (my === loop) frame(t, my); });
 }
 function startLoop() { const my = ++loop; (pip || window).requestAnimationFrame(t => { if (my === loop) frame(t, my); }); }
@@ -7054,7 +6977,7 @@ startLoop();
    mini: маленькое окошко поверх других окон, его умеет Chrome на компьютере */
 const host = window.webkit?.messageHandlers?.slime ? m => window.webkit.messageHandlers.slime.postMessage(m) : window.SlimeApp ? m => window.SlimeApp.post(m) : null;
 const canPip = () => 'documentPictureInPicture' in window;
-const DESK_OFF = ['достаёт реквизит', 'вспоминает сцену', 'предлагает партию', 'залезает на пуфик', 'смотрит в окно', 'любуется обновкой', 'болтает с соседом', 'играет с клоном', 'ухаживает за грядкой', 'радуется празднику', 'зовёт гулять', 'гоняется за бабочкой', 'смотрит на город', 'прыгает по Луне', 'щёлкает лампой', 'что-то мастерит сам', 'играет с клоном в шахматы'];
+const DESK_OFF = ['достаёт реквизит', 'вспоминает сцену', 'предлагает партию', 'залезает на пуфик', 'смотрит в окно', 'любуется обновкой', 'болтает с соседом', 'играет с клоном', 'радуется празднику', 'зовёт гулять', 'гоняется за бабочкой', 'смотрит на город', 'прыгает по Луне', 'щёлкает лампой', 'что-то мастерит сам', 'играет с клоном в шахматы'];
 const deskFree = () => desk === 'free';
 function enterDesk(mode = 'free') {
   if (desk || gameOn || cup) return false; document.querySelectorAll('dialog[open]').forEach(d => d.close()); setAct(null); if (room.place !== 'room') switchPlace('room'); desk = mode; document.documentElement.classList.toggle('desk', mode === 'free'); for (const it of items) it.vx = it.vy = 0; resize(); feat('desk'); speak(mode === 'free' ? 'ого. тут просторно' : 'уютно. как в аквариуме', 2.2); return true;

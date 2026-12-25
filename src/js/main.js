@@ -10,7 +10,7 @@ canvas.addEventListener('pointerdown', e => {
   if (ctl.tap) { ctl.tap(ptr.x, ptr.y); return; }
   const it = itemAt(ptr.x, ptr.y), cl = !it && !inside(ptr.x, ptr.y) && cloneAt(ptr.x, ptr.y);
   const nb = !it && !cl && !inside(ptr.x, ptr.y) && palAt(ptr.x, ptr.y); if (nb) { palTap(nb); return; }
-  if (!it && !cl && !inside(ptr.x, ptr.y)) { const pt = petAt(ptr.x, ptr.y); if (pt) { petTap(pt); return; } if (giftAt(ptr.x, ptr.y)) { takeGift(); return; } if (bedAt(ptr.x, ptr.y)) { openGarden(); return; } }
+  if (!it && !cl && !inside(ptr.x, ptr.y)) { const pt = petAt(ptr.x, ptr.y); if (pt) { petTap(pt); return; } if (giftAt(ptr.x, ptr.y)) { takeGift(); return; } }
   if (cl) { ptr.clone = cl; ptr.id = e.pointerId; ptr.moved = 0; cl.lock = null; cl.goal = null; canvas.setPointerCapture(e.pointerId); return; }
   if (it) {
     if (it.state === 'held') onRob(); else if (it.state === 'act') setAct(null);
@@ -124,7 +124,7 @@ let loop = 0;
 function frame(now, my) {
   const dt = clamp((now - last) / 1000 || 1 / 60, .001, .05); last = now;
   advance(dt * ctl.slow); draw(); drawPortrait(); drawFoe(dt);
-  canvas.style.cursor = ctl.curHide ? 'none' : ctl.tap ? 'pointer' : ptr.held || ptr.item || ptr.clone ? 'grabbing' : ptr.seen && (cloneAt(ptr.x, ptr.y) || palAt(ptr.x, ptr.y) || petAt(ptr.x, ptr.y) || giftAt(ptr.x, ptr.y) || bedAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y)) ? 'grab' : 'default';
+  canvas.style.cursor = ctl.curHide ? 'none' : ctl.tap ? 'pointer' : ptr.held || ptr.item || ptr.clone ? 'grabbing' : ptr.seen && (cloneAt(ptr.x, ptr.y) || palAt(ptr.x, ptr.y) || petAt(ptr.x, ptr.y) || giftAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y)) ? 'grab' : 'default';
   (pip || window).requestAnimationFrame(t => { if (my === loop) frame(t, my); });
 }
 function startLoop() { const my = ++loop; (pip || window).requestAnimationFrame(t => { if (my === loop) frame(t, my); }); }

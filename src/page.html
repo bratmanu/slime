@@ -31,7 +31,6 @@
     <section class="pane" role="tabpanel" id="shopPaneBuy" aria-labelledby="shopBuy"><select id="shopSlot" aria-label="Что обставляем"></select><div id="shopList" class="cards"></div></section>
     <section class="pane" role="tabpanel" id="shopPaneDay" aria-labelledby="shopDay" hidden>
       <div><p class="lab">На сегодня</p><ul id="dayList"></ul><p class="hint" id="dayAll"></p></div>
-      <div><p class="lab">Грядка</p><button id="bedGo" class="go" type="button">Открыть грядку</button><p class="hint" id="bedHint"></p></div>
       <div><p class="lab" id="dayRow"></p><p class="hint">Заходи каждый день: за возвращение дают от 10 до 40 бульков, чем больше дней подряд, тем больше.</p></div>
     </section>
     <section class="pane" role="tabpanel" id="shopPaneCup" aria-labelledby="shopCup" hidden>
@@ -41,10 +40,6 @@
       <p class="hint">Ещё бульки дают за достижения, по 10, и за мини-игры: до 10 за партию и 10, 15, 25 за новые медали. За партию в шахматы: 10 за победу, 4 за ничью, 2 за проигрыш.</p>
     </section>
   </div>
-</dialog>
-<dialog id="garden" class="win" aria-labelledby="bedTitle">
-  <header><h2 id="bedTitle">Грядка</h2><b id="bedOut"></b><button id="bedClose" class="x" type="button" aria-label="Закрыть">×</button></header>
-  <div class="rows"><ul id="bedList"></ul><p class="hint">Растёт по настоящим часам, даже когда игра закрыта. Полить можно три раза, каждый полив ускоряет рост.</p><div><p class="lab">Семена</p><div id="seedList" class="cards"></div></div></div>
 </dialog>
 <dialog id="album" class="win" aria-labelledby="albTitle">
   <header><h2 id="albTitle">Фотоальбом</h2><b id="albOut"></b><button id="albClose" class="x" type="button" aria-label="Закрыть">×</button></header>
@@ -104,7 +99,7 @@
         <div><p class="lab">Приложение</p><button id="installGo" class="go" type="button" hidden>Установить игру</button><p class="hint" id="installHint"></p></div>
         <fieldset><legend>Разговорчивость</legend><div id="fTalk" class="seg"></div></fieldset>
         <label class="check"><input id="fMeters" type="checkbox"><span>Показывать шкалы</span></label>
-        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды, бульки, покупки, трюки, обстановку, дружбу с соседями, грядку, фотоальбом и достижения. Имя и настройки останутся.</p></div>
+        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды, бульки, покупки, трюки, обстановку, дружбу с соседями, фотоальбом и достижения. Имя и настройки останутся.</p></div>
       </section>
     </div>
   </form>
@@ -152,7 +147,6 @@
 <script src="js/daily.js"></script>
 <script src="js/pets.js"></script>
 <script src="js/holidays.js"></script>
-<script src="js/garden.js"></script>
 <script src="js/album.js"></script>
 <script src="js/goods.js"></script>
 <script src="js/pals.js"></script>

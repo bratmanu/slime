@@ -11,7 +11,7 @@ const ago = t => time - t;
 try {
   const s = JSON.parse(localStorage.getItem('slime') || '{}');
   if (typeof s.trust === 'number') mood.trust = clamp(s.trust, .15, 1);
-  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.eco = ecoFrom(s.eco); mem.place = s.place; if (!(s.eco && s.eco.kit)) mem.eco.kit = Object.keys(PAID).filter(id => (s.tricks || []).some(k => k.startsWith(id + ':')));   // чем уже играли, то остаётся
+  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.eco = ecoFrom(s.eco); if (s.eco && s.eco.bed) dropGarden(s); mem.place = s.place; if (!(s.eco && s.eco.kit)) mem.eco.kit = Object.keys(PAID).filter(id => (s.tricks || []).some(k => k.startsWith(id + ':')));   // чем уже играли, то остаётся
   (s.tricks || []).forEach(k => { mem.tricks.add(k === 'chessbox:играет сам с собой и жульничает' ? 'chessbox:двигает фигуры, пока ты не смотришь' : k); }); mem.xp = s.xp ?? mem.tricks.size * 2;
 } catch { /* память недоступна, знакомимся заново */ }
 if (!mem.eco) mem.eco = ecoFrom();
@@ -168,7 +168,6 @@ const IDLE = [
   ['любуется обновкой', () => !hereSet().length ? 0 : lookNew && isHere(lookNew) ? 6 : .5, admire],
   ['болтает с соседом', () => palHere() ? .9 : 0, palChat],
   ['играет с клоном', () => matchT < 0 && real() ? 1 : 0, () => matchRun(), 'ref'],
-  ['ухаживает за грядкой', () => room.place === 'yard' && beds().some(Boolean) ? beds().some(p => p && thirsty(p)) ? 1.8 : .7 : 0, tendBeds],
   ['показывает трюк', () => mem.eco.tricks.length ? .8 * mood.joy : 0, () => TRICKS[pick(mem.eco.tricks)].run()],
   ['играет с питомцем', () => petHere() ? .9 : 0, petPlay],
   ['выгуливает питомца', () => petHere() ? .45 * mood.energy : 0, petWalk],
@@ -268,7 +267,7 @@ function think(dt) {
   if (held && !ptr.held) for (const it of items) if ((it.state === 'loose' && it.thrown > 0 || it.state === 'drag' && ago(it.born || 0) > .15 && (comboOf(held.id, it.id) || held.id === 'cloner' || it.id === 'cloner')) && Math.hypot(it.x - body.cx, it.y - body.cy) < BODYR() + it.r) { it.thrown = 0; if (ptr.item === it) ptr.item = null; give(it); break; }
 
   if ((talkT -= dt) < 0) { talkT = rand(9, 17) * [1, 2.4, 1, .4][opts.talk]; if (!ptr.held && bubble.t <= 0 && actKind === 'idle' && ctl.eyes !== 'closed') chatter(); }
-  carry(dt); stepClones(dt); if (!desk) { stepTriggers(dt); stepGames(dt); } stepPlace(dt); stepPals(dt); stepPet(dt); stepGarden(); stepAlbum(); stepShop(); matchT -= dt; stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
+  carry(dt); stepClones(dt); if (!desk) { stepTriggers(dt); stepGames(dt); } stepPlace(dt); stepPals(dt); stepPet(dt); stepAlbum(); stepShop(); matchT -= dt; stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
 }
 function carry(dt) {
   if (ctl.off) {   // вторая рука
