@@ -100,8 +100,8 @@ function spr(name, X, Y, rot = 0, flip = 1, size = 1, alpha = 1) {
   ctx.drawImage(s, -Math.floor(s.width / 2), -Math.floor(s.height / 2)); ctx.restore();
 }
 function drawItem(it, alpha = 1) {
-  const n = it.id === 'cookie' && it.bite ? 'cookie' + Math.min(3, it.bite) : it.alt || it.id;
-  spr(n, it.x, it.y, it.rot, it.face || (it.state === 'held' ? dir : 1), it.size, alpha);
+  const n = it.id === 'cookie' && it.bite ? 'cookie' + Math.min(3, it.bite) : it.skin || it.alt || it.id; if (it.ghost > time) alpha *= .12;
+  spr(n, it.x, it.y, it.rot, it.face || (it.state === 'held' ? dir : 1), it.size * (it.big || 1), alpha);
   if (it.id === 'balloon' && it.smile) { rect('#3a1c33', it.x - 3, it.y - 6, 1, 2); rect('#3a1c33', it.x + 1, it.y - 6, 1, 2); rect('#3a1c33', it.x - 2, it.y - 2, 3, 1); }
   if (it.lit) { const [a, b] = local(it, 3, -7); rect(pick(['#ffd24a', '#ff8a3c', '#ffffff']), a - 1, b - 1, 3, 3); }
 }
@@ -245,7 +245,7 @@ function draw() {
   for (const p of props) if (p.back) p.draw(p);
   if (!free) drawPals(); drawPet();
   if (!ctl.hidden) shadow(body.cx, (body.right - body.left) / 2, body.bottom);
-  for (const it of items) if (it.state !== 'held' && it.state !== 'gone' && !it.inside && !(ctl.off && ctl.off.it === it)) { shadow(it.x, it.r, it.y + it.r); drawItem(it); }
+  for (const it of items) if (it.state !== 'held' && it.state !== 'gone' && !it.inside && !(ctl.off && ctl.off.it === it)) { shadow(it.x, it.r * Math.min(1.6, it.big || 1), it.y + it.r); drawItem(it); }
   drawClones();
   if (!ctl.hidden) { drawArms(false); drawBody(); }
   for (const it of items) if (it.inside) drawItem(it, .6);

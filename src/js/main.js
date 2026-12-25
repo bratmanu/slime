@@ -14,7 +14,7 @@ canvas.addEventListener('pointerdown', e => {
   if (cl) { ptr.clone = cl; ptr.id = e.pointerId; ptr.moved = 0; cl.lock = null; cl.goal = null; canvas.setPointerCapture(e.pointerId); return; }
   if (it) {
     if (it.state === 'held') onRob(); else if (it.state === 'act') setAct(null);
-    dragItem(it, e); it.born = time + .9; canvas.setPointerCapture(e.pointerId); return;
+    ptr.moved = 0; ptr.itemAt = performance.now(); dragItem(it, e); it.born = time + .9; canvas.setPointerCapture(e.pointerId); return;
   }
   if (lampHere(ptr.x, ptr.y)) { feat('lamp'); lampTap(); room.lamp = !room.lamp; sfx(1300, .04, 'square', .08); return; }
   if (!inside(ptr.x, ptr.y)) return;
@@ -42,6 +42,7 @@ function release(e) {
     it.state = 'loose'; it.cool = 0; it.thrown = 2.5;
     it.vx = clamp(it.vx, -380, 380); it.vy = clamp(it.vy, -380, 380); const near = cloneAt(ptr.x, ptr.y);
     if (ptr.fromBar && ptr.moved < 4) serve(it); else if (near && !near.tmp && e.type === 'pointerup') giveClone(near, it);
+    if (!ptr.fromBar && ptr.moved < 3 && performance.now() - ptr.itemAt < 420 && e.type === 'pointerup' && !stageBusy()) { it.thrown = 0; it.vx = it.vy = 0; it.cool = 1; useItem(it); } else tipUse();
     ptr.fromBar = false;
   } else if (ptr.held) {
     ptr.held = false;

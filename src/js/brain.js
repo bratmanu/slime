@@ -97,7 +97,7 @@ function give(it) {
   if (held && held !== it && comboOf(held.id, it.id)) return combine(held, it);
   if (held && held !== it && (held.id === 'cloner' || it.id === 'cloner')) { const m = it.id === 'cloner' ? it : held, q = m === it ? held : it; q.homing = q.thrown = m.homing = m.thrown = 0; held = m; m.state = 'held'; setAct(cloneThing(m, q), 'клонирует вещь', 'item'); q.state = 'act'; q.still = true; mixAct = act; plays = 0; bag = []; return; }
   if (held && held !== it) letGo(false);
-  held = it; it.state = 'held'; it.vx = it.vy = it.vr = 0; it.rot = 0; it.cool = it.homing = 0;
+  held = it; it.state = 'held'; it.vx = it.vy = it.vr = 0; it.rot = 0; it.skin = it.job = null; it.big = 1; it.cool = it.homing = 0;
   const offer = it.id === 'chessbox' && it.thrown > 0 && !(offerT > time);
   setAct(null); idleT = .9; plays = 0; playMax = 3 + Math.random() * 3 | 0; bag = []; mem.last = it.id;
   feel({ joy: .12, bore: -.35, anger: -.08, trust: it.thrown > 0 ? .03 : 0, hunger: 0 });
@@ -262,6 +262,7 @@ function think(dt) {
     else { const list = IDLE.filter(b => !desk || !DESK_OFF.includes(b[0])).map(b => [b, Math.max(0, b[1]()) * (b[0] === mem.did ? .25 : 1)]), b = weighted(list); mem.did = b[0]; setAct(b[2](), b[0], b[3]); }
   }
   if (ptr.item && !held && !ptr.held && !['beg', 'ref'].includes(actKind) && actKind !== 'react' && mood.fear < .6 && mood.anger < .6) setAct(beg(ptr.item), 'тянется за вещью', 'beg');
+  stepHandsOn(dt);
   // подарок коснулся слайма
   if (!ptr.held && !held) for (const it of items) if ((actKind !== 'ref' || it.thrown > 0 || it.state === 'drag') && (it.state === 'loose' && it.cool <= 0 || it.state === 'drag' && ago(it.born || 0) > .15) && Math.hypot(it.x - body.cx, it.y - body.cy) < BODYR() + it.r - 1) { if (ptr.item === it) ptr.item = null; give(it); break; }
   if (held && !ptr.held) for (const it of items) if ((it.state === 'loose' && it.thrown > 0 || it.state === 'drag' && ago(it.born || 0) > .15 && (comboOf(held.id, it.id) || held.id === 'cloner' || it.id === 'cloner')) && Math.hypot(it.x - body.cx, it.y - body.cy) < BODYR() + it.r) { it.thrown = 0; if (ptr.item === it) ptr.item = null; give(it); break; }

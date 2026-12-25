@@ -43,22 +43,23 @@ function stepItem(it, dt) {
     it.vx += ((nx - it.x) / dt - it.vx) * ease(20, dt); it.vy += ((ny - it.y) / dt - it.vy) * ease(20, dt);
     it.x = nx; it.y = ny; it.rot *= 1 - ease(6, dt); return;
   }
-  if (it.state === 'held') return;
+  if (it.state === 'held' || it.state === 'rx') return;
   if (it.still) return;
   if ((it.homing -= dt) > 0) { it.vx = clamp((body.cx - it.x) * 7, -260, 260); if (it.vy < 40) it.vy = 40; }   // поданное из меню само находит слайма
-  it.vy += airG() * (it.grav ?? d.grav ?? 1) * dt;
+  it.vy += airG() * (it.floaty > time ? -.05 : it.grav ?? d.grav ?? 1) * dt;
   const dr = d.drag || .1; it.vx *= 1 - dr * dt; it.vy *= 1 - dr * dt;
   const oy = it.y; it.x += it.vx * dt; it.y += it.vy * dt; it.rot += it.vr * dt;
   const b = d.bounce ?? .35;
   let lvl = FLOOR;
   if (!(it.homing > 0)) for (const p of plats) if (it.x > p.x0 && it.x < p.x1 && oy + it.r <= p.y + .6 && p.y < lvl) lvl = p.y;
   if (it.y + it.r > lvl) {
-    it.y = lvl - it.r;
+    it.y = lvl - it.r; if (it.vy > 150) { landed(it, Math.hypot(it.vx, it.vy)); if (it.state !== 'loose' && it.state !== 'act') return; }
     if (it.vy > 45) { sfx(140 + it.vy, .05, 'triangle', .05); it.vy *= -b; it.hits = (it.hits || 0) + 1; } else it.vy = 0;
     it.vx *= 1 - (d.round ? .5 : 5) * dt * (it.vy ? 8 : 1);
     if (d.round) it.vr = it.vx / it.r; else { it.vr = 0; const rest = Math.round(it.rot / Math.PI) * Math.PI; it.rot += (rest - it.rot) * ease(14, dt); }
   }
   if (it.y < it.r) { it.y = it.r; it.vy = Math.abs(it.vy) * b; }
+  if ((it.x < it.r || it.x > W - it.r) && Math.abs(it.vx) > 190) { landed(it, Math.abs(it.vx) * 1.15); if (it.state !== 'loose' && it.state !== 'act') return; }
   if (it.x < it.r) { it.x = it.r; it.vx = Math.abs(it.vx) * Math.max(b, .4); }
   if (it.x > W - it.r) { it.x = W - it.r; it.vx = -Math.abs(it.vx) * Math.max(b, .4); }
 }
@@ -81,9 +82,9 @@ function stepFx(dt) {
     if ((p.life -= dt) < 0) fx.splice(i, 1);
   }
   if (fx.length > 260) fx.splice(0, fx.length - 260);
-  for (let i = props.length - 1; i >= 0; i--) {
-    const p = props[i]; p.t += dt; p.step(p, dt);
-    if ((p.life -= dt) <= 0) props.splice(props.indexOf(p), 1);
+  for (const p of [...props].reverse()) {
+    if (!props.includes(p)) continue; p.t += dt; p.step(p, dt);   // шаг одной вещи может убрать другие
+    if ((p.life -= dt) <= 0 && props.includes(p)) props.splice(props.indexOf(p), 1);
   }
   room.shake = Math.max(0, room.shake - dt * 2.5); room.flash = Math.max(0, room.flash - dt * 3);
 }
