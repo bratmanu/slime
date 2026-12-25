@@ -36,7 +36,7 @@ function* craftScene(a, b, id) {
   }
   a.inside = b.inside = false; a.size = b.size = 1; removeItem(a); removeItem(b); if (id !== 'ufo') room.shake = .5; room.flash = .8; puff(X, Y, 30, { icon: 'star', v: 110, life: 1 }); sfx(523, .1, 'square', .08); setTimeout(() => sfx(784, .1, 'square', .08), 90); setTimeout(() => sfx(1047, .25, 'square', .08), 180);
   const it = makeItem(id, X, Y), { chain, i } = MADE[id], first = locked(id), last = i === chain.steps.length - 1; it.state = 'act'; snag(it); ctl.noarms = ctl.arms = false; ctl.pal = null; ctl.lean = 0; hold(19, -10); mem.last = id;
-  mem.tricks.add('craft:' + id); refreshBar(); care(first ? 5 : 1); checkHats(); if (first && !last) toast(`Этап ${i + 1} из ${chain.steps.length}. Можно собрать дальше`);
+  mem.tricks.add('craft:' + id); dayDid('craft'); refreshBar(); care(first ? 5 : 1); checkHats(); if (first && !last) toast(`Этап ${i + 1} из ${chain.steps.length}. Можно собрать дальше`);
   ctl.eyes = 'hearts'; ctl.mouth = 'big'; yield* during(.4, u => { it.size = .3 + u * 1.1; }); it.size = 1.4; speak(`${ITEMS[id].name.toUpperCase()}!`, 1.4); yield* wait(1.4); it.size = 1;
   feel({ joy: .2, bore: -.6 }); if (!last) yield* tell(pick(['а ведь можно и дальше', 'это ещё не всё', 'не хватает одной детали']), 1.6); else yield* hop(0, 30);
 }

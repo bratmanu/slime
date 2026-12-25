@@ -51,7 +51,7 @@ function stepClones(dt) {
 }
 const emoteAt = (c, icon) => fx.push({ x: c.x, y: c.y - c.r * 2 - 4, vx: 0, vy: -14, g: 0, life: 1.2, icon, sway: 5, r: 1, c: '#fff' });
 function drawClones() {
-  for (const c of clones) { shadow(c.x, c.r, c.y); blob(c); const q = c.hand || ownHand(c); if (q && !q.hide) { const X = c.x + q.dx * .72, Y = c.y - c.r + q.dy * .72; spr(q.s, X, Y, q.r, q.f, q.z * .8); disc(PALS[c.pal][0], X - q.f * 3, Y + 1, 2); rect(PALS[c.pal][2], X - q.f * 3 - 1, Y, 3, 3); } }
+  for (const c of clones) { shadow(c.x, c.r, c.y); const k = cloneLook(c), cp = PALS[k.pal] || k.pal; blob(k); const q = c.hand || ownHand(c); if (q && !q.hide) { const X = c.x + q.dx * .72, Y = c.y - c.r + q.dy * .72; spr(q.s, X, Y, q.r, q.f, q.z * .8); disc(cp[0], X - q.f * 3, Y + 1, 2); rect(cp[2], X - q.f * 3 - 1, Y, 3, 3); } }
 }
 function dropClone() {   // отпустили мышь
   const c = ptr.clone; ptr.clone = null; c.vx = clamp(c.vx, -380, 380); c.vy = clamp(c.vy, -380, 300);

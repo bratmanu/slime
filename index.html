@@ -145,7 +145,7 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
 @media (max-width: 430px) { .recipe { grid-template-columns: 40px 8px 40px 8px 40px 1fr; gap: 6px; font-size: 11px; } }
 
 .win[open] { display: block; }
-#show .list { list-style: none; margin: 0; padding: 3px; display: grid; gap: 9px; max-height: min(400px, calc(100dvh - 330px)); min-height: 180px; overflow-y: auto; overscroll-behavior: contain; align-content: start; }
+#show .list { list-style: none; margin: 0; padding: 3px; display: grid; gap: 9px; max-height: min(400px, calc(100dvh - 385px)); min-height: 180px; overflow-y: auto; overscroll-behavior: contain; align-content: start; }
 .list:focus-visible, #moves:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3px; }
 .scene, .list li { display: grid; grid-template-columns: 44px 1fr; gap: 11px; align-items: center; text-align: left; padding: 8px 10px; background: #fff; box-shadow: 0 0 0 3px var(--ink); }
 .list li { grid-template-columns: 44px 1fr 20px; background: #c9d3de; }
@@ -157,8 +157,8 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
 .tabs.two { grid-template-columns: 1fr 1fr; } .seg.five { grid-template-columns: repeat(5, 1fr); } .seg.foes { grid-template-columns: repeat(4, 1fr); }
 .seg.foes span { font-size: 11px; padding: 8px 1px; }
 #random { padding: 11px; margin: 3px; background: var(--hot); } #random:hover { background: #ffd08a; }
-#achGroup { font: inherit; color: inherit; margin: 3px; padding: 9px; background: #fff; border: 0; border-radius: 0; box-shadow: 0 0 0 3px var(--ink); }
-#achGroup:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3px; }
+#achGroup, #shopSlot { font: inherit; color: inherit; margin: 3px; padding: 9px; background: #fff; border: 0; border-radius: 0; box-shadow: 0 0 0 3px var(--ink); }
+#achGroup:focus-visible, #shopSlot:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3px; }
 #achBar { background: #4fae5b; }
 #scenes { position: relative; } #scenes.fresh::after { content: '!'; position: absolute; top: -6px; right: -6px; width: 18px; height: 18px; line-height: 18px; text-align: center; background: #e8434f; color: #fff; pointer-events: none; }
 #cap { position: fixed; left: 50%; top: 40%; transform: translate(-50%, -50%); z-index: 1; pointer-events: none; text-align: center; font-size: clamp(22px, 6.2vw, 40px); line-height: 1.15; color: #fff; padding: 10px 22px; width: max-content; max-width: calc(100vw - 50px); box-sizing: border-box; background: var(--ink); white-space: pre-line; }
@@ -178,13 +178,13 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
 #chess { width: min(430px, calc(100vw - 24px)); } #chess .rows { gap: 12px; padding: 13px 16px 16px; }
 .versus { display: grid; grid-template-columns: 76px 1fr; gap: 14px; align-items: center; } .versus > div { min-width: 0; } .versus canvas { width: 70px; height: 60px; margin: 3px; image-rendering: pixelated; box-shadow: 0 0 0 3px var(--ink); }
 .versus p { margin: 5px 0 0; font-weight: 400; min-height: 32px; } .versus small { font-weight: 400; } #moves { min-height: 0; white-space: pre; overflow-x: auto; padding: 3px 0; scrollbar-width: none; }
-.table { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 9px; width: min(100%, calc(100dvh - 400px)); min-width: 250px; margin: 3px auto; }
+.table { display: grid; grid-template-columns: 10px minmax(0, 1fr); gap: 9px; width: min(100%, calc(100dvh - 455px)); min-width: 250px; margin: 3px auto; }
 #eval { background: #4a4258; box-shadow: 0 0 0 3px var(--ink); } #eval b { display: block; height: 100%; background: #fff; transform-origin: 0 100%; transition: transform .3s; }
 #board { display: grid; grid-template-columns: repeat(8, 1fr); box-shadow: 0 0 0 3px var(--ink); }
 #board button { aspect-ratio: 1; padding: 0; box-shadow: none; position: relative; display: grid; place-items: center; min-width: 0; } #board .lt { background: #f3dfb4; } #board .dk { background: #c08457; }
 #board canvas { width: 84%; image-rendering: pixelated; pointer-events: none; } #board .last { background: #ffd24a; } #board .dk.last { background: #e0a93a; } #board .sel { background: #74c95c; } #board .chk { background: #e8434f; }
 #board .to::after { content: ''; position: absolute; width: 26%; height: 26%; background: #3f78d6; box-shadow: 0 0 0 2px #fff; } #board button:focus-visible { outline: 3px solid #3f78d6; outline-offset: -3px; z-index: 1; }
-.cbtn { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 3px; } .cbtn button { padding: 8px 4px; } button:disabled { opacity: .5; cursor: default; }
+.cbtn { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; margin: 3px; } .cbtn button { padding: 8px 4px; } button:disabled { opacity: .5; cursor: default; }
 #promo { display: flex; gap: 9px; justify-content: center; } #promo[hidden] { display: none; } #promo canvas { width: 40px; image-rendering: pixelated; display: block; padding: 4px; }
 @media (prefers-reduced-motion: reduce) { #eval b { transition: none; } }
 @media (max-width: 430px) { .seg.five span { font-size: 11px; } #corner { gap: 7px; } }
@@ -199,10 +199,31 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
 #score { display: none; position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 1; align-items: stretch; background: var(--paper); box-shadow: 0 0 0 3px var(--ink); white-space: nowrap; font-size: 14px; }
 .playing #score { display: flex; } #scoreT { padding: 9px 13px; } #quit { background: #e8434f; color: #fff; padding: 8px 11px; } #quit:hover { background: #f35a64; }
 .playing #now, .playing #corner, .playing #dock { visibility: hidden; } .playing #now * { visibility: hidden; pointer-events: none; }
-#mapList { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 3px; }
-#mapList button { display: grid; gap: 4px; padding: 0 0 9px; text-align: left; } #mapList canvas { width: 100%; height: auto; image-rendering: pixelated; display: block; margin-bottom: 4px; } #mapList b, #mapList small { padding: 0 10px; } #mapList small { font-weight: 400; font-size: 12px; }
-#mapList button:disabled { opacity: 1; } #mapList .here { background: var(--hot); } #mapList .shut { background: #c9d3de; } #mapList .shut canvas { filter: grayscale(1) brightness(.6); }
-@media (max-width: 430px) { #score { font-size: 11px; max-width: calc(100vw - 20px); } #scoreT { padding: 9px 8px; } .tabs button { font-size: 11px; } #mapList { gap: 11px; } #mapList small { font-size: 11px; } }
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 3px; }
+.cards button { display: grid; gap: 4px; padding: 0 0 9px; text-align: left; } .cards canvas { width: 100%; height: auto; image-rendering: pixelated; display: block; margin-bottom: 4px; } .cards b, .cards small { padding: 0 10px; } .cards small { font-weight: 400; font-size: 12px; }
+.cards button:disabled { opacity: 1; } .cards .here { background: var(--hot); } .cards .shut { background: #c9d3de; } .cards .shut canvas { filter: grayscale(1) brightness(.6); }
+@media (max-width: 430px) { #score { font-size: 11px; max-width: calc(100vw - 20px); } #scoreT { padding: 9px 8px; } .tabs button { font-size: 11px; } .cards { gap: 11px; } .cards small { font-size: 11px; } }
+#bulkBtn { display: flex; align-items: center; justify-content: center; gap: 7px; background: var(--hot); } #bulkBtn:hover { background: #ffd08a; } #bulkBtn canvas { height: 17px; image-rendering: pixelated; }
+#bulkOut { margin-left: auto; font-size: 14px; white-space: nowrap; }
+.tabs.two { grid-template-columns: 1fr 1fr; } .tabs [aria-selected=true] { background: var(--ink); color: var(--hot); box-shadow: none; }
+.cards .own { background: #fff; } .cards button:not(:disabled) small { text-decoration: underline; }
+.go { padding: 10px 14px; margin: 3px; background: #4fae5b; color: #fff; } .go:hover { background: #3f9150; } .go:disabled { background: #c9d3de; color: var(--ink); cursor: default; }
+#palList { margin: 0; padding: 0; list-style: none; display: grid; gap: 7px; }
+
+.tabs.three { grid-template-columns: repeat(3, 1fr); }
+#dayList { margin: 0; padding: 3px; list-style: none; display: grid; gap: 12px; }
+#dayList li { display: grid; grid-template-columns: 1fr auto; gap: 7px 12px; padding: 10px 12px; background: #fff; box-shadow: 0 0 0 3px var(--ink); } #dayList li.done { background: #c3ec86; }
+#dayList .meter { grid-column: span 2; height: 8px; } #dayList .meter b { background: #4fae5b; }
+#matchGo { margin-right: 13px; margin-bottom: 10px; }
+
+#bedOut, #albOut { margin-left: auto; font-size: 14px; white-space: nowrap; }
+#bedList { margin: 0; padding: 3px; list-style: none; display: grid; gap: 12px; } #garden .rows { gap: 14px; } #garden .rows > .hint { margin: 0; }
+#bedList li { display: grid; grid-template-columns: 60px 1fr auto; gap: 11px; align-items: center; background: #fff; box-shadow: 0 0 0 3px var(--ink); padding-right: 9px; min-height: 54px; } #bedList li.done { background: #c3ec86; }
+#bedList canvas { width: 60px; image-rendering: pixelated; display: block; } #bedList b, #bedList small { display: block; } #bedList small { font-weight: 400; font-size: 12px; margin-top: 2px; } #bedList .meter { height: 6px; margin: 7px 3px 4px; } #bedList .meter b { background: #4fae5b; } #bedList .go { padding: 9px 8px; font-size: 12px; }
+#albGrid { display: grid; gap: 14px; } #albGrid[hidden] { display: none; } #albGrid .hint { margin: 0; } #albSnap, #albGo { justify-self: start; }
+#albList img { width: 100%; image-rendering: pixelated; display: block; margin-bottom: 4px; } #albList button { align-content: start; } #albList button small { text-decoration: none; }
+#albImg { width: calc(100% - 6px); margin: 3px 3px 14px; image-rendering: pixelated; display: block; box-shadow: 0 0 0 3px var(--ink); } #albName { margin-bottom: 0; overflow-wrap: anywhere; } #albDate { margin: 4px 0 14px; }
+#albSave { display: grid; place-items: center; background: var(--paper); color: inherit; text-decoration: none; box-shadow: 0 0 0 3px var(--ink); padding: 8px 4px; } #albSave:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3px; } #albBack { grid-column: span 2; }
 </style>
 </head>
 <body>
@@ -212,26 +233,55 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
 <div id="say"></div>
 <div id="toast" role="status" hidden></div>
 <div id="cap" role="status" hidden></div><div id="tags" aria-hidden="true"></div>
-<div id="corner"><button id="where" type="button">Комната</button><button id="gear" type="button">Настройки</button><button id="mute" type="button" aria-pressed="false">Звук вкл</button><button id="scenes" type="button">Достижения</button></div>
+<div id="corner"><button id="bulkBtn" type="button"><span id="bulkN">0</span></button><button id="where" type="button">Комната</button><button id="gear" type="button">Настройки</button><button id="mute" type="button" aria-pressed="false">Звук вкл</button><button id="scenes" type="button">Достижения</button></div>
 <dialog id="show" class="win" aria-labelledby="showTitle">
   <header><h2 id="showTitle">Достижения</h2><button id="showClose" class="x" type="button" aria-label="Закрыть">×</button></header>
   <div class="rows">
-    <section class="pane" id="paneAch"><p class="lab">Открыто <span id="achOut"></span></p><div class="meter"><b id="achBar"></b></div><select id="achGroup" aria-label="Раздел достижений"></select><ul id="achList" class="list" tabindex="0" aria-label="Достижения"></ul></section>
+    <section class="pane" id="paneAch"><p class="lab">Открыто <span id="achOut"></span></p><div class="meter"><b id="achBar"></b></div><select id="achGroup" aria-label="Раздел достижений"></select><button id="albGo" class="go" type="button">Фотоальбом</button><ul id="achList" class="list" tabindex="0" aria-label="Достижения"></ul></section>
+  </div>
+</dialog>
+<dialog id="shop" class="win" aria-labelledby="shopTitle">
+  <header><h2 id="shopTitle">Лавка</h2><b id="bulkOut"></b><button id="shopClose" class="x" type="button" aria-label="Закрыть">×</button></header>
+  <div class="rows">
+    <div class="seg tabs three" role="tablist" aria-label="Разделы"><button type="button" role="tab" id="shopBuy" aria-controls="shopPaneBuy">Лавка</button><button type="button" role="tab" id="shopDay" aria-controls="shopPaneDay">Задания</button><button type="button" role="tab" id="shopCup" aria-controls="shopPaneCup">Турнир</button></div>
+    <section class="pane" role="tabpanel" id="shopPaneBuy" aria-labelledby="shopBuy"><select id="shopSlot" aria-label="Что обставляем"></select><div id="shopList" class="cards"></div></section>
+    <section class="pane" role="tabpanel" id="shopPaneDay" aria-labelledby="shopDay" hidden>
+      <div><p class="lab">На сегодня</p><ul id="dayList"></ul><p class="hint" id="dayAll"></p></div>
+      <div><p class="lab">Грядка</p><button id="bedGo" class="go" type="button">Открыть грядку</button><p class="hint" id="bedHint"></p></div>
+      <div><p class="lab" id="dayRow"></p><p class="hint">Заходи каждый день: за возвращение дают от 10 до 40 бульков, чем больше дней подряд, тем больше.</p></div>
+    </section>
+    <section class="pane" role="tabpanel" id="shopPaneCup" aria-labelledby="shopCup" hidden>
+      <div><p class="lab" id="cupWins"></p><button id="cupGo" class="go" type="button">Начать турнир</button><p class="hint" id="cupWho"></p><p class="hint">Призы: 60, 30, 15 или 5 бульков.</p></div>
+      <div><button id="matchGo" class="go" type="button">Мяч с клоном</button><button id="cloneChess" class="go" type="button">Шахматы с клоном</button><p class="hint" id="matchHint"></p></div>
+      <div><p class="lab">Соседи</p><ul id="palList"></ul><p class="hint">Нажми на соседа, он загадает вещь. Поднеси её ему: до 20 бульков.</p></div>
+      <p class="hint">Ещё бульки дают за достижения, по 10, и за мини-игры: до 10 за партию и 10, 15, 25 за новые медали. За партию в шахматы: 10 за победу, 4 за ничью, 2 за проигрыш.</p>
+    </section>
+  </div>
+</dialog>
+<dialog id="garden" class="win" aria-labelledby="bedTitle">
+  <header><h2 id="bedTitle">Грядка</h2><b id="bedOut"></b><button id="bedClose" class="x" type="button" aria-label="Закрыть">×</button></header>
+  <div class="rows"><ul id="bedList"></ul><p class="hint">Растёт по настоящим часам, даже когда игра закрыта. Полить можно три раза, каждый полив ускоряет рост.</p><div><p class="lab">Семена</p><div id="seedList" class="cards"></div></div></div>
+</dialog>
+<dialog id="album" class="win" aria-labelledby="albTitle">
+  <header><h2 id="albTitle">Фотоальбом</h2><b id="albOut"></b><button id="albClose" class="x" type="button" aria-label="Закрыть">×</button></header>
+  <div class="rows">
+    <div id="albGrid"><button id="albSnap" class="go" type="button">Сделать снимок</button><p class="hint" id="albEmpty">Пока пусто. Снимки появляются сами, когда ты открываешь достижения.</p><div id="albList" class="cards"></div></div>
+    <div id="albBig" hidden><img id="albImg" alt=""><p class="lab" id="albName"></p><p class="hint" id="albDate"></p><div class="cbtn"><button id="albPrev" type="button">Назад</button><button id="albNext" type="button">Вперёд</button><a id="albSave">Скачать</a><button id="albDel" type="button">Удалить</button><button id="albBack" type="button">Все снимки</button></div></div>
   </div>
 </dialog>
 <dialog id="map" class="win" aria-labelledby="mapTitle">
   <header><h2 id="mapTitle">Куда пойдём</h2><button id="mapClose" class="x" type="button" aria-label="Закрыть">×</button></header>
-  <div class="rows"><div id="mapList"></div></div>
+  <div class="rows"><div id="mapList" class="cards"></div></div>
 </dialog>
 <dialog id="chess" class="win" aria-labelledby="chessTitle">
-  <header><h2 id="chessTitle">Шахматы</h2><button id="chessClose" class="x" type="button" aria-label="Закрыть">×</button></header>
+  <header><h2 id="chessTitle">Ты против слайма</h2><button id="chessClose" class="x" type="button" aria-label="Закрыть">×</button></header>
   <div class="rows">
     <div class="versus"><canvas id="foePic" width="58" height="50" aria-hidden="true"></canvas><div><b id="foeName"></b> <small id="foeTag"></small><p id="foeSay" role="status"></p></div></div>
     <div class="table"><div id="eval" aria-hidden="true"><b id="evalBar"></b></div><div id="board" role="group" aria-label="Шахматная доска"></div></div>
     <div id="promo" role="group" aria-label="Во что превратить пешку" hidden></div>
     <div class="versus"><canvas id="mePic" width="58" height="50" aria-hidden="true"></canvas><div><b id="turn" role="status"></b><p id="moves" tabindex="0" aria-label="Запись ходов"></p></div></div>
-    <div class="cbtn"><button id="newG" type="button">Заново</button><button id="back" type="button">Ход назад</button><button id="side" type="button">Я за белых</button></div>
-    <div id="foes" class="seg foes" role="radiogroup" aria-label="Соперник"></div>
+    <div class="cbtn"><button id="newG" type="button">Заново</button><button id="back" type="button">Ход назад</button><button id="side" type="button">Я за белых</button><button id="puz" type="button">Задача дня</button></div>
+    <div><p class="lab" id="foesLab">Кого изображает слайм</p><div id="foes" class="seg foes" role="radiogroup" aria-labelledby="foesLab"></div></div>
   </div>
 </dialog>
 <dialog id="settings" class="win" aria-labelledby="dlgTitle">
@@ -268,7 +318,7 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
       <section class="pane" role="tabpanel" id="paneGame" aria-labelledby="tabGame">
         <fieldset><legend>Разговорчивость</legend><div id="fTalk" class="seg"></div></fieldset>
         <label class="check"><input id="fMeters" type="checkbox"><span>Показывать шкалы</span></label>
-        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды и достижения. Имя и настройки останутся.</p></div>
+        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды, бульки, обстановку, дружбу с соседями, грядку, фотоальбом и достижения. Имя и настройки останутся.</p></div>
       </section>
     </div>
   </form>
@@ -1893,6 +1943,7 @@ const cur4 = PALS.orange.map(hex2), pal = { outline: '#5b1a35', dark: '#e2552f',
 let pal32 = [0, 0, 0, 0];
 function stepPalette(dt) {
   const t = (PALS[ctl.pal] || PALS[mood.anger > .7 ? 'red' : mood.fear > .75 ? 'blue' : opts.color]).map(hex2), k = ease(5, dt);
+  if (opts.color === 'rainbow' && !ctl.pal && mood.anger <= .7 && mood.fear <= .75) { const q = time * .35 % 6, a = RAINBOW4[q | 0], b = RAINBOW4[((q | 0) + 1) % 6]; t.forEach((c, i) => c.forEach((v, j) => { c[j] = a[i][j] + (b[i][j] - a[i][j]) * (q % 1); })); }
   cur4.forEach((c, i) => c.forEach((v, j) => { c[j] += (t[i][j] - v) * k; }));
   const r = cur4.map(c => c.map(Math.round));
   ['outline', 'dark', 'base', 'light'].forEach((n, i) => { pal[n] = `rgb(${r[i]})`; });
@@ -1917,14 +1968,20 @@ function paintRoom(day) {
   bg = document.createElement('canvas'); bg.width = W; bg.height = H;
   const g = bg.getContext('2d'), r = (c, X, Y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(X), Math.round(Y), w, h); };
   if (room.place === 'space') day = 'night';
-  if (room.place !== 'room') PLACES[room.place].paint(r, day); else {
+  if (room.place !== 'room') { PLACES[room.place].paint(r, day); for (const k of hereSet()) decoOf(k).paint?.(r, ...outAt(k)); } else {
+  const dw = decoOf('wall'), df = decoOf('floor'), dp = decoOf('pouf');
+  if (dw) dw.paint(r); else {
   r('#a9cbdc', 0, 0, W, FLOOR);
   for (let j = 0; j * 11 < FLOOR - 8; j++) for (let i = 0; i * 16 < W + 16; i++) {   // обои
     const X = i * 16 + (j % 2) * 8, Y = FLOOR - 16 - j * 11; r('#bcd9e7', X, Y, 1, 3); r('#bcd9e7', X - 1, Y + 1, 3, 1);
   }
   r('#e6f2f7', 0, FLOOR - 6, W, 5); r('#8db3c8', 0, FLOOR - 7, W, 1); r('#8db3c8', 0, FLOOR - 1, W, 1);
+  }
+  if (df) df.paint(r); else {
   r('#4d7ea8', 0, FLOOR, W, H - FLOOR); r('#6c9cc4', 0, FLOOR, W, 1);
   for (let Y = FLOOR + 3; Y < H; Y++) for (let X = 0; X < W; X++) if (BAYER[(Y & 3) * 4 + (X & 3)] < (Y - FLOOR) / (H - FLOOR) * .9) r('#41709a', X, Y, 1, 1);
+  }
+  if (decoOf('rug')) decoOf('rug').paint(r);
   // окно
   const { x: wx, y: wy, w, h } = room.win, sky = { day: ['#7cc8f2', '#b9e6fa'], dusk: ['#f2866f', '#ffc98a'], night: ['#1f2550', '#38407a'] }[day];
   r('#3a1c33', wx - 3, wy - 3, w + 6, h + 6); r('#f6fbfd', wx - 2, wy - 2, w + 4, h + 4);
@@ -1937,10 +1994,14 @@ function paintRoom(day) {
   r('#3a1c33', s.x0, s.y, sw, 5); r('#d9975a', s.x0 + 1, s.y + 1, sw - 2, 2); r('#9b5a35', s.x0 + 1, s.y + 3, sw - 2, 1);
   r('#3a1c33', s.x0 + 5, s.y + 5, 2, 4); r('#3a1c33', s.x1 - 7, s.y + 5, 2, 4);
   // пуфик
+  if (dp) dp.paint(r); else {
   const p = plats[0], pw = p.x1 - p.x0;
   r('#3a1c33', p.x0, p.y, pw, 11); r('#8a5bd0', p.x0 + 1, p.y + 1, pw - 2, 9); r('#b28be8', p.x0 + 1, p.y + 1, pw - 2, 2); r('#6a3fb0', p.x0 + 1, p.y + 7, pw - 2, 3);
   r('#a9cbdc', p.x0, p.y, 1, 1); r('#a9cbdc', p.x1 - 1, p.y, 1, 1); r('#ffd24a', p.x0 + pw / 2 - 1, p.y + 4, 2, 2);
   }
+  for (const k of FRONTS) if (decoOf(k)) decoOf(k).paint(r, ...decoAt(k));
+  }
+  paintHoliday(r);
   // лампа: стойка
   const L = room.lampX; r('#3a1c33', L - 1, FLOOR - 50, 2, 48); r('#3a1c33', L - 6, FLOOR - 3, 12, 3);
   if (!room.lamp) { g.globalCompositeOperation = 'multiply'; r(day === 'day' ? '#b9bfe0' : '#5a5f9c', 0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
@@ -1949,8 +2010,9 @@ function paintRoom(day) {
     for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) { const d = Math.hypot(X - L, (Y - FLOOR + 48) * 1.1) / 95; if (d < BAYER[(Y & 3) * 4 + (X & 3)] * .9 + .1) r('#3d2c14', X, Y, 1, 1); }
     g.globalCompositeOperation = 'source-over';
   }
-  const lamp = room.lamp ? ['#ffd24a', '#fff2a8'] : ['#8a7a9c', '#a396b4'];
+  const dl = room.place === 'room' && decoOf('lamp'), lamp = room.lamp ? dl ? dl.shade : ['#ffd24a', '#fff2a8'] : ['#8a7a9c', '#a396b4'];
   for (let i = 0; i < 12; i++) { const hw = 5 + (i >> 1); r('#3a1c33', L - hw - 1, FLOOR - 60 + i, hw * 2 + 2, 1); if (i && i < 11) { r(lamp[0], L - hw, FLOOR - 60 + i, hw * 2, 1); r(lamp[1], L - hw + 2, FLOOR - 60 + i, 3, 1); } }
+  if (dl && dl.over && room.lamp) dl.over(r, L);
 }
 
 /* ── Спрайты ── */
@@ -2095,11 +2157,12 @@ function shadow(cx, rx, bottom) {
 function draw() {
   measure();
   const sky = ctl.sky || partOfDay(), lamp = room.lamp; room.lamp = lamp && !ctl.dark;   // темнота на время сцены, лампа после неё как была
-  const key = room.place + sky + room.lamp; if (key !== bgKey) { bgKey = key; paintRoom(sky); } room.lamp = lamp;
+  const key = holiday() + mdNow() + room.place + sky + room.lamp; if (key !== bgKey) { bgKey = key; paintRoom(sky); } room.lamp = lamp;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (room.shake) ctx.translate(Math.round(rand(-3, 3) * room.shake), Math.round(rand(-3, 3) * room.shake));
-  ctx.drawImage(bg, 0, 0); if (PLACES[room.place].live) PLACES[room.place].live(sky);
+  ctx.drawImage(bg, 0, 0); if (PLACES[room.place].live) PLACES[room.place].live(sky); liveHoliday(); drawBeds();
   for (const p of props) if (p.back) p.draw(p);
+  drawPals(); drawPet();
   if (!ctl.hidden) shadow(body.cx, (body.right - body.left) / 2, body.bottom);
   for (const it of items) if (it.state !== 'held' && it.state !== 'gone' && !it.inside && !(ctl.off && ctl.off.it === it)) { shadow(it.x, it.r, it.y + it.r); drawItem(it); }
   drawClones();
@@ -2952,7 +3015,7 @@ newItem('leash', { name: 'поводок', r: 6, grip: [-5, -4], bounce: .1 }, [
 newItem('chessbox', { name: 'шахматы', r: 6, grip: [0, 2], bounce: .1 }, [
   ['предлагает сыграть', function* () { yield* offerChess(); }],
   ['расставляет фигуры', function* (it) { const X = clamp(body.cx, 34, W - 34); yield* goTo(X, 8, 5); it.size = .01; const P2 = ['cRw', 'cNw', 'cBw', 'cQw', 'cKw'], n = []; prop({ draw: () => n.forEach((s, i) => spr(s, X - 28 + i * 14, FLOOR - 7)) }); ctl.arms = true; for (const s of P2) { n.push(s); hold(8 + n.length * 3, 8); sfx(700, .04, 'square', .12, 400); noise(.03, .12, 1500); yield* wait(.3); } yield* tell('конь смотрит не туда', 1.3); yield* tell('а, это слон', 1.2); }],
-  ['играет сам с собой и жульничает', function* (it) { const X = body.cx; it.size = .01; prop({ draw: () => { slab(X - 26, FLOOR - 5, 52, 4, '#d9975a'); spr('cQw', X - 14, FLOOR - 12); spr('cKb', X + 14, FLOOR - 12); } }); for (let i = 0; i < 3; i++) { dir = i % 2 ? -1 : 1; ctl.pal = i % 2 ? 'violet' : null; ctl.eyes = i % 2 ? 'angry' : 'smirk'; yield* tell(['шах', 'сам ты шах', 'отвернись-ка'][i], 1.1); } ctl.eyes = 'happy'; ctl.pal = null; yield* tell('победил! и проиграл', 1.5); }],
+  ['двигает фигуры, пока ты не смотришь', function* (it) { const X = body.cx, q = { x: X - 14 }; it.size = .01; prop({ draw: () => { slab(X - 26, FLOOR - 5, 52, 4, '#d9975a'); spr('cQb', q.x, FLOOR - 12); spr('cKw', X + 14, FLOOR - 12); } }); yield* tell('смотри, птичка!', 1.2); lookAt(null); ctl.eyes = 'smirk'; for (let i = 0; i < 3; i++) { sfx(500, .04, 'square', .1, 380); const x0 = q.x; yield* during(.2, u => { q.x = x0 + 6 * u; }); yield* wait(.5); } ctl.eyes = 'wide'; yield* tell('она тут и стояла', 1.4); yield* tell('шах. тебе', 1.2); }],
   ['скачет конём', function* (it) { it.size = .01; const n = prop({ draw: () => spr('cNw', body.cx, body.top - 6, ctl.lean) }); speak('буквой Г!'); let d = away(); for (let i = 0; i < 4; i++) { dir = d; yield* hop(d * 30, 26); yield* hop(0, 14); sfx(300, .08, 'square', .1, 200); if (body.cx > W - 40 || body.cx < 40) d *= -1; } drop(n); yield* tell('и-го-го. то есть e5', 1.4); }],
   ['ест пешку по правилам', function* (it) { hold(17, 2); const q = { x: spot(dir, 22), y: FLOOR - 6 }; prop({ draw: () => q.x && spr('cPb', q.x, q.y) }); lookAt(q); yield* tell('беру на проходе', 1.2); ctl.mouth = 'big'; yield* hop(q.x - body.cx, 10); q.x = 0; noise(.12, .2, 1400); ctl.mouth = 'zig'; yield* wait(.7); yield* tell('жёсткая. как дебют', 1.4); }],
   ['думает над ходом целую вечность', function* (it) { hold(15, 3); lookAt(it); ctl.eyes = 'squint'; yield* wait(1.4); ctl.slow = 2.2; const s = ctl.sky; yield* during(3, (u, t) => { ctl.sky = t % 1 < .5 ? 'day' : 'night'; if (tick(t, 6)) sfx(1100, .02, 'square', .05); }); ctl.sky = s; ctl.slow = 1; wear('beard', { mouth: true, sink: 0, neck: true }); yield* tell('...пешка e4', 1.7); }],
@@ -3273,7 +3336,7 @@ function* playCombo(key, a, b) {
   for (const it of [a, b]) it.cool = 15;     // чтобы не повторял одно и то же без остановки
 }
 function combine(a, b) {
-  const key = comboOf(a.id, b.id), made = CRAFT[key]; b.vx = b.vy = b.vr = 0; b.homing = b.thrown = 0;
+  const key = comboOf(a.id, b.id), made = CRAFT[key]; dayDid('mix'); b.vx = b.vy = b.vr = 0; b.homing = b.thrown = 0;
   if (made) { setAct(craftScene(a, b, made), 'что-то мастерит', 'item'); mixAct = act; a.state = b.state = 'act'; a.still = b.still = true; b.rot = 0; plays = 0; idleT = .8; return; }
   setAct(playCombo(key, a, b), COMBOS[key][0], 'item'); mixAct = act; b.state = 'act'; b.still = true; b.rot = 0;
   const fresh = !mem.tricks.has('combo:' + key); mem.tricks.add('combo:' + key); refreshBar(); plays++; idleT = 1;
@@ -3365,7 +3428,7 @@ function* craftScene(a, b, id) {
   }
   a.inside = b.inside = false; a.size = b.size = 1; removeItem(a); removeItem(b); if (id !== 'ufo') room.shake = .5; room.flash = .8; puff(X, Y, 30, { icon: 'star', v: 110, life: 1 }); sfx(523, .1, 'square', .08); setTimeout(() => sfx(784, .1, 'square', .08), 90); setTimeout(() => sfx(1047, .25, 'square', .08), 180);
   const it = makeItem(id, X, Y), { chain, i } = MADE[id], first = locked(id), last = i === chain.steps.length - 1; it.state = 'act'; snag(it); ctl.noarms = ctl.arms = false; ctl.pal = null; ctl.lean = 0; hold(19, -10); mem.last = id;
-  mem.tricks.add('craft:' + id); refreshBar(); care(first ? 5 : 1); checkHats(); if (first && !last) toast(`Этап ${i + 1} из ${chain.steps.length}. Можно собрать дальше`);
+  mem.tricks.add('craft:' + id); dayDid('craft'); refreshBar(); care(first ? 5 : 1); checkHats(); if (first && !last) toast(`Этап ${i + 1} из ${chain.steps.length}. Можно собрать дальше`);
   ctl.eyes = 'hearts'; ctl.mouth = 'big'; yield* during(.4, u => { it.size = .3 + u * 1.1; }); it.size = 1.4; speak(`${ITEMS[id].name.toUpperCase()}!`, 1.4); yield* wait(1.4); it.size = 1;
   feel({ joy: .2, bore: -.6 }); if (!last) yield* tell(pick(['а ведь можно и дальше', 'это ещё не всё', 'не хватает одной детали']), 1.6); else yield* hop(0, 30);
 }
@@ -4080,7 +4143,7 @@ const REFS = {}, CATS = { anime: 'Аниме', film: 'Кино', game: 'Игры
 const ref = (cat, id, name, src, ach, f, o = {}) => { REFS[id] = { cat, name, src, ach, f, ...o }; };
 function* refRun(id) {
   const r = REFS[id]; actName = r.name; refNow = id; if ((yield* r.f()) === false) return; const fresh = !mem.tricks.has('ref:' + id);
-  mem.tricks.add('ref:' + id); feel({ bore: -.35, joy: .06 }); care(fresh ? 4 : 1); checkHats(); refreshBar();
+  mem.tricks.add('ref:' + id); dayDid('scene'); feel({ bore: -.35, joy: .06 }); care(fresh ? 4 : 1); checkHats(); refreshBar();
 }
 function playRef(id) { if (ptr.held || ptr.item) return; if (held) letGo(false); face.dizzy = 0; setAct(refRun(id), REFS[id].name, 'ref'); }
 let lastRefs = [], refNow = '';
@@ -4143,7 +4206,7 @@ function stepClones(dt) {
 }
 const emoteAt = (c, icon) => fx.push({ x: c.x, y: c.y - c.r * 2 - 4, vx: 0, vy: -14, g: 0, life: 1.2, icon, sway: 5, r: 1, c: '#fff' });
 function drawClones() {
-  for (const c of clones) { shadow(c.x, c.r, c.y); blob(c); const q = c.hand || ownHand(c); if (q && !q.hide) { const X = c.x + q.dx * .72, Y = c.y - c.r + q.dy * .72; spr(q.s, X, Y, q.r, q.f, q.z * .8); disc(PALS[c.pal][0], X - q.f * 3, Y + 1, 2); rect(PALS[c.pal][2], X - q.f * 3 - 1, Y, 3, 3); } }
+  for (const c of clones) { shadow(c.x, c.r, c.y); const k = cloneLook(c), cp = PALS[k.pal] || k.pal; blob(k); const q = c.hand || ownHand(c); if (q && !q.hide) { const X = c.x + q.dx * .72, Y = c.y - c.r + q.dy * .72; spr(q.s, X, Y, q.r, q.f, q.z * .8); disc(cp[0], X - q.f * 3, Y + 1, 2); rect(cp[2], X - q.f * 3 - 1, Y, 3, 3); } }
 }
 function dropClone() {   // отпустили мышь
   const c = ptr.clone; ptr.clone = null; c.vx = clamp(c.vx, -380, 380); c.vy = clamp(c.vy, -380, 300);
@@ -4591,15 +4654,19 @@ ref('duo', 'dParent', 'воспитывает малыша вдвоём', 'ду�
   const c = yield* pairUp(64), M1 = (body.cx + c.x) / 2, k = { x: M1, y: FLOOR - 7, z: 1 }; front(() => spr('baby', k.x, k.y - Math.abs(Math.sin(time * 6)) * 3, 0, 1, k.z)); lookAt(k); c.look = k; yield* tell('скажи «сла-айм»', 1.2); yield* reply(c, 'нет! скажи «кло-он»', 1.3); const g = tag('...', M1, FLOOR - 24, { cls: 'foe' }); yield* wait(.9); g.set('ЛАМПА'); ctl.eyes = c.eyes = 'wide'; sfx(900, .2, 'triangle', .13, 1300); yield* wait(1.4); untag(g); yield* tell('первое слово!', 1); yield* reply(c, 'кто его воспитывает?!', 1.2); yield* wait(.3);
   lead(c, M1 + 22); push((M1 - 22 - body.cx) * 3, 0); ctl.eyes = c.eyes = 'happy'; for (let i = 0; i < 4; i++) { emote('heart'); emoteAt(c, 'heart'); k.z = 1 + i * .06; yield* wait(.35); } yield* tell('весь в нас', 1.2); c.look = null;
 });
-ref('duo', 'dChess', 'играет с клоном в шахматы', 'дуэты', ['Обе стороны доски', 'Партия слайма с самим собой'], function* () {
+ref('duo', 'dChess', 'играет с клоном в шахматы', 'дуэты', ['Обе стороны доски', 'Партия слайма с клоном'], function* () {
   const c = yield* pairUp(76); wear('glasses', { eyes: true }); const g = Chess.load(), Q = 7, X0 = Math.round((body.cx + c.x) / 2 - Q * 4), Y0 = Math.round(FLOOR - Q * 8 - 30), I = ['', 'cP', 'cN', 'cB', 'cR', 'cQ', 'cK']; let last2 = null, mv = null;
   rear(() => { slab(X0 - 2, Y0 - 2, Q * 8 + 4, Q * 8 + 4, '#9b5a35'); for (let i = 0; i < 64; i++) rect(last2 && (last2.f === i || last2.to === i) ? '#ffd24a' : ((i & 7) + (i >> 3)) % 2 ? '#c08457' : '#f3dfb4', X0 + (i & 7) * Q, Y0 + (i >> 3) * Q, Q, Q); for (let i = 0; i < 64; i++) { const p = g.b[i]; if (!p) continue; let x1 = X0 + (i & 7) * Q + 3.5, y1 = Y0 + (i >> 3) * Q + 3.5; if (mv && mv.to === i) { const f = mv.f; x1 += (X0 + (f & 7) * Q + 3.5 - x1) * mv.k; y1 += (Y0 + (f >> 3) * Q + 3.5 - y1) * mv.k; } spr(I[Math.abs(p)] + (p > 0 ? 'w' : 'b'), x1, y1, 0, 1, .55); } });
-  yield* tell('я белыми', .9); yield* reply(c, 'и я белыми. ладно, чёрными', 1.4); let s = null;
-  for (let n = 0; n < 34 && !(s = Chess.state(g)); n++) {
-    const m = Chess.think(g, { d: 2, fuzz: 40, att: 6, ms: 25 }).m; if (!m) break; const w = g.t > 0; Chess.play(g, m); last2 = m; mv = { f: m.f, to: m.to, k: 1 }; yield* during(.16, u => { mv.k = 1 - u; }); mv = null; sfx(m.x ? 220 : 520, .05, 'square', .09, m.x ? 110 : 380); if (m.x) puff(X0 + (m.to & 7) * Q + 3, Y0 + (m.to >> 3) * Q + 3, 4, { v: 40 }); if (w) ctl.squash = .06; else c.sq = .08; yield* wait(.18); ctl.squash = 0;
+  yield* tell('я белыми', .9); yield* reply(c, 'и я белыми. ладно, чёрными', 1.4); let s = null; const st = [{ d: 2, fuzz: 40, att: 6, ms: 20 }, { d: 1, fuzz: 60, wild: .1, ms: 10 }]; if (Math.random() < .5) st.reverse();   // кто сегодня в форме, решает случай
+  for (let n = 0; n < 110 && !(s = Chess.state(g)); n++) {
+    const w = g.t > 0, m = Chess.think(g, st[w ? 0 : 1]).m, fast = n > 26; if (!m) break; if (n === 27) cap('партия века, часть вторая', 'sub'); if (n === 36) cap(); Chess.play(g, m); last2 = m; mv = { f: m.f, to: m.to, k: 1 }; yield* during(fast ? .05 : .16, u => { mv.k = 1 - u; }); mv = null; sfx(m.x ? 220 : 520, .05, 'square', .09, m.x ? 110 : 380); if (m.x) puff(X0 + (m.to & 7) * Q + 3, Y0 + (m.to >> 3) * Q + 3, 4, { v: 40 }); if (w) ctl.squash = .06; else c.sq = .08; yield* wait(fast ? .04 : .18); ctl.squash = 0; if (fast) continue;
     if (Math.abs(m.x) === 5) { (w ? c : ctl).eyes = 'wide'; if (w) yield* reply(c, 'мой ферзь!', 1); else yield* tell('это был мой ферзь', 1.1); } else if (n % 9 === 8) { if (w) yield* tell(pick(['я знаю, о чём ты думаешь', 'хитро. я бы так же', 'хм. хм-хм']), 1.1); else yield* reply(c, pick(['я тоже это видел', 'не подсказывай себе', 'твой ход. то есть мой']), 1.1); }
   }
-  feat('chessClone'); if (s === 'mate') { const w = g.t < 0; cap('МАТ', 'good'); (w ? ctl : c).eyes = 'happy'; yield* wait(1); cap(); if (w) yield* tell('я победил! и проиграл', 1.5); else yield* reply(c, 'ученик превзошёл ученика', 1.6); } else { const e = Chess.evalu(g, {}); yield* tell(Math.abs(e) < 150 ? 'ничья? мы равны. мы же одно' : 'отложим. я запомнил позицию', 1.7); yield* reply(c, 'и я запомнил. ту же', 1.3); }
+  cap(); feat('chessClone'); const e = Chess.evalu(g, {}) * g.t, r = s === 'mate' ? -g.t : s || Math.abs(e) < 90 ? 0 : Math.sign(e);   // не дошло до мата: сдаётся тот, у кого хуже
+  if (!r) { cap('НИЧЬЯ'); yield* wait(1); cap(); yield* tell('ничья. мы же одно', 1.5); yield* reply(c, 'и печенье пополам', 1.3); feat('ctie'); earn(4); return; }
+  if (s !== 'mate') { if (r > 0) yield* reply(c, 'сдаюсь. там всё плохо', 1.4); else yield* tell('сдаюсь. мой король просится домой', 1.5); }
+  cap(s === 'mate' ? 'МАТ' : r > 0 ? 'ПОБЕДА' : 'ПРОИГРЫШ', r > 0 ? 'good' : 'bad'); if (r > 0) { ctl.eyes = 'happy'; ctl.mouth = 'big'; c.eyes = 'closed'; fanfare(); emote('star', 4); } else { c.eyes = 'happy'; ctl.eyes = 'closed'; ctl.mouth = 'sad'; fanfare(false); } yield* wait(1.2); cap(); ctl.eyes = null; feat(r > 0 ? 'cwin:chess' : 'close:chess'); earn(r > 0 ? 8 : 2);
+  if (r > 0) { yield* tell('я обыграл самого себя!', 1.6); yield* reply(c, 'я поддался. сам себе', 1.4); } else { yield* reply(c, 'копия лучше оригинала', 1.5); yield* tell('зато это всё равно был я', 1.6); }
 });
 </script>
 <script>
@@ -4742,9 +4809,9 @@ function* gameRun(id) {
   gameOn = G; G.act = act; document.body.classList.add('playing'); showScore(); ctl.tap = () => {}; yield* at(W / 2); cap(`${g.name}\n${g.how}`, 'plate'); let go = false; ctl.tap = () => { go = true; }; yield* till(3.4, () => go || G.over); ctl.tap = () => {};
   for (const n of ['3', '2', '1']) { if (G.over) break; cap(n, 'huge'); sfx(440, .09, 'square', .12); yield* wait(.45); } cap(); if (!G.over) { sfx(880, .2, 'square', .13); yield* g.f(G); }
   ctl.tap = null; const old = bestOf(id), m = medalOf(id, G.s), was = medalOf(id), rec = G.s > old; if (rec) { mem.best = { ...mem.best, [id]: G.s }; remember(); }
-  wipe(); Object.assign(ctl, CTL0()); fightReset(); yield* land(); const unit = g.unit || '';
+  lastRun = { id, s: G.s }; const pay = gamePay(id, G.s, was, m); wipe(); Object.assign(ctl, CTL0()); fightReset(); yield* land(); const unit = g.unit || '';
   cap(`${G.s}${unit}${m ? '\n' + MEDALS[m] : ''}${rec && old ? '\nновый рекорд!' : !m ? `\nдо бронзы ${g.need[0]}${unit}` : ''}`, m > 1 ? 'good' : ''); feat('game:' + id); if (m) fanfare(); else fanfare(false);
-  ctl.eyes = m ? 'happy' : 'open'; ctl.mouth = m > 1 ? 'big' : m ? 'grin' : 'flat'; speak(pick(m === 3 ? ['МЫ ЛЕГЕНДЫ', 'это золото. я его чувствую', 'запишите мой рекорд на потолке'] : m ? ['ещё разок?', 'я почти не помогал. честно', 'мы команда'] : ['это была разминка', 'пол был наклонный', 'в следующий раз порвём всех'])); if (m) emote('star', 4); yield* wait(2.4); cap();
+  ctl.eyes = m ? 'happy' : 'open'; ctl.mouth = m > 1 ? 'big' : m ? 'grin' : 'flat'; speak(pick(m === 3 ? ['МЫ ЛЕГЕНДЫ', 'это золото. я его чувствую', 'запишите мой рекорд на потолке'] : m ? ['ещё разок?', 'я почти не помогал. честно', 'мы команда'] : ['это была разминка', 'пол был наклонный', 'в следующий раз порвём всех'])); if (m) emote('star', 4); earn(pay); yield* wait(2.4); cap();
   for (let k = Math.max(1, was + 1); k <= m; k++) { feat(`medal:${id}:${k}`); if (k === 3) toast(`Золото: ${g.name}`, null, itemId); } checkHats(); care(m > was ? 5 : 2); feel({ bore: -.4, joy: .1 }); endGame();
 }
 const fightReset = () => { ctl.form = 'ball'; };
@@ -4755,12 +4822,12 @@ function endGame() {
 }
 function startGame(id) { if (gameOn || ptr.held || ptr.item || !id) return; setAct(null); const it = held; const gen = gameRun(id); setAct(gen, `играет: ${GAMES[id].name}`, 'ref'); refNow = ''; void it; }
 const playBtn = document.getElementById('play'), scoreEl = document.getElementById('score'); let playKey = '', scoreKey = '';
-function showPlay() { const id = !gameOn && gameOf(held && held.id), k = id ? id + bestOf(id) : ''; if (k === playKey) return; playKey = k; playBtn.hidden = !id; if (id) { const m = medalOf(id); playBtn.textContent = `Сыграть: ${GAMES[id].name}`; playBtn.append(Object.assign(document.createElement('small'), { textContent: bestOf(id) ? `рекорд ${bestOf(id)}${GAMES[id].unit || ''}${m ? ', ' + MEDALS[m] : ''}` : GAMES[id].how })); } }
-function showScore() { const G = gameOn; if (!G) return; const g = GAMES[G.id], n = g.need.find(v => v > G.s), k = [`${G.s}${g.unit || ''}`, g.T !== null ? Math.ceil(Math.max(0, G.t)) + ' с' : '', g.life ? '♥'.repeat(Math.max(0, G.life)) : '', n ? `${MEDALS[g.need.indexOf(n) + 1]} ${n}${g.unit || ''}` : 'золото взято'].filter(Boolean).join('  ·  '); if (k !== scoreKey) { scoreKey = k; document.getElementById('scoreT').textContent = k; } }
+function showPlay() { const id = !gameOn && !cup && gameOf(held && held.id), k = id ? id + bestOf(id) : ''; if (k === playKey) return; playKey = k; playBtn.hidden = !id; if (id) { const m = medalOf(id); playBtn.textContent = `Сыграть: ${GAMES[id].name}`; playBtn.append(Object.assign(document.createElement('small'), { textContent: bestOf(id) ? `рекорд ${bestOf(id)}${GAMES[id].unit || ''}${m ? ', ' + MEDALS[m] : ''}` : GAMES[id].how })); } }
+function showScore() { const G = gameOn; if (!G) return; const g = GAMES[G.id], n = g.need.find(v => v > G.s), k = [`${G.s}${g.unit || ''}`, g.T !== null ? Math.ceil(Math.max(0, G.t)) + ' с' : '', g.life ? '♥'.repeat(Math.max(0, G.life)) : '', n ? `${MEDALS[g.need.indexOf(n) + 1]} ${n}${g.unit || ''}` : 'золото взято', cup ? rivalNow(G) : ''].filter(Boolean).join('  ·  '); if (k !== scoreKey) { scoreKey = k; document.getElementById('scoreT').textContent = k; } }
 function stepGames(dt) { gameAskT -= dt; if (gameOn && gameOn.act && act !== gameOn.act) endGame(); if (gameOn) { if (!gameOn.act) gameOn.act = act; showScore(); } showPlay(); }
 playBtn.addEventListener('click', () => { wakeAudio(); startGame(gameOf(held && held.id)); });
-document.getElementById('quit').addEventListener('click', () => { if (gameOn) gameOn.over = true; });
-addEventListener('keydown', e => { if (gameOn && e.key === 'Escape') gameOn.over = true; const k = { 1: 0, 2: 1, 3: 2, 4: 3, ArrowLeft: 0, ArrowDown: 1, ArrowRight: 2 }[e.key]; if (gameOn && gameOn.key && k !== undefined && !e.repeat) { e.preventDefault(); gameOn.key(k); } });
+document.getElementById('quit').addEventListener('click', () => { if (gameOn) gameOn.over = true; if (cup) cup.quit = true; });
+addEventListener('keydown', e => { if (gameOn && e.key === 'Escape') { gameOn.over = true; if (cup) cup.quit = true; } const k = { 1: 0, 2: 1, 3: 2, 4: 3, ArrowLeft: 0, ArrowDown: 1, ArrowRight: 2 }[e.key]; if (gameOn && gameOn.key && k !== undefined && !e.repeat) { e.preventDefault(); gameOn.key(k); } });
 /* Слайм сам зовёт сыграть */
 function* offerGame(id) {
   gameAskT = 80; ctl.eyes = 'wide'; const g = GAMES[id]; speak(pick([`сыграем? ${g.name.toLowerCase()}!`, 'спорим, ты не побьёшь рекорд?', 'мне скучно. давай на счёт']), 3); cap('нажми, и начнём', 'sub'); let yes = false; ctl.tap = () => { yes = true; }; yield* till(6, (u, t) => { ctl.squash = Math.sin(t * 6) * .05; return yes; }); ctl.tap = null; cap();
@@ -4770,9 +4837,12 @@ function* gameRunFrom(id) { actKind = 'ref'; actName = `играет: ${GAMES[id
 
 /* ── 1. Тир ── */
 game('tir', 'pistol', 'Тир', 'банка 1, звезда 3, утку не трогай', [18, 32, 48], 'Ковбой без промаха', function* (G) {
-  const Q = G.q = []; let next = 0, kick = 0; ctl.arms = true; front(() => { Q.forEach(q => { const k = Math.min(1, q.t * 7, (q.T - q.t) * 7); rect('#3a1c33', q.x - 8, q.y + 7, 17, 2); spr(q.s, q.x, q.y + (1 - k) * 6, 0, 1, Math.max(.05, k)); }); const a = Math.atan2(ptr.y - body.cy, ptr.x - body.cx); spr('pistol', body.cx + Math.cos(a) * (21 - kick * 40), body.cy + Math.sin(a) * (21 - kick * 40), Math.cos(a) < 0 ? a + Math.PI : a, Math.cos(a) < 0 ? -1 : 1); rect('#e8434f', ptr.x - 4, ptr.y, 3, 1); rect('#e8434f', ptr.x + 2, ptr.y, 3, 1); rect('#e8434f', ptr.x, ptr.y - 4, 1, 3); rect('#e8434f', ptr.x, ptr.y + 2, 1, 3); });
-  ctl.tap = (X, Y) => { if (kick > .08) return; kick = .18; const a = Math.atan2(Y - body.cy, X - body.cx); sfx(700, .09, 'square', .12, 90); noise(.1, .2, 1800); push(-Math.cos(a) * 26, -Math.sin(a) * 10); prop({ life: .07, draw: () => cord(body.cx + Math.cos(a) * 28, body.cy + Math.sin(a) * 28, X, Y, 0, '#ffd24a') }); const q = Q.filter(z => !z.dead).sort((m, n) => pt(m, X, Y) - pt(n, X, Y))[0]; if (q && pt(q, X, Y) < 11) { q.dead = true; Q.splice(Q.indexOf(q), 1); gain(G, q.v, q.x, q.y); } else puff(X, Y, 4, { v: 40, c: ['#ffffff'], life: .3 }); };
-  yield* play(G, t => { kick = Math.max(0, kick - dT); lookAt(ptr); faceTo(ptr.x); ctl.hold.x = 14; if ((next -= dT) < 0 && Q.length < 6) { next = Math.max(.34, .85 - t * .017); const r = Math.random(), [s, v, T] = r < .16 ? ['duck', -3, 1.8] : r < .34 ? ['star', 3, 1.05] : ['can', 1, 1.9]; let X, Y, n = 0; do { X = rand(14, W - 14); Y = rand(34, FLOOR - 46); } while (n++ < 12 && Q.some(q => pt(q, X, Y) < 20)); Q.push({ x: X, y: Y, s, v, T, t: 0 }); } for (let i = Q.length - 1; i >= 0; i--) if ((Q[i].t += dT) > Q[i].T) Q.splice(i, 1); });
+  const Q = G.q = []; let next = 0, kick = 0; ctl.arms = true;
+  /* Угол считается в сторону взгляда: spr сначала отражает, потом крутит */
+  const gun = { x: body.cx, y: body.cy, r: 0 }, point = (X, Y) => { const dx = X - body.cx; if (Math.abs(dx) > 3) dir = dx > 0 ? 1 : -1; const a = clamp(Math.atan2(Y - body.cy, Math.abs(dx)), -1.5, .5), d = BODYR() + 9 - kick * 30; gun.r = a - kick * 1.6; gun.x = body.cx + dir * Math.cos(a) * d; gun.y = body.cy + Math.sin(a) * d; const c = Math.cos(gun.r), s = Math.sin(gun.r); ctl.hold.x = (gun.x - body.cx) * dir - 5 * c - 3 * s; ctl.hold.y = gun.y - body.cy - 5 * s + 3 * c; };
+  front(() => { Q.forEach(q => { const k = Math.min(1, q.t * 7, (q.T - q.t) * 7); rect('#3a1c33', q.x - 8, q.y + 7, 17, 2); spr(q.s, q.x, q.y + (1 - k) * 6, 0, 1, Math.max(.05, k)); }); spr('pistol', gun.x, gun.y, gun.r, dir); rect('#e8434f', ptr.x - 4, ptr.y, 3, 1); rect('#e8434f', ptr.x + 2, ptr.y, 3, 1); rect('#e8434f', ptr.x, ptr.y - 4, 1, 3); rect('#e8434f', ptr.x, ptr.y + 2, 1, 3); });
+  ctl.tap = (X, Y) => { if (kick > .08) return; point(X, Y); kick = .18; const a = Math.atan2(Y - body.cy, X - body.cx), [mx, my] = local({ id: 'pistol', x: gun.x, y: gun.y, rot: gun.r, face: dir, size: 1 }, 8, -3); sfx(700, .09, 'square', .12, 90); noise(.1, .2, 1800); push(-Math.cos(a) * 26, -Math.sin(a) * 10); prop({ life: .07, draw: () => cord(mx, my, X, Y, 0, '#ffd24a') }); const q = Q.filter(z => !z.dead).sort((m, n) => pt(m, X, Y) - pt(n, X, Y))[0]; if (q && pt(q, X, Y) < 11) { q.dead = true; Q.splice(Q.indexOf(q), 1); gain(G, q.v, q.x, q.y); } else puff(X, Y, 4, { v: 40, c: ['#ffffff'], life: .3 }); };
+  yield* play(G, t => { kick = Math.max(0, kick - dT); lookAt(ptr); point(ptr.x, ptr.y); if ((next -= dT) < 0 && Q.length < 6) { next = Math.max(.34, .85 - t * .017); const r = Math.random(), [s, v, T] = r < .16 ? ['duck', -3, 1.8] : r < .34 ? ['star', 3, 1.05] : ['can', 1, 1.9]; let X, Y, n = 0; do { X = rand(14, W - 14); Y = rand(34, FLOOR - 46); } while (n++ < 12 && Q.some(q => pt(q, X, Y) < 20)); Q.push({ x: X, y: Y, s, v, T, t: 0 }); } for (let i = Q.length - 1; i >= 0; i--) if ((Q[i].t += dT) > Q[i].T) Q.splice(i, 1); });
 });
 /* ── 2. Мяч не должен упасть ── */
 game('juggle', 'ball', 'Не урони', 'нажимай на мяч, пока он в воздухе', [12, 30, 60], 'Нога, голова, другая голова', function* (G) {
@@ -4896,7 +4966,7 @@ function switchPlace(id) {
   leftAt[room.place] = items.filter(i => i.state === 'loose' || i.state === 'act'); for (const i of leftAt[room.place]) items.splice(items.indexOf(i), 1);
   room.place = id; bgKey = ''; photos.splice(0); for (let i = props.length - 1; i >= 0; i--) if (!props[i].act) props.splice(i, 1);
   for (const i of leftAt[id] || []) if (!items.some(q => q.id === i.id) && !(real() && real().own === i.id)) { i.state = 'loose'; i.still = false; i.cool = 3; items.push(i); } leftAt[id] = [];
-  refreshWhere(); feat('at:' + id); if (++trips && ['room', 'yard', 'roof', 'space'].every(k => has('feat:at:' + k))) feat('traveller'); remember();
+  refreshWhere(); dayDid('walk'); feat('at:' + id); if (++trips && ['room', 'yard', 'roof', 'space'].every(k => has('feat:at:' + k))) feat('traveller'); remember();
 }
 function* travel(id) {
   let k = 0; const c = real(), up = id === 'space' || room.place === 'space', d = id === 'room' ? -1 : 1, keep2 = held; if (c) c.lock = act; speak(id === 'room' ? 'домой!' : up ? 'пристегнись. хотя чем?' : `пойдём ${id === 'yard' ? 'во двор' : 'на крышу'}!`, 1.4); front(() => { if (k <= 0) return; for (let Y = 0; Y < H; Y += 4) for (let X = 0; X < W; X += 4) if (BAYER[(Y / 4 & 3) * 4 + (X / 4 & 3)] < k) rect('#1c1420', X, Y, 4, 4); });
@@ -4919,7 +4989,7 @@ function fillMap() {
   const was = room.place, day = partOfDay(), box = document.getElementById('mapList');
   box.replaceChildren(...Object.entries(PLACES).map(([id, p]) => {
     const b = document.createElement('button'), c = document.createElement('canvas'), n = document.createElement('b'), s = document.createElement('small'), ok = placeOpen(id); room.place = id; paintRoom(day); c.width = Math.min(W, 150); c.height = 84; c.getContext('2d').drawImage(bg, -Math.max(0, Math.round((W - c.width) * .45)), -(FLOOR - 76)); room.place = was;
-    const seen = Object.keys(REFS).filter(k => REFS[k].cat === 'walk' && REFS[k].at === id), got = seen.filter(k => has('ref:' + k)).length; b.type = 'button'; b.disabled = !ok || id === was; b.className = ok ? id === was ? 'here' : '' : 'shut'; n.textContent = p.name; s.textContent = !ok ? 'сначала собери космический корабль' : id === was ? 'вы здесь' : seen.length ? `сцен открыто ${got}/${seen.length}` : 'пуфик и лампа'; b.append(c, n, s); b.addEventListener('click', () => { mapDlg.close(); goPlace(id); }); return b;
+    const seen = Object.keys(REFS).filter(k => REFS[k].cat === 'walk' && REFS[k].at === id), got = seen.filter(k => has('ref:' + k)).length; b.type = 'button'; b.disabled = !ok || id === was; b.className = ok ? id === was ? 'here' : '' : 'shut'; n.textContent = p.name; s.textContent = id === 'yard' && ripeN() ? 'урожай созрел!' : !ok ? 'сначала собери космический корабль' : id === was ? 'вы здесь' : seen.length ? `сцен открыто ${got}/${seen.length}` : 'пуфик и лампа'; b.append(c, n, s); b.addEventListener('click', () => { mapDlg.close(); goPlace(id); }); return b;
   })); bgKey = '';
 }
 whereBtn.addEventListener('click', () => { wakeAudio(); if (gameOn) return; fillMap(); mapDlg.showModal(); document.getElementById('mapClose').focus(); });
@@ -4986,6 +5056,516 @@ const ease2 = u => u * u * (3 - 2 * u), hop0 = () => { push(0, -50); };
 </script>
 <script>
 'use strict';
+/* Бульки: валюта за достижения, игры, поручения и турниры. Тратятся на обстановку комнаты.
+   Достижения не копятся в памяти отдельно, их вклад считается из числа открытых, поэтому сбоев и двойных выплат нет */
+
+paint('bulk', 9, 11, 'Db 4 6 4|Yb 4 0 8 5 1 5|EB 4 6 2 3|Rw 2 5 1 3');
+paint('cup', 13, 13, 'Ry 2 0 9 6|Ry 3 6 7 2|Ry 0 1 2 1|Ry 0 2 1 3|Ry 1 5 1 1|Ry 11 1 2 1|Ry 12 2 1 3|Ry 11 5 1 1|Ry 6 8 1 2|Rn 3 10 7 2|Rw 3 1 1 4|Ro 9 1 1 6');
+const ACH_PAY = 10, MEDAL_PAY = [0, 10, 15, 25];
+function ecoFrom(s) {
+  const n = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0, e = { earn: 0, spent: 0, own: [], set: {}, pals: {}, cups: 0, day: null, fed: 0, puz: '', puzN: 0, gift: '', bed: [null, null, null], crops: 0 };
+  if (!s || typeof s !== 'object') return e;
+  e.earn = n(s.earn); e.spent = n(s.spent); e.cups = n(s.cups); e.own = (Array.isArray(s.own) ? s.own : []).filter(id => DECOR[id]);
+  for (const k in SLOTS) if (e.own.includes((s.set || {})[k])) e.set[k] = s.set[k];
+  for (const k in PALS2) { const p = (s.pals || {})[k]; if (p) e.pals[k] = { love: n(p.love), want: Number.isInteger(p.want) && PALS2[k].ask[p.want] ? p.want : null, bad: n(p.bad), i: n(p.i) }; }
+  e.fed = n(s.fed); e.crops = n(s.crops); e.bed = bedFrom(s.bed); e.puzN = n(s.puzN); for (const k of ['puz', 'gift']) if (typeof s[k] === 'string') e[k] = s[k].slice(0, 10); e.day = dayFrom(s.day); return e;
+}
+const bulks = () => Math.max(0, gotAch.size * ACH_PAY + mem.eco.earn - mem.eco.spent);
+const bulkWord = n => { const a = n % 100, b = n % 10; return a > 10 && a < 20 || b === 0 || b > 4 ? 'бульков' : b === 1 ? 'бульк' : 'булька'; };
+function earn(n, X = body.cx, Y = body.top - 8) {
+  if (!(n > 0)) return; mem.eco.earn += n; remember(); tag(`+${n} ${bulkWord(n)}`, X, Y, { cls: 'num', life: 1.6, vy: -13, keep: true });
+  puff(X, Y + 6, Math.min(12, 3 + n / 3 | 0), { icon: 'bulk', v: 70, g: 160, life: .9 }); [988, 1319].forEach((f, i) => setTimeout(() => sfx(f, .11, 'square', .06), i * 70)); if (bulks() >= 1000) feat('rich');
+}
+/* За партию: до 10 по доле от золота, и один раз за каждую новую медаль */
+const gamePay = (id, s, was, m) => { dayDid('game'); let n = Math.round(10 * Math.min(1, s / GAMES[id].need[2])); for (let k = was + 1; k <= m; k++) n += MEDAL_PAY[k]; return n; };
+
+/* ── Обстановка ── */
+const SLOTS = { wall: 'Обои', floor: 'Пол', pouf: 'Пуфик', lamp: 'Абажур', rug: 'Коврик', pic: 'Картина', sill: 'Подоконник', hang: 'Под потолком', corner: 'Угол' };
+const spotOf = k => PLACE_OF[k] ? outAt(k) : ({ wall: [W * .5, FLOOR - 40], floor: [W * .5, FLOOR + 6], pouf: [plats[0].x0 + 21, FLOOR - 6], lamp: [room.lampX - 6, FLOOR - 50], rug: [W * .5, FLOOR], pic: [(plats[1].x0 + plats[1].x1) / 2, plats[1].y - room.win.y > 50 ? room.win.y + 20 : Math.min(FLOOR - 92, room.win.y - 24)], sill: [room.win.x + 22, room.win.y + room.win.h - 3], hang: [W * .5, room.win.y + 5], corner: [room.lampX - 27, FLOOR - 18] })[k];
+const wallGrid = (r, dx, dy, f) => { for (let j = 0; j * dy < FLOOR; j++) for (let i = 0; i * dx < W + dx; i++) f(i * dx + j % 2 * dx / 2, FLOOR - 16 - j * dy, i, j); };
+const skirt = (r, a, b) => { r(a, 0, FLOOR - 6, W, 5); r(b, 0, FLOOR - 7, W, 1); r(b, 0, FLOOR - 1, W, 1); };
+const speckle = (r, c, k = .9) => { for (let Y = FLOOR + 3; Y < H; Y++) for (let X = 0; X < W; X++) if (BAYER[(Y & 3) * 4 + (X & 3)] < (Y - FLOOR) / (H - FLOOR) * k) r(c, X, Y, 1, 1); };
+const poufBox = (r, a, b, c) => { const p = plats[0], w = p.x1 - p.x0; r('#3a1c33', p.x0 + 1, p.y, w - 2, 11); r('#3a1c33', p.x0, p.y + 1, w, 10); r(a, p.x0 + 1, p.y + 1, w - 2, 9); r(b, p.x0 + 1, p.y + 1, w - 2, 2); r(c, p.x0 + 1, p.y + 7, w - 2, 3); return [p.x0, p.y, w]; };
+const frameAt = (r, X, Y, w, h, c, bgc) => { r('#3a1c33', X - w / 2 - 3, Y - h / 2 - 3, w + 6, h + 6); r(c, X - w / 2 - 2, Y - h / 2 - 2, w + 4, h + 4); r(bgc, X - w / 2, Y - h / 2, w, h); };
+const rugAt = (r, f) => { const w = Math.min(38, W * .24); for (let j = 0; j < 7; j++) { const h = Math.round(w * Math.sqrt(1 - ((j - 3) / 4) ** 2)); r('#3a1c33', W / 2 - h - 1, FLOOR + 1 + j, h * 2 + 2, 1); f(j, h, W / 2, FLOOR + 1 + j); } };
+const box = (r, X, Y, w, h, c) => { r('#3a1c33', X - 1, Y - 1, w + 2, h + 2); r(c, X, Y, w, h); };
+const DECOR = {
+  /* обои */
+  w_stripe: { slot: 'wall', name: 'Мятная полоска', cost: 60, say: 'полосы. я теперь выше кажусь', paint(r) { r('#bfe3cf', 0, 0, W, FLOOR); for (let X = 0; X < W; X += 14) { r('#d8f1e2', X, 0, 7, FLOOR); r('#9fcfb5', X, 0, 1, FLOOR); } skirt(r, '#f7fbf8', '#8fbfa6'); } },
+  w_cookie: { slot: 'wall', name: 'Печенье на обоях', cost: 90, say: 'я лизнул. это не печенье', paint(r) { r('#f6dcb8', 0, 0, W, FLOOR); wallGrid(r, 22, 15, (X, Y) => { discR(r, '#d9a066', X, Y, 3); r('#9b5a35', X - 1, Y - 1, 1, 1); r('#9b5a35', X + 1, Y + 1, 1, 1); r('#9b5a35', X + 1, Y - 2, 1, 1); }); skirt(r, '#fff3dd', '#c9945a'); } },
+  w_leaf: { slot: 'wall', name: 'Джунгли', cost: 120, say: 'если замереть, слышно попугая', paint(r) { r('#3f7d62', 0, 0, W, FLOOR); wallGrid(r, 20, 12, (X, Y, i, j) => { const c = (i + j) % 3 ? '#5aa37d' : '#79c08f'; for (let k = -5; k <= 5; k++) { const w = 3 - Math.abs(k) * .5; r(c, X + k, Y + k * .6 - w, 1, w * 2); } r('#2f6650', X - 4, Y - 2, 1, 1); r('#2f6650', X, Y, 1, 1); r('#2f6650', X + 3, Y + 2, 1, 1); }); skirt(r, '#e9d9b0', '#2f6650'); } },
+  w_brick: { slot: 'wall', name: 'Лофт', cost: 150, say: 'кирпич. аренда выросла', paint(r) { r('#9c5148', 0, 0, W, FLOOR); for (let j = 0; j * 6 < FLOOR; j++) for (let X = -(j % 2) * 7; X < W; X += 14) { const Y = FLOOR - 13 - j * 6; r(hash(j * 31 + X) < .2 ? '#cf8272' : hash(j * 17 + X) < .5 ? '#b8685b' : '#c17265', X, Y, 13, 5); } skirt(r, '#4a4258', '#3a1c33'); } },
+  w_star: { slot: 'wall', name: 'Звёздное небо', cost: 220, say: 'потолок ушёл. остался космос', paint(r) { r('#2b2f66', 0, 0, W, FLOOR); for (let i = 0; i < W * .8; i++) r(i % 4 ? '#8f96d6' : '#fff6c8', hash(i + 3) * W, hash(i + 333) * (FLOOR - 9), 1, 1); wallGrid(r, 48, 26, (X, Y) => { r('#ffd24a', X, Y - 2, 1, 5); r('#ffd24a', X - 2, Y, 5, 1); }); skirt(r, '#4a5196', '#1f2550'); }, live() { for (let i = 0; i < 6; i++) if (Math.sin(time * 2.2 + i * 1.9) > .55) { const X = hash(i * 4 + 3) * W | 0, Y = hash(i * 4 + 333) * (FLOOR - 9) | 0, w = room.win; if (X > w.x - 5 && X < w.x + w.w + 5 && Y > w.y - 5 && Y < w.y + w.h + 7) continue; rect('#ffffff', X - 1, Y, 3, 1); rect('#ffffff', X, Y - 1, 1, 3); } } },
+  w_gold: { slot: 'wall', name: 'Дворец', cost: 400, say: 'желе его величества', paint(r) { r('#8e2f4a', 0, 0, W, FLOOR); wallGrid(r, 18, 14, (X, Y) => { r('#d99a1c', X, Y - 3, 1, 7); r('#d99a1c', X - 3, Y, 7, 1); r('#ffd24a', X - 1, Y - 1, 3, 3); r('#a83f5c', X + 8, Y, 2, 2); }); skirt(r, '#ffd24a', '#d99a1c'); } },
+  /* пол */
+  f_wood: { slot: 'floor', name: 'Доски', cost: 60, say: 'скрипит. или это я', paint(r) { r('#b8794a', 0, FLOOR, W, H - FLOOR); for (let j = 0, Y = FLOOR; Y < H; j++, Y += 5) { r('#d39a63', 0, Y, W, 1); r('#8a5532', 0, Y + 4, W, 1); for (let X = (j * 37) % 46; X < W; X += 46) r('#8a5532', X, Y, 1, 5); } } },
+  f_check: { slot: 'floor', name: 'Шахматная плитка', cost: 100, say: 'я хожу буквой «буль»', paint(r) { for (let j = 0, Y = FLOOR; Y < H; j++, Y += 5) for (let i = 0; i * 9 < W; i++) r((i + j) % 2 ? '#4a4258' : '#eaf4f8', i * 9, Y, 9, 5); r('#ffffff', 0, FLOOR, W, 1); } },
+  f_grass: { slot: 'floor', name: 'Газон', cost: 120, say: 'дома, а щекотно', paint(r) { r('#4fae5b', 0, FLOOR, W, H - FLOOR); r('#74c95c', 0, FLOOR, W, 2); for (let i = 0; i < W; i += 4) r('#74c95c', i + hash(i) * 3, FLOOR - 1 - hash(i + 8) * 2, 1, 3); speckle(r, '#3f9150', .6); } },
+  f_cloud: { slot: 'floor', name: 'Облака', cost: 180, say: 'мягко. куда я проваливаюсь?', paint(r) { r('#eaf4ff', 0, FLOOR, W, H - FLOOR); for (let X = 0; X < W; X += 11) discR(r, '#ffffff', X, FLOOR + 2, 3 + (hash(X) * 2 | 0)); speckle(r, '#bcd4f2', .8); } },
+  f_lava: { slot: 'floor', name: 'Пол это лава', cost: 300, say: 'я не стою! я парю!', paint(r) { r('#e8434f', 0, FLOOR, W, H - FLOOR); r('#ffd24a', 0, FLOOR, W, 1); r('#ff8a3c', 0, FLOOR + 1, W, 2); for (let i = 0; i < W / 9; i++) { const X = hash(i + 4) * W, Y = FLOOR + 4 + hash(i + 44) * (H - FLOOR - 5); r('#5b1a35', X, Y, 5 + hash(i) * 9, 2); r('#ff8a3c', X, Y + 2, 5, 1); } }, live() { for (let i = 0; i < 5; i++) { const t = (time * .5 + i / 5) % 1; ctx.globalAlpha = 1 - t; rect('#ffd24a', hash(i + Math.floor(time * .5 + i / 5) * 7) * W, FLOOR + 2 - t * 16, 1, 2); ctx.globalAlpha = 1; } } },
+  /* пуфик */
+  p_melon: { slot: 'pouf', name: 'Арбузный', cost: 50, say: 'сижу на еде. прогресс', paint(r) { const [X, Y, w] = poufBox(r, '#f0434a', '#ff8a8f', '#4fae5b'); r('#eaf4f8', X + 1, Y + 6, w - 2, 1); for (let i = 5; i < w - 3; i += 6) r('#3a1c33', X + i, Y + 3 + i % 2, 1, 2); } },
+  p_cheese: { slot: 'pouf', name: 'Сырный', cost: 80, say: 'мышь бы оценила', paint(r) { const [X, Y, w] = poufBox(r, '#ffd24a', '#fff2a8', '#e0a52c'); for (let i = 4; i < w - 5; i += 8) r('#d99a1c', X + i, Y + 3 + i % 3, 3, 2); } },
+  p_toast: { slot: 'pouf', name: 'Тост с джемом', cost: 110, say: 'главное не упасть джемом вниз', paint(r) { const [X, Y, w] = poufBox(r, '#d9975a', '#f3dfb4', '#9b5a35'); r('#e8434f', X + 3, Y + 1, w - 6, 2); for (let i = 6; i < w - 5; i += 9) r('#e8434f', X + i, Y + 3, 3, 2 + i % 3); } },
+  p_cloud: { slot: 'pouf', name: 'Облачный', cost: 140, say: 'я на нём ничего не вешу', paint(r) { const [X, Y, w] = poufBox(r, '#ffffff', '#ffffff', '#bcd4f2'); for (let i = 5; i < w; i += 9) { r('#dcecfb', X + i, Y + 4, 4, 1); r('#3a1c33', X + i + 3, Y, 1, 2); } } },
+  p_throne: { slot: 'pouf', name: 'Королевский', cost: 250, say: 'подайте мне печенье', paint(r) { const [X, Y, w] = poufBox(r, '#b8203a', '#f0434a', '#d99a1c'); for (let i = 3; i < w - 2; i += 5) r('#ffd24a', X + i, Y + 6, 2, 2); r('#fff2a8', X + 1, Y + 7, w - 2, 1); } },
+  /* абажур */
+  l_pink: { slot: 'lamp', name: 'Розовый', cost: 40, say: 'лампа смутилась', shade: ['#ff93b8', '#ffd0de'] },
+  l_mint: { slot: 'lamp', name: 'Мятный', cost: 40, say: 'свет со вкусом', shade: ['#6fd0a8', '#c8f5df'] },
+  l_shroom: { slot: 'lamp', name: 'Мухомор', cost: 110, say: 'не ешь лампу. даже такую', shade: ['#e8434f', '#ff8a8f'], over(r, L) { for (const [a, b] of [[-6, 7], [1, 3], [5, 8], [-2, 9]]) r('#ffffff', L + a, FLOOR - 60 + b, 2, 2); } },
+  l_moon: { slot: 'lamp', name: 'Лунный', cost: 160, say: 'маленькая луна. ручная', shade: ['#a7b4e8', '#eef1ff'], over(r, L) { r('#7d8bc9', L - 4, FLOOR - 54, 3, 2); r('#7d8bc9', L + 3, FLOOR - 52, 2, 2); r('#7d8bc9', L + 1, FLOOR - 57, 2, 1); } },
+  /* коврик */
+  r_rainbow: { slot: 'rug', name: 'Радуга', cost: 70, say: 'хожу по радуге', paint(r) { rugAt(r, (j, h, X, Y) => ['#e8434f', '#ff8a3c', '#ffd24a', '#4fae5b', '#3f78d6', '#8a5bd0', '#ffa0c0'].forEach((c, i) => { const a = h * (1 - i / 7); r(c, X - a, Y, a * 2, 1); })); } },
+  r_egg: { slot: 'rug', name: 'Яичница', cost: 90, say: 'глазунья. тоже круглая', paint(r) { rugAt(r, (j, h, X, Y) => { r('#ffffff', X - h, Y, h * 2, 1); if (j > 0 && j < 6) { const a = h * .4; r('#ffd24a', X - a, Y, a * 2, 1); if (j === 2) r('#fff2a8', X - a * .6, Y, a * .5, 1); } }); } },
+  r_slime: { slot: 'rug', name: 'Портрет хозяина', cost: 130, say: 'я стою на себе', paint(r) { rugAt(r, (j, h, X, Y) => { r('#ff8a3c', X - h, Y, h * 2, 1); if (j < 2) r('#ffbd59', X - h, Y, h, 1); if (j > 1 && j < 5) { r('#ffffff', X - 10, Y, 5, 1); r('#ffffff', X + 5, Y, 5, 1); if (j > 2) { r('#2b1024', X - 8, Y, 2, 1); r('#2b1024', X + 7, Y, 2, 1); } } if (j === 5) r('#5b1a35', X - 3, Y, 6, 1); }); } },
+  /* картина: точка спереди, на стене над полкой */
+  i_me: { slot: 'pic', name: 'Автопортрет', cost: 60, say: 'сходство поразительное', paint(r, X, Y) { frameAt(r, X, Y, 24, 18, '#d99a1c', '#8fd0f5'); discR(r, '#5b1a35', X, Y + 2, 7); discR(r, '#ff8a3c', X, Y + 2, 6); r('#ffffff', X - 4, Y - 1, 3, 4); r('#ffffff', X + 2, Y - 1, 3, 4); r('#2b1024', X - 3, Y, 1, 2); r('#2b1024', X + 3, Y, 1, 2); r('#5b1a35', X - 1, Y + 5, 3, 1); } },
+  i_clock: { slot: 'pic', name: 'Настоящие часы', cost: 100, say: 'они идут. а я стою', paint(r, X, Y) { discR(r, '#3a1c33', X, Y, 11); discR(r, '#d9975a', X, Y, 10); discR(r, '#ffffff', X, Y, 8); for (let i = 0; i < 12; i++) r('#7e8798', X + Math.sin(i / 12 * TAU) * 7, Y - Math.cos(i / 12 * TAU) * 7, 1, 1); }, live(X, Y) { const d = new Date(), m = d.getMinutes() / 60, h = (d.getHours() % 12 + m) / 12, s = d.getSeconds() / 60, hand = (a, l, c) => cord(X, Y, X + Math.sin(a * TAU) * l, Y - Math.cos(a * TAU) * l, 0, c); hand(h, 4, '#3a1c33'); hand(m, 6, '#3a1c33'); hand(s, 6, '#e8434f'); } },
+  i_sea: { slot: 'pic', name: 'Море с лодкой', cost: 90, say: 'лодка плывёт. честно', paint(r, X, Y) { frameAt(r, X, Y, 26, 18, '#ffffff', '#ffd9a0'); discR(r, '#ff8a3c', X + 5, Y - 1, 4); r('#3f78d6', X - 13, Y + 1, 26, 8); }, live(X, Y) { const q = X - 9 + (Math.sin(time * .25) + 1) * 8; rect('#3a1c33', q, Y - 5, 1, 6); rect('#ffffff', q + 1, Y - 5, 3, 4); rect('#9b5a35', q - 3, Y + 1, 7, 2); for (let i = 0; i < 4; i++) rect('#8fd0f5', X - 12 + (i * 7 + time * 3) % 22, Y + 4 + i % 2 * 2, 3, 1); } },
+  i_cookie: { slot: 'pic', name: 'Розыск: печенье', cost: 80, say: 'оно всё ещё на свободе', paint(r, X, Y) { box(r, X - 9, Y - 12, 18, 24, '#f3dfb4'); r('#9b5a35', X - 6, Y - 10, 12, 2); discR(r, '#d9a066', X, Y - 1, 5); r('#7a4630', X - 2, Y - 3, 1, 1); r('#7a4630', X + 2, Y, 1, 1); r('#7a4630', X - 1, Y + 2, 1, 1); r('#9b5a35', X - 6, Y + 7, 12, 1); r('#9b5a35', X - 4, Y + 9, 8, 1); } },
+  g_cat: { slot: 'pic', name: 'Ночной город', gift: 'roof', say: 'это Труба рисовала. лапой', paint(r, X, Y) { frameAt(r, X, Y, 28, 20, '#4a4258', '#2b2f66'); for (let i = 0; i < 6; i++) { const h = 6 + hash(i + 2) * 8 | 0; r('#1c1420', X - 14 + i * 5, Y + 10 - h, 4, h); r('#ffd24a', X - 13 + i * 5, Y + 12 - h, 1, 1); r('#ffd24a', X - 11 + i * 5, Y + 14 - h, 1, 1); } discR(r, '#fff6c8', X + 8, Y - 5, 2); r('#1c1420', X - 7, Y - 1, 4, 4); r('#1c1420', X - 7, Y - 3, 1, 2); r('#1c1420', X - 4, Y - 3, 1, 2); } },
+  /* подоконник */
+  s_cactus: { slot: 'sill', name: 'Кактус Гена', cost: 40, say: 'Гена колючий, но слушает', paint(r, X, Y) { box(r, X + 8, Y - 1, 7, 5, '#c0563f'); box(r, X + 9, Y - 10, 5, 8, '#4fae5b'); r('#4fae5b', X + 15, Y - 8, 2, 3); r('#ffa0c0', X + 10, Y - 12, 3, 2); r('#c3ec86', X + 10, Y - 8, 1, 5); } },
+  s_candle: { slot: 'sill', name: 'Свечки', cost: 60, say: 'не дуй. пожалуйста', paint(r, X, Y) { for (const [a, h] of [[-14, 7], [-9, 4], [9, 6]]) box(r, X + a, Y + 4 - h, 3, h, '#fff2dd'); }, live(X, Y) { for (const [a, h] of [[-14, 7], [-9, 4], [9, 6]]) { rect('#ff8a3c', X + a, Y - h, 3, 3); rect('#ffd24a', X + a + 1, Y - h - (Math.sin(time * 9 + a) > 0 ? 2 : 1), 1, 4); } } },
+  s_cat: { slot: 'sill', name: 'Кот, который машет', cost: 120, say: 'он всем машет. и мне машет', paint(r, X, Y) { box(r, X + 6, Y - 5, 9, 9, '#ffffff'); box(r, X + 6, Y - 11, 9, 7, '#ffffff'); r('#3a1c33', X + 6, Y - 13, 2, 2); r('#3a1c33', X + 13, Y - 13, 2, 2); r('#2b1024', X + 8, Y - 9, 1, 2); r('#2b1024', X + 12, Y - 9, 1, 2); r('#e8434f', X + 6, Y - 5, 9, 1); r('#ffd24a', X + 10, Y - 4, 2, 2); }, live(X, Y) { const u = Math.sin(time * 4) > 0 ? 0 : 3; rect('#3a1c33', X + 15, Y - 12 + u, 4, 6); rect('#ffffff', X + 16, Y - 11 + u, 2, 5); } },
+  g_hog: { slot: 'sill', name: 'Грибная грядка', gift: 'yard', say: 'Фыр сказал: поливать и хвалить', paint(r, X, Y) { box(r, X - 17, Y, 34, 4, '#7a4630'); for (const [a, h, c] of [[-13, 6, '#e8434f'], [-5, 4, '#d9975a'], [3, 7, '#e8434f'], [11, 5, '#8a5bd0']]) { r('#f3dfb4', X + a + 1, Y - h, 2, h); r('#3a1c33', X + a - 2, Y - h - 3, 8, 4); r(c, X + a - 1, Y - h - 2, 6, 2); r('#ffffff', X + a, Y - h - 2, 1, 1); } } },
+  s_cup: { slot: 'sill', name: 'Кубок чемпиона', gift: 'cup', say: 'протёр кубок. собой', paint(r, X, Y) { box(r, X - 4, Y - 11, 9, 7, '#ffd24a'); r('#fff2a8', X - 3, Y - 10, 1, 5); r('#3a1c33', X - 7, Y - 10, 3, 4); r('#3a1c33', X + 5, Y - 10, 3, 4); r('#d99a1c', X, Y - 4, 1, 4); box(r, X - 3, Y + 1, 7, 3, '#9b5a35'); }, live(X, Y) { if (time % 3 < .3) { rect('#ffffff', X + 2, Y - 10, 3, 1); rect('#ffffff', X + 3, Y - 11, 1, 3); } } },
+  /* под потолком */
+  h_flags: { slot: 'hang', name: 'Флажки', cost: 50, say: 'праздник без повода', paint(r, X, Y) { const n = Math.ceil(W / 12); for (let i = 0; i <= W; i++) r('#3a1c33', i, Y - 5 + Math.sin(i / W * Math.PI * 3) ** 2 * 4, 1, 1); for (let i = 0; i < n; i++) { const q = 5 + i * 12, y = Y - 4 + Math.sin(q / W * Math.PI * 3) ** 2 * 4; for (let k = 0; k < 6; k++) r(rainbow[i % 6], q - 3 + k / 2, y + k, 6 - k, 1); } } },
+  h_lights: { slot: 'hang', name: 'Гирлянда', cost: 110, say: 'моргает. я тоже', paint(r, X, Y) { for (let i = 0; i <= W; i++) r('#1d4030', i, Y - 5 + Math.sin(i / W * Math.PI * 4) ** 2 * 5, 1, 1); for (let i = 5, n = 0; i < W; i += 9, n++) r(rainbow[n % 6], i - 1, Y - 4 + Math.sin(i / W * Math.PI * 4) ** 2 * 5, 3, 3); }, live(X, Y) { for (let i = 5, n = 0; i < W; i += 9, n++) if ((n + Math.floor(time * 2)) % 3 === 0) { const y = Y - 4 + Math.sin(i / W * Math.PI * 4) ** 2 * 5; ctx.globalAlpha = .3; disc(rainbow[n % 6], i, y + 1, 4); ctx.globalAlpha = 1; rect('#ffffff', i - 1, y, 3, 3); } } },
+  h_disco: { slot: 'hang', name: 'Диско-шар', cost: 240, say: 'если что, я танцевал один', paint(r, X, Y) { const q = Math.round(W * .54); r('#3a1c33', q, 0, 1, Y); discR(r, '#3a1c33', q, Y + 4, 7); discR(r, '#c9d3de', q, Y + 4, 6); for (let j = -5; j < 6; j += 2) for (let i = -5; i < 6; i += 2) if (i * i + j * j < 30) r((i + j) % 4 ? '#7e8798' : '#ffffff', q + i, Y + 4 + j, 1, 1); }, live(X, Y) { const q = Math.round(W * .54); for (let i = 0; i < 9; i++) { const a = time * .5 + i * .7, x0 = q + Math.sin(a) * W * .5, y0 = Y + 30 + Math.cos(a * 1.3 + i) * 26 + i * 4; ctx.globalAlpha = .35; rect(rainbow[i % 6], x0, y0, 5, 3); ctx.globalAlpha = 1; } if (time * 3 % 2 < 1) rect('#ffffff', q - 3, Y + 1, 2, 2); } },
+  g_ufo: { slot: 'hang', name: 'Тарелка на верёвочке', gift: 'space', say: 'Пых сказал, это игрушечная', paint(r, X, Y) { const q = Math.round(W * .54); r('#3a1c33', q, 0, 1, Y); }, live(X, Y) { const q = Math.round(W * .54); spr('ufo', q + Math.sin(time * 1.2) * 2, Y + 4, Math.sin(time * 1.2) * .12); } },
+  /* угол у лампы */
+  c_palm: { slot: 'corner', name: 'Пальма', cost: 70, say: 'тень! личная', paint(r, X, Y) { box(r, X - 5, Y - 9, 11, 9, '#c0563f'); r('#e08a6b', X - 5, Y - 9, 11, 2); for (let i = 0; i < 16; i++) r('#9b5a35', X + Math.sin(i * .15) * 2, Y - 10 - i, 2, 1); for (const [a, l] of [[-2.7, 12], [-2.1, 10], [-1.2, 10], [-.5, 12], [.1, 9], [3, 9]]) for (let k = 0; k < l; k++) { r('#1d4030', X + Math.cos(a) * k, Y - 26 + Math.sin(a) * k + k * k * .06, 3, 3); } for (const [a, l] of [[-2.7, 12], [-2.1, 10], [-1.2, 10], [-.5, 12], [.1, 9], [3, 9]]) for (let k = 0; k < l; k++) r(k % 3 ? '#4fae5b' : '#74c95c', X + Math.cos(a) * k, Y - 26 + Math.sin(a) * k + k * k * .06, 2, 2); } },
+  c_books: { slot: 'corner', name: 'Книжный шкаф', cost: 130, say: 'прочитал все корешки', paint(r, X, Y) { box(r, X - 11, Y - 36, 22, 35, '#9b5a35'); for (let j = 0; j < 3; j++) { r('#5a3222', X - 9, Y - 34 + j * 11, 18, 9); for (let i = 0, q = 0; q < 16; i++) { const w = 2 + (hash(i + j * 9) * 2 | 0), h = 6 + hash(i * 3 + j) * 3 | 0; r(rainbow[(i + j * 2) % 6], X - 9 + q, Y - 25 + j * 11 - h, w, h); q += w + (hash(i + j) < .2 ? 2 : 0); } } } },
+  c_fish: { slot: 'corner', name: 'Аквариум', cost: 200, say: 'они тоже круглые и мокрые', paint(r, X, Y) { box(r, X - 11, Y - 9, 22, 9, '#7a4630'); r('#9b5a35', X - 11, Y - 9, 22, 2); box(r, X - 13, Y - 29, 26, 19, '#6cb0f0'); r('#c0e6ff', X - 13, Y - 29, 26, 2); r('#f3dfb4', X - 13, Y - 13, 26, 3); r('#4fae5b', X - 9, Y - 20, 1, 7); r('#4fae5b', X - 7, Y - 17, 1, 4); r('#4fae5b', X + 9, Y - 19, 1, 6); }, live(X, Y) { for (let i = 0; i < 3; i++) { const a = time * (.5 + i * .17) + i * 2, x0 = X + Math.sin(a) * 9, d = Math.cos(a) > 0 ? 1 : -1, y0 = Y - 25 + i * 4, c = ['#ff8a3c', '#ffd24a', '#ffa0c0'][i]; rect(c, x0 - 2, y0, 4, 2); rect(c, x0 - d * 3, y0 - 1, 1, 4); rect('#2b1024', x0 + d, y0, 1, 1); } const t = time * .6 % 1; rect('#ffffff', X + 5, Y - 14 - t * 13, 1, 1); } },
+  c_tv: { slot: 'corner', name: 'Телевизор', cost: 260, say: 'там показывают лампу. девятый сезон', paint(r, X, Y) { box(r, X - 9, Y - 8, 18, 8, '#7a4630'); box(r, X - 12, Y - 26, 24, 17, '#4a4258'); r('#1c1420', X - 10, Y - 24, 17, 13); r('#ffd24a', X + 9, Y - 22, 2, 2); r('#e8434f', X + 9, Y - 18, 2, 2); for (let i = 0; i < 6; i++) { r('#3a1c33', X - 1 - i, Y - 27 - i, 1, 1); r('#3a1c33', X + 1 + i, Y - 27 - i, 1, 1); } }, live(X, Y) { const k = Math.floor(time / 3) % 4, x0 = X - 10, y0 = Y - 24; if (time % 3 < .2) { for (let i = 0; i < 40; i++) rect(Math.random() < .5 ? '#ffffff' : '#4a4258', x0 + Math.random() * 16, y0 + Math.random() * 12, 1, 1); return; } if (k === 0) { rect('#6cb0f0', x0, y0, 17, 13); rect('#4fae5b', x0, y0 + 9, 17, 4); rect('#ff8a3c', x0 + 3 + time * 4 % 10, y0 + 5 - Math.abs(Math.sin(time * 6)) * 3, 4, 4); } else if (k === 1) { rainbow.forEach((c, i) => rect(c, x0 + i * 3, y0, 3, 13)); } else if (k === 2) { rect('#2b2f66', x0, y0, 17, 13); rect('#ffd24a', x0 + 5, y0 + 3, 7, 4); rect('#c9d3de', x0 + 8, y0 + 7, 1, 5); } else { rect('#fff2a8', x0, y0, 17, 13); rect('#d9975a', x0 + 5, y0 + 3, 7, 7); rect('#7a4630', x0 + 7 + Math.sin(time * 5) * 1.5, y0 + 5, 2, 2); } } },
+  c_fire: { slot: 'corner', name: 'Камин', cost: 320, say: 'трещит. рассказывает что-то', paint(r, X, Y) { box(r, X - 13, Y - 27, 26, 27, '#b8685b'); for (let j = 0; j < 6; j++) for (let i = 0; i < 4; i++) r('#9c5148', X - 13 + i * 8 - (j % 2) * 3, Y - 23 + j * 4, 1, 3); box(r, X - 15, Y - 31, 30, 4, '#eaf4f8'); r('#1c1420', X - 8, Y - 16, 16, 16); r('#7a4630', X - 6, Y - 3, 12, 2); }, live(X, Y) { for (let i = 0; i < 6; i++) { const h = 5 + Math.sin(time * 9 + i * 2) * 3 + (i % 2) * 2; rect('#ff8a3c', X - 6 + i * 2, Y - 3 - h, 2, h); rect('#ffd24a', X - 6 + i * 2, Y - 3 - h * .5, 2, h * .5); } ctx.globalAlpha = .12 + Math.sin(time * 8) * .03; disc('#ff8a3c', X, Y - 6, 22); ctx.globalAlpha = 1; } },
+};
+const decoOf = k => DECOR[mem.eco.set[k]], FRONTS = ['pic', 'sill', 'hang', 'corner'];
+const decoAt = k => PLACE_OF[k] ? outAt(k) : ({ pic: spotOf('pic').map(Math.round), sill: [Math.round(room.win.x + 22), room.win.y + room.win.h], hang: [Math.round(W / 2), room.win.y - 5], corner: [Math.round(room.lampX - 27), FLOOR] })[k];
+PLACES.room.live = () => { for (const k of ['wall', 'floor', ...FRONTS]) { const d = decoOf(k); if (d && d.live) d.live(...(decoAt(k) || [])); } };
+
+/* ── Окно: лавка и турнир ── */
+const shopDlg = document.getElementById('shop'), bulkBtn = document.getElementById('bulkBtn'), sEl = id => document.getElementById(id); let shopTab = 'Buy', shopSlot = 'wall', bulkShown = -1;
+function shopPic(slot, id) {
+  const c = document.createElement('canvas'), e = mem.eco.set, was = room.place, lamp = room.lamp; c.width = 62; c.height = 42; if (BODY_SLOTS.includes(slot)) return wearPic(c, slot, id); let [X, Y] = spotOf(slot); if (slot.endsWith('Land')) Y -= 14;
+  mem.eco.set = { ...e, [slot]: id }; room.place = PLACE_OF[slot] || 'room'; room.lamp = true; paintRoom('day'); const main = ctx, d = DECOR[id];
+  if (d && d.live) { ctx = bg.getContext('2d'); try { d.live(...(decoAt(slot) || [])); } finally { ctx.globalAlpha = 1; ctx = main; } }
+  c.getContext('2d').drawImage(bg, -clamp(Math.round(X - 31), 0, W - 62), -clamp(Math.round(Y - 21), 0, H - 42)); mem.eco.set = e; room.place = was; room.lamp = lamp; bgKey = ''; return c;
+}
+const giver = g => g === 'cup' ? 'за победу в турнире' : `подарит ${PALS2[g].name}`;
+function card(slot, id) {
+  const d = DECOR[id], own = !id || mem.eco.own.includes(id), on = slot === 'hats' ? opts.hat === (id ? d.wear : '') : slot === 'skin' ? id ? opts.color === d.wear : !SKINS[opts.color] : (mem.eco.set[slot] || '') === (id || ''), body2 = BODY_SLOTS.includes(slot), far = !!id && !own && PLACE_OF[slot] && !placeOpen(PLACE_OF[slot]), b = document.createElement('button'), n = document.createElement('b'), s = document.createElement('small'), miss = own || d.gift ? 0 : far ? 1 : d.cost - bulks();
+  b.type = 'button'; b.className = on ? 'here' : own ? 'own' : d.gift || miss > 0 ? 'shut' : ''; b.disabled = on || !own && (!!d.gift || miss > 0); b.dataset.id = id || ''; n.textContent = id ? d.name : slot === 'hats' || slot === 'chats' ? 'Без шапки' : slot === 'skin' || slot === 'cskin' ? 'Обычный цвет' : slot === 'pet' ? 'Никого' : PLACE_OF[slot] ? 'Пусто' : 'Как было';
+  s.textContent = on ? slot === 'pet' ? id ? 'живёт тут' : 'сейчас так' : body2 ? 'на нём' : 'стоит сейчас' : own ? slot === 'pet' ? id ? 'позвать' : 'отпустить погулять' : body2 ? 'надеть' : 'поставить' : far ? 'сначала собери корабль' : d.gift ? giver(d.gift) : miss > 0 ? `${d.cost}, не хватает ${miss}` : `купить за ${d.cost}`; b.append(shopPic(slot, id), n, s); b.addEventListener('click', () => { buy(slot, id); }); return b;
+}
+function buy(slot, id) {
+  const d = DECOR[id], e = mem.eco;
+  if (id && !e.own.includes(id)) { if (d.gift || bulks() < d.cost || PLACE_OF[slot] && !placeOpen(PLACE_OF[slot])) return; e.spent += d.cost; e.own.push(id); sfx(700, .1, 'square', .08, 1200); setTimeout(() => sfx(1320, .2, 'triangle', .12), 90); feat('buy'); } else sfx(480, .08, 'triangle', .1);
+  if (slot === 'hats' || slot === 'skin') putOn(slot, id); else if (id) { e.set[slot] = id; if (slot === 'pet') { pet1 = null; speak(DECOR[id].say, 2.6); } else if (WARE_OF[slot]) dressClone(slot, id); else lookNew = slot; } else delete e.set[slot]; if (ROOM_SLOTS.every(k => e.set[k])) feat('furnished'); bgKey = ''; remember(); checkAch(); fillShop(); const f = shopDlg.querySelector(`[data-id="${id || ''}"]`); if (f) (f.disabled ? sEl('shopSlot') : f).focus();
+}
+function giftDecor(id, who) { if (mem.eco.own.includes(id)) return; mem.eco.own.push(id); remember(); toast(`${who}: ${DECOR[id].name}. Ищи в лавке`, null, 'heart'); }
+function fillShop() {
+  for (const t of ['Buy', 'Day', 'Cup']) { const on = t === shopTab; sEl('shop' + t).setAttribute('aria-selected', String(on)); sEl('shopPane' + t).hidden = !on; }
+  sEl('bulkOut').textContent = `${bulks()} ${bulkWord(bulks())}`;
+  if (shopTab === 'Buy') {
+    const s = sEl('shopSlot'), list = k => Object.keys(DECOR).filter(id => DECOR[id].slot === (WARE_OF[k] || k)); if (!s.options.length) for (const [name, ks] of RACKS) { const g = document.createElement('optgroup'); g.label = name; for (const k of ks) g.append(new Option('', k)); s.append(g); }
+    [...s.options].forEach(o => { o.textContent = `${SLOTS[o.value]}  ${list(o.value).filter(id => mem.eco.own.includes(id)).length}/${list(o.value).length}`; }); s.value = shopSlot; sEl('shopList').replaceChildren(...['', ...list(shopSlot)].map(id => card(shopSlot, id)));
+  } else if (shopTab === 'Day') fillDay(); else {
+    sEl('cupWins').textContent = mem.eco.cups ? `Выиграно турниров: ${mem.eco.cups}` : 'Кубок пока ничей'; sEl('cupWho').textContent = `Соперники: ${cupRivals().map(r => r.name).join(', ')}. Три случайные мини-игры, за место дают очки.`; sEl('matchGo').disabled = sEl('cloneChess').disabled = !real(); sEl('matchHint').textContent = real() ? 'Слайм играет сам и может проиграть. В мяче можно помочь: нажми, когда мяч подлетает к нему.' : 'Нужен клон. Его делает клонирователь.';
+    sEl('palList').replaceChildren(...Object.entries(PALS2).map(([k, p]) => { const li = document.createElement('li'), m = palMem(k); li.textContent = `${p.name}, ${PLACES[k].name.toLowerCase()}: ${m.love ? '♥'.repeat(Math.min(8, m.love)) : 'ещё не дружите'}`; return li; }));
+  }
+}
+function openShop(tab = shopTab) { if (gameOn || cup) return; shopTab = tab; fillShop(); shopDlg.showModal(); sEl('shopClose').focus(); }
+bulkBtn.addEventListener('click', () => { wakeAudio(); openShop(); }); sEl('shopBuy').addEventListener('click', () => { shopTab = 'Buy'; fillShop(); }); sEl('shopCup').addEventListener('click', () => { shopTab = 'Cup'; fillShop(); }); sEl('shopDay').addEventListener('click', () => { shopTab = 'Day'; fillShop(); });
+sEl('shopSlot').addEventListener('change', e => { shopSlot = e.target.value; fillShop(); }); sEl('shopClose').addEventListener('click', () => shopDlg.close()); shopDlg.addEventListener('click', e => { if (e.target === shopDlg) shopDlg.close(); });
+sEl('cupGo').addEventListener('click', () => { shopDlg.close(); startCup(); }); sEl('matchGo').addEventListener('click', () => { shopDlg.close(); startMatch(); }); sEl('cloneChess').addEventListener('click', () => { shopDlg.close(); if (real() && !gameOn && !cup) { setAct(null); playRef('dChess'); } });
+{ const c = document.createElement('canvas'), s = SPR.bulk; c.width = s.width; c.height = s.height; c.getContext('2d').drawImage(s, 0, 0); c.setAttribute('aria-hidden', 'true'); bulkBtn.prepend(c); }
+function stepShop() {
+  if (cup && act !== cup.act) cup = null; stepDay(); const n = bulks(); if (n === bulkShown) return;
+  bulkShown = bulkShown < 0 || shopDlg.open || n < bulkShown ? n : bulkShown + Math.ceil((n - bulkShown) / 12); sEl('bulkN').textContent = bulkShown; bulkBtn.setAttribute('aria-label', `Лавка, задания и турнир. У тебя ${n} ${bulkWord(n)}`);
+}
+
+/* Он замечает обновки и ходит на них смотреть */
+let lookNew = '';
+function* admire() {
+  const k = lookNew && decoOf(lookNew) && isHere(lookNew) ? lookNew : pick(hereSet()), d = decoOf(k); if (k === lookNew) lookNew = ''; if (!d) return; const [X, Y] = spotOf(k), p = { x: X, y: Y };
+  yield* goTo(clamp(X + (X > W / 2 ? -20 : 20), 20, W - 20), 12, 6); facing({ x: X, y: Y, r: 0 }); lookAt(p); ctl.eyes = 'wide'; yield* wait(1); yield* tell(d.say, 2.2); ctl.eyes = 'happy'; emote(k === 'hang' || k.endsWith('Sky') ? 'star' : 'heart', 2); feel({ joy: .08, bore: -.2 }); if (d.id === 'h_disco' || k === 'hang') for (let i = 0; i < 4; i++) { push(i % 2 ? 40 : -40, -45); yield* wait(.35); } yield* wait(.7);
+}
+
+/* ── Турнир: три игры, очки за место ── */
+let cup = null, lastRun = null;
+const cupRivals = () => { const c = real(), all = Object.values(PALS2).map(p => ({ name: p.name, k: p.k })); return c ? [{ name: c.name, k: .95 }, ...all.slice(0, 2)] : all; };
+const rivalNow = G => { const g = GAMES[G.id], u = Math.min(1, G.age / (g.T || 25)), r = cup.rivals.reduce((a, b) => b.aim > a.aim ? b : a); return `${r.name} ${Math.floor(r.aim * u)}${g.unit || ''}`; };
+function* cupRun() {
+  const ids = Object.keys(GAMES).sort(() => Math.random() - .5).slice(0, 3), me = { name: 'Вы со слаймом', pts: 0 }; cup = { act, rivals: cupRivals().map(r => ({ ...r, pts: 0, aim: 0 })) }; const C = cup;
+  cap('ТУРНИР\nтри игры, очки за место', 'plate'); fanfare(); yield* wait(2); cap();
+  for (let i = 0; i < 3; i++) {
+    const id = ids[i], g = GAMES[id]; cup = C; C.rivals.forEach(r => { r.aim = Math.max(1, Math.round(Math.min(g.unit === '%' ? 100 : 1e9, g.need[1] * r.k * rand(.45, 1.2)))); }); if (held) removeItem(held);
+    cap(`Раунд ${i + 1} из 3`, 'huge'); sfx(520, .15, 'square', .1); yield* wait(1); cap(); lastRun = null; yield* gameRun(id); if (held) removeItem(held);
+    if (C.quit || !lastRun) { cap('турнир прерван', 'sub'); yield* wait(1.4); cap(); cup = null; return; }
+    me.aim = lastRun.s; const all = [me, ...C.rivals], n = all.length; all.forEach(p => { p.pts += n - 1 - all.filter(q => q !== p && q.aim > p.aim).length; });
+    cap([...all].sort((a, b) => b.pts - a.pts || b.aim - a.aim).map(p => `${p.name}: ${p.aim}${g.unit || ''}, очков ${p.pts}`).join('\n'), 'plate'); yield* wait(3.4); cap();
+  }
+  const place = 1 + C.rivals.filter(r => r.pts > me.pts).length; cup = null; cap(place === 1 ? 'КУБОК НАШ!' : `${place}-е место`, place === 1 ? 'good' : ''); ctl.eyes = place < 3 ? 'happy' : 'open';
+  if (place === 1) { mem.eco.cups++; feat('cup1'); if (mem.eco.cups >= 5) feat('cup5'); giftDecor('s_cup', 'Приз'); fanfare(); front(() => spr('cup', body.cx, body.top - 10, Math.sin(time * 5) * .1, 1, 1.4)); for (let i = 0; i < 4; i++) firework(rand(20, W - 20), rand(24, FLOOR * .5)); } else fanfare(false);
+  dayDid('cup'); earn([60, 30, 15, 5][place - 1]); speak(place === 1 ? 'мы! лучшие! в комнате!' : place === 2 ? 'серебро тоже блестит' : 'зато я самый круглый', 2.4); yield* wait(3); cap();
+}
+function startCup() { if (gameOn || cup || ptr.held || ptr.item) return; setAct(null); setAct(cupRun(), 'участвует в турнире', 'ref'); refNow = ''; }
+
+/* ── Слайм против клона: мяч через сетку ── */
+let matchT = 90;
+function* matchRun() {
+  const c = real(); if (!c) return; matchT = 200; c.lock = act; const X1 = W * .24, X2 = W * .78, b = { x: W * .24, y: FLOOR - 26, r: 0 }, sc = [0, 0]; let tapped = -99, lastTap = -99, hot = false; lead(c, X2); c.dir = -1; yield* at(X1); dir = 1; ctl.arms = true; hold(12, -12); lookAt(b);
+  rear(() => { rect('#3a1c33', W / 2 - 1, FLOOR - 26, 2, 26); for (let j = 0; j < 14; j += 3) rect('#ffffff', W / 2 - 4, FLOOR - 25 + j, 8, 1); }); front(() => { if (hot) { ctx.globalAlpha = .5; ring(b.x, b.y, 9, 26).forEach(([p, q]) => rect('#ffffff', p, q, 1, 1)); ctx.globalAlpha = 1; } spr('ball', b.x, b.y, b.r); }); ctl.tap = () => { if (ago(lastTap) > .7) tapped = time; lastTap = Math.max(time, .01); };
+  speak('до трёх! я сам. но помощь приму', 2); yield* wait(1.6); yield* reply(c, 'готовь платок', 1.1); let side = Math.random() < .5 ? 0 : 1, smash = false;
+  while (Math.max(...sc) < 3) {
+    cap(`${sc[0]} : ${sc[1]}`, 'sub'); b.x = side ? X2 : X1; b.y = FLOOR - 30; yield* wait(.7);
+    for (;;) {
+      const x0 = b.x, x1 = side ? X1 : X2, T = smash ? .75 : rand(1, 1.3), h = smash ? 26 : rand(34, 52), y0 = b.y; if (side) { c.sq = -.25; } else { hold(20, -18); push(20, -70); } sfx(side ? 420 : 320, .08, 'triangle', .14, 640);
+      yield* during(T, u => { b.x = x0 + (x1 - x0) * u; b.y = y0 + (FLOOR - 28 - y0) * u - Math.sin(u * Math.PI) * h; b.r += dT * 8; hot = !!side && u > .62; if (u > .5) hold(12, -12); }); hot = false; const near = ago(tapped) < T * .34, toMe = !!side; side = 1 - side;
+      const lost = toMe ? !near && Math.random() < (lastTap < 0 ? .16 : .3) : Math.random() < (smash ? .5 : .16); smash = toMe && near; if (smash) { tag('чётко!', b.x, b.y - 12, { cls: 'num', life: .6, vy: -16 }); puff(b.x, b.y, 6, { icon: 'star', v: 60, life: .4 }); }
+      if (lost) { sc[toMe ? 1 : 0]++; const bx = b.x, d = toMe ? -1 : 1; if (toMe) face.squint = .4; else { c.eyes = 'closed'; c.sq = .3; } sfx(150, .15, 'sine', .15, 70); yield* during(.5, u => { b.x = bx + d * 16 * u; b.y = FLOOR - 28 + 23 * u * u; }); cap(`${sc[0]} : ${sc[1]}`, 'sub'); if (toMe) { c.eyes = 'happy'; speak(pick(['солнце в глаза', 'мяч неправильный', 'это была разведка']), 1.3); } else { ctl.eyes = 'happy'; yield* reply(c, pick(['я поскользнулся', 'не считается', 'сетка мешает']), 1.2); } yield* wait(.6); ctl.eyes = null; c.eyes = 'open'; break; }
+    }
+  }
+  cap(); ctl.tap = null; feat('match'); feat(sc[0] > sc[1] ? 'cwin:ball' : 'close:ball'); if (sc[0] > sc[1]) { ctl.eyes = 'happy'; ctl.mouth = 'big'; fanfare(); earn(8); yield* tell('я победил себя!', 1.6); yield* reply(c, 'реванш. завтра', 1.3); } else { c.eyes = 'happy'; yield* reply(c, 'кто тут копия, а?', 1.5); earn(2); yield* tell('проиграл себе. сам себе и рад', 1.7); } feel({ bore: -.5, joy: .1 });
+}
+function startMatch() { if (gameOn || cup || !real() || ptr.held || ptr.item) return; setAct(null); setAct(matchRun(), 'играет с клоном', 'ref'); refNow = ''; }
+</script>
+<script>
+'use strict';
+/* Лавка, вторая полка: наряды для слайма и вещи для двора, крыши и Луны */
+
+paint('hatEars', 25, 9, 'Yo 0 8 3 0 9 8|Yo 15 8 21 0 24 8|Yp 2 8 4 3 7 8|Yp 17 8 20 3 22 8');
+paint('hatEgg', 21, 8, 'Ew 10 5 10 2|Ew 6 5 5 3|Ey 11 3 4 3|Rw 9 1 2 1');
+paint('hatDonut', 21, 9, 'En 10 5 10 3|Ep 10 4 10 3|Rn 8 3 5 2|Rw 3 3 2 1|Ry 6 1 1 2|Rb 15 2 2 1|Rg 17 4 1 2|Rr 5 5 2 1|Ry 13 6 2 1');
+paint('hatShroom', 23, 13, 'Er 11 7 11 7|XX 0 11 23 3|Rw 1 10 21 1|Ew 6 5 2 2|Ew 16 4 2 1|Ew 12 1 1 1|Ew 11 8 1 1|Rw 19 8 2 2');
+paint('hatViking', 27, 13, 'Es 13 10 8 8|XX 0 11 27 3|Rn 5 9 17 2|Ry 13 1 1 8|Yw 5 9 1 7 0 1 3 0 5 4 7 6|Yw 21 9 25 7 26 1 23 0 21 4 19 6');
+paint('hatDrop', 13, 15, 'Dy 6 9 5|Yy 6 0 11 8 1 8|Ro 4 13 6 1|Rw 3 7 1 4|Rw 4 6 1 1');
+
+/* ── Раскраски ── */
+const SKINS = { mint: 'Мята', candy: 'Жвачка', lava: 'Лава', ghost: 'Призрак', cosmos: 'Космос', rainbow: 'Радуга' };
+Object.assign(PALS, {
+  mint: ['#17493f', '#4bb39a', '#8fe3c8', '#dcfff0'], candy: ['#4a1f63', '#5aa9e6', '#ff9fd6', '#fff2a8'], lava: ['#1c1420', '#7d1f1f', '#ff6a1f', '#ffe04a'],
+  ghost: ['#5f6f8f', '#b9c9e2', '#eef4ff', '#ffffff'], cosmos: ['#0d0b1e', '#2b2f66', '#4a3f9c', '#8fd0f5'], rainbow: ['#38205e', '#e0608f', '#ffd24a', '#c3ec86'],
+});
+const RAINBOW4 = ['red', 'orange', 'gold', 'green', 'blue', 'violet'].map(k => PALS[k].map(hex2));
+
+/* ── Вещи снаружи: у каждого места одна вещь на земле и одна в небе ── */
+const PLACE_OF = { yardLand: 'yard', yardSky: 'yard', roofLand: 'roof', roofSky: 'roof', spaceLand: 'space', spaceSky: 'space' };
+const ROOM_SLOTS = Object.keys(SLOTS), OUT_SLOTS = Object.keys(PLACE_OF);
+Object.assign(SLOTS, { hats: 'Шапки', skin: 'Раскраски', yardLand: 'Двор, на траве', yardSky: 'Двор, в небе', roofLand: 'Крыша, у трубы', roofSky: 'Крыша, в небе', spaceLand: 'Луна, на грунте', spaceSky: 'Луна, в небе' });
+const RACKS = [['Комната', ROOM_SLOTS], ['Слайм', ['hats', 'skin']], ['Снаружи', OUT_SLOTS]];
+const outAt = k => { const sky = Math.max(26, room.win.y - 14); return { yardLand: [Math.round(W * .5), FLOOR], yardSky: [Math.round(W * .4), sky], roofLand: [Math.round(W * .56), FLOOR - 3], roofSky: [Math.round(W * .5), sky], spaceLand: [Math.round(W * .43), FLOOR], spaceSky: [Math.round(W * .7), sky] }[k]; };
+const BODY_SLOTS = ['hats', 'skin', 'pet', 'chats', 'cskin'], WARE_OF = { chats: 'hats', cskin: 'skin' };   // клон одевается из того же шкафа
+const isHere = k => k in SLOTS && !BODY_SLOTS.includes(k) && (PLACE_OF[k] || 'room') === room.place, hereSet = () => Object.keys(mem.eco.set).filter(k => isHere(k) && decoOf(k));
+const idsIn = ks => Object.keys(DECOR).filter(id => ks.includes(DECOR[id].slot)), ownIn = ks => mem.eco.own.filter(id => DECOR[id] && ks.includes(DECOR[id].slot)).length;
+
+const hatWare = (id, name, cost, say) => { DECOR['h2_' + id] = { slot: 'hats', wear: id, name, cost, say }; };
+hatWare('ears', 'Ушки', 60, 'теперь я слышу холодильник'); hatWare('egg', 'Яичница', 90, 'не жарьте меня дальше'); hatWare('donut', 'Пончик', 110, 'я его не съем. до вечера'); hatWare('duckhat', 'Уточка', 130, 'она главная'); hatWare('shroom', 'Мухомор', 160, 'я ядовитый. по пятницам'); hatWare('viking', 'Викинг', 220, 'на абордаж! то есть на пуфик!'); hatWare('drop', 'Золотой бульк', 500, 'деньги к деньгам. бульк к бульку');
+const skinWare = (id, cost, say) => { DECOR['k_' + id] = { slot: 'skin', wear: id, name: SKINS[id], cost, say }; };
+skinWare('mint', 80, 'от меня веет свежестью'); skinWare('candy', 140, 'не жуй меня'); skinWare('lava', 180, 'осторожно, я тёплый'); skinWare('ghost', 200, 'бу. это я, не бойся'); skinWare('cosmos', 260, 'во мне теперь есть бесконечность'); skinWare('rainbow', 600, 'я не могу выбрать. и не буду');
+
+Object.assign(DECOR, {
+  y_gnome: { slot: 'yardLand', name: 'Садовый гном', cost: 60, say: 'он моргнул. клянусь', paint(r, X, Y) { box(r, X - 4, Y - 9, 9, 8, '#3f78d6'); r('#3a1c33', X - 4, Y - 5, 9, 1); r('#ffd24a', X, Y - 5, 1, 1); box(r, X - 3, Y - 14, 7, 5, '#ffd9b8'); r('#ffffff', X - 3, Y - 11, 7, 4); r('#ffffff', X - 1, Y - 7, 3, 1); r('#2b1024', X - 2, Y - 13, 1, 1); r('#2b1024', X + 2, Y - 13, 1, 1); for (let i = 0; i < 9; i++) { const w = 9 - i; r('#3a1c33', X - w / 2 - .5, Y - 15 - i, w + 2, 1); if (w > 1) r('#e8434f', X - w / 2 + .5, Y - 15 - i, w, 1); } } },
+  y_snow: { slot: 'yardLand', name: 'Снеговик', cost: 90, say: 'дальний родственник. холодный', paint(r, X, Y) { for (const [y, R] of [[6, 6], [16, 5], [24, 4]]) { discR(r, '#3a1c33', X, Y - y, R + 1); discR(r, '#ffffff', X, Y - y, R); r('#dcecfb', X - R + 2, Y - y + R - 2, R * 2 - 4, 1); } r('#2b1024', X - 2, Y - 25, 1, 1); r('#2b1024', X + 2, Y - 25, 1, 1); r('#ff8a3c', X, Y - 23, 5, 1); r('#e8434f', X - 5, Y - 21, 11, 2); r('#e8434f', X + 3, Y - 19, 2, 4); r('#3a1c33', X, Y - 16, 1, 1); r('#3a1c33', X, Y - 13, 1, 1); r('#3a1c33', X - 5, Y - 29, 11, 2); r('#3a1c33', X - 3, Y - 34, 7, 5); } },
+  y_crow: { slot: 'yardLand', name: 'Пугало', cost: 120, say: 'я его не боюсь. почти', paint(r, X, Y) { r('#7a4630', X, Y - 30, 2, 30); r('#7a4630', X - 10, Y - 21, 22, 2); box(r, X - 4, Y - 21, 10, 11, '#c0563f'); r('#ffd24a', X - 2, Y - 17, 2, 2); for (const a of [-11, 11]) r('#ffd24a', X + a, Y - 22, 2, 4); box(r, X - 3, Y - 30, 8, 8, '#f3dfb4'); r('#2b1024', X - 1, Y - 28, 2, 2); r('#2b1024', X + 3, Y - 28, 2, 2); r('#3a1c33', X - 1, Y - 24, 5, 1); r('#9b5a35', X - 7, Y - 32, 16, 2); r('#9b5a35', X - 3, Y - 36, 8, 4); }, live(X, Y) { const u = Math.sin(time * 2) > .6 ? 2 : 0; rect('#1c1420', X - 11, Y - 26 - u, 4, 3); rect('#1c1420', X - 8, Y - 28 - u, 3, 3); rect('#ffd24a', X - 5, Y - 27 - u, 2, 1); } },
+  y_fount: { slot: 'yardLand', name: 'Фонтан', cost: 240, say: 'он плюётся вежливо', paint(r, X, Y) { box(r, X - 9, Y - 6, 19, 6, '#c9d3de'); r('#6cb0f0', X - 7, Y - 6, 15, 2); box(r, X - 1, Y - 15, 3, 9, '#c9d3de'); box(r, X - 5, Y - 17, 11, 3, '#eaf4f8'); }, live(X, Y) { for (let i = 0; i < 10; i++) { const t = (time * .9 + i / 10) % 1, d = i % 2 ? 1 : -1; rect(i % 3 ? '#8fd0f5' : '#ffffff', X + d * t * 7, Y - 18 - Math.sin(t * Math.PI) * 9 + t * 13, 1, 2); } } },
+  y_kite: { slot: 'yardSky', name: 'Воздушный змей', cost: 80, say: 'держись там, наверху!', live(X, Y) { const x = X + Math.sin(time * .8) * 6, y = Y + Math.cos(time * 1.1) * 3; cord(x, y + 6, W * .5, FLOOR - 4, 10, '#ffffff'); for (let j = -6; j <= 6; j++) { const w = 5 - Math.abs(j) * .8; rect('#3a1c33', x - w - 1, y + j, w * 2 + 3, 1); if (w > .5) { rect('#e8434f', x - w, y + j, w, 1); rect('#ffd24a', x, y + j, w + 1, 1); } } for (let i = 0; i < 3; i++) rect(rainbow[i + 2], x - 1 + Math.sin(time * 4 + i) * 2, y + 9 + i * 4, 3, 2); } },
+  y_rain: { slot: 'yardSky', name: 'Радуга', cost: 150, say: 'она начинается у нас!', paint(r) { const R = Math.min(W * .42, FLOOR * .62), cx = W * .5; ['#e8434f', '#ff8a3c', '#ffd24a', '#4fae5b', '#3f78d6', '#8a5bd0'].forEach((c, i) => { const q = R - i * 2; for (let a = 0; a < 300; a++) { const t = Math.PI * a / 300, X = cx + Math.cos(t) * q, Y = FLOOR - 22 - Math.sin(t) * q; if ((Math.round(X) + Math.round(Y)) % 2) r(c, X, Y, 2, 2); } }); } },
+  y_balloon: { slot: 'yardSky', name: 'Воздушный шар', cost: 260, say: 'там кто-то машет. я помахал', live(X, Y) { const x = X + Math.sin(time * .12) * W * .2, y = Y + Math.sin(time * .5) * 3; for (let j = -11; j <= 11; j++) { const w = Math.sqrt(Math.max(0, 1 - (j / 11.4) ** 2)) * (j > 4 ? 10 - (j - 4) * .7 : 10); rect('#3a1c33', x - w - 1, y + j, w * 2 + 2, 1); for (let k = 0; k < 5; k++) rect(k % 2 ? '#ffffff' : '#e8434f', x - w + k * w * .4, y + j, Math.ceil(w * .4), 1); } rect('#3a1c33', x - 4, y + 11, 1, 5); rect('#3a1c33', x + 3, y + 11, 1, 5); rect('#3a1c33', x - 5, y + 15, 10, 6); rect('#c08457', x - 4, y + 16, 8, 4); } },
+  o_vane: { slot: 'roofLand', name: 'Флюгер', cost: 70, say: 'ветер сегодня вкусный', paint(r, X, Y) { r('#3a1c33', X, Y - 30, 2, 30); r('#3a1c33', X - 3, Y - 2, 8, 2); r('#3a1c33', X - 5, Y - 22, 12, 1); }, live(X, Y) { const k = Math.sin(time * .6) + Math.sin(time * 1.7) * .3, d = k > 0 ? 1 : -1, w = Math.max(3, Math.abs(k) * 7); rect('#ffd24a', X + 1 - w, Y - 32, w * 2, 2); rect('#ffd24a', X + 1 - d * w - 1, Y - 34, 2, 5); rect('#e8434f', X + 1 + d * w * .5 - 2, Y - 37, 5, 5); rect('#e8434f', X + d * (w * .5 + 3), Y - 38, 2, 3); } },
+  o_scope: { slot: 'roofLand', name: 'Телескоп', cost: 110, say: 'вижу Пыха. он видит меня', paint(r, X, Y) { for (const d of [-1, 0, 1]) for (let i = 0; i < 13; i++) r('#3a1c33', X + d * i * .45, Y - 13 + i, 1, 1); for (let i = -9; i <= 8; i++) { r('#3a1c33', X + i, Y - 17 - i * .6, 1, 7); r(i > 5 ? '#ffd24a' : '#3f78d6', X + i, Y - 16 - i * .6, 1, 5); r('#8fd0f5', X + i, Y - 16 - i * .6, 1, 1); } } },
+  o_birds: { slot: 'roofLand', name: 'Голуби', cost: 150, say: 'курлык. я выучил язык', live(X, Y) { for (let i = 0; i < 3; i++) { const x = X - 8 + i * 8, p = Math.sin(time * 5 + i * 2) > .4 && Math.sin(time * .7 + i) > 0 ? 2 : 0, c = ['#a9bddb', '#c9d3de', '#7f98c0'][i]; rect('#3a1c33', x - 3, Y - 6, 7, 5); rect(c, x - 2, Y - 5, 5, 3); rect('#3a1c33', x + 1, Y - 9 + p, 4, 4); rect(c, x + 2, Y - 8 + p, 2, 3); rect('#ff8a3c', x + 5, Y - 7 + p, 1, 1); rect('#e8434f', x, Y - 1, 1, 1); rect('#e8434f', x - 1, Y - 1, 1, 1); } } },
+  o_neon: { slot: 'roofLand', name: 'Неоновый слайм', cost: 300, say: 'это реклама меня', paint(r, X, Y) { r('#3a1c33', X - 7, Y - 14, 1, 14); r('#3a1c33', X + 7, Y - 14, 1, 14); box(r, X - 8, Y - 31, 17, 18, '#1c1420'); }, live(X, Y) { const on = time % 5 > .5 || time * 12 % 2 < 1, c = on ? ['#ff8a3c', '#ff93b8', '#74c95c'][Math.floor(time / 2) % 3] : '#4a4258'; ring(X, Y - 22, 6, 34).forEach(([a, b]) => rect(c, a, b, 1, 1)); rect(on ? '#ffffff' : '#4a4258', X - 3, Y - 24, 1, 3); rect(on ? '#ffffff' : '#4a4258', X + 2, Y - 24, 1, 3); rect(c, X - 2, Y - 19, 4, 1); } },
+  o_plane: { slot: 'roofSky', name: 'Бумажные самолётики', cost: 60, say: 'это я запустил. вчера', live(X, Y) { for (let i = 0; i < 3; i++) { const x = (time * (11 + i * 4) + i * 80) % (W + 30) - 15, y = Y + i * 9 + Math.sin(time * 1.3 + i * 2) * 5; for (let j = 0; j < 4; j++) rect(j === 3 ? '#7e8798' : '#ffffff', x - 6 + j * 2, y + j, 10 - j * 2, 1); } } },
+  o_lamps: { slot: 'roofSky', name: 'Огоньки над крышей', cost: 120, say: 'как звёзды, только ближе', live(X, Y) { for (let i = 0; i < W; i += 2) rect('#3a1c33', i, Y + 4 + Math.sin(i / W * Math.PI * 3) ** 2 * 7, 2, 1); for (let i = 4, n = 0; i < W; i += 10, n++) { const y = Y + 5 + Math.sin(i / W * Math.PI * 3) ** 2 * 7; rect('#3a1c33', i - 1, y, 4, 4); rect((n + Math.floor(time * 1.5)) % 4 ? '#ffd24a' : '#fff6c8', i, y + 1, 2, 2); } } },
+  o_blimp: { slot: 'roofSky', name: 'Дирижабль', cost: 280, say: 'кит. но воздушный', live(X, Y) { const x = (time * 5 + W * .4) % (W + 70) - 35, y = Y + Math.sin(time * .5) * 3; for (let j = -8; j <= 8; j++) { const w = Math.sqrt(Math.max(0, 1 - (j / 8.4) ** 2)) * 23; rect('#3a1c33', x - w - 1, y + j, w * 2 + 2, 1); if (Math.abs(j) < 8) rect(j < -3 ? '#ffd0de' : j > 3 ? '#e0608f' : '#ff93b8', x - w, y + j, w * 2, 1); } rect('#3a1c33', x - 27, y - 8, 6, 17); rect('#e8434f', x - 26, y - 7, 4, 15); rect('#3a1c33', x - 7, y + 8, 15, 6); rect('#f3dfb4', x - 6, y + 9, 13, 4); for (let i = 0; i < 3; i++) rect('#3f78d6', x - 4 + i * 4, y + 10, 2, 2); discR((c, a, b, w, h) => rect(c, a, b, w, h), '#ffffff', Math.round(x + 4), Math.round(y - 1), 3); rect('#2b1024', x + 3, y - 2, 1, 2); rect('#2b1024', x + 6, y - 2, 1, 2); } },
+  m_farm: { slot: 'spaceLand', name: 'Огород под куполом', cost: 130, say: 'луковица! лунная!', paint(r, X, Y) { for (let j = 0; j < 14; j++) { const w = Math.sqrt(1 - (j / 14.2) ** 2) * 10; r('#8fd0f5', X - w, Y - 2 - j, w * 2, 1); r('#3a5a8f', X - w + 1, Y - 2 - j, w * 2 - 2, 1); } r('#ffffff', X - 6, Y - 11, 2, 3); r('#7a4630', X - 9, Y - 3, 18, 2); for (const [a, h, c] of [[-6, 4, '#e8434f'], [-1, 7, '#ff8a3c'], [4, 5, '#ffd24a']]) { r('#4fae5b', X + a, Y - 3 - h, 1, h); r('#4fae5b', X + a - 1, Y - 5, 3, 1); r(c, X + a - 1, Y - 4 - h, 3, 2); } box(r, X - 11, Y - 1, 22, 2, '#c9d3de'); } },
+  m_statue: { slot: 'spaceLand', name: 'Памятник слайму', cost: 180, say: 'первому круглому на Луне', paint(r, X, Y) { box(r, X - 7, Y - 8, 15, 8, '#7c7c9a'); r('#ffd24a', X - 4, Y - 5, 9, 2); discR(r, '#2b2b42', X, Y - 15, 7); discR(r, '#d5d5e4', X, Y - 15, 6); r('#a3a3bd', X - 4, Y - 12, 9, 3); r('#2b2b42', X - 3, Y - 17, 1, 3); r('#2b2b42', X + 3, Y - 17, 1, 3); r('#2b2b42', X - 1, Y - 12, 3, 1); } },
+  m_rover: { slot: 'spaceLand', name: 'Луноход', cost: 250, say: 'я назвал его Гриша', live(X, Y) { const x = X + Math.sin(time * .5) * 7, d = Math.cos(time * .5) > 0 ? 1 : -1, b = Math.sin(time * 9) > 0 ? 1 : 0; rect('#3a1c33', x - 9, Y - 12 + b, 18, 7); rect('#eaf4f8', x - 8, Y - 11 + b, 16, 5); rect('#ffd24a', x - 8, Y - 8 + b, 16, 1); rect('#3a1c33', x + d * 5, Y - 19 + b, 1, 7); rect('#3a1c33', x + d * 5 - 2, Y - 22 + b, 6, 4); rect('#8fd0f5', x + d * 5 - 1, Y - 21 + b, 4, 2); rect('#3f78d6', x - d * 5 - 4, Y - 15 + b, 9, 2); for (const a of [-7, 0, 7]) { rect('#1c1420', x + a - 2, Y - 5, 5, 5); rect('#a3a3bd', x + a, Y - 3, 1, 1); } } },
+  m_comet: { slot: 'spaceSky', name: 'Ручная комета', cost: 110, say: 'фью! она вернётся', live(X, Y) { const a = time * .5, x = X + Math.cos(a) * W * .16, y = Y + Math.sin(a) * 9; for (let i = 14; i > 0; i--) { const q = a - i * .07; ctx.globalAlpha = 1 - i / 15; rect(i % 2 ? '#8fd0f5' : '#ffffff', X + Math.cos(q) * W * .16, Y + Math.sin(q) * 9, 2, 2); } ctx.globalAlpha = 1; disc('#8fd0f5', x, y, 3); disc('#ffffff', x, y, 2); } },
+  m_cheese: { slot: 'spaceSky', name: 'Сырная луна', cost: 170, say: 'вот из чего она!', paint(r, X, Y) { discR(r, '#d99a1c', X, Y, 12); discR(r, '#ffd24a', X, Y, 11); for (const [a, b, q] of [[-4, -4, 2], [4, 2, 3], [-5, 5, 1], [3, -7, 1], [-1, 1, 1]]) { discR(r, '#d99a1c', X + a, Y + b, q); } r('#fff2a8', X - 7, Y - 5, 2, 4); } },
+  m_fleet: { slot: 'spaceSky', name: 'Парад тарелок', cost: 300, say: 'они за мной. в гости', live(X, Y) { for (let i = 0; i < 3; i++) spr('ufo', X - 16 + i * 16 + Math.sin(time + i) * 3, Y + Math.abs(i - 1) * 7 + Math.sin(time * 2 + i * 2) * 3, Math.sin(time * 1.5 + i) * .15, 1, .8); } },
+});
+for (const id of ['yard', 'roof', 'space']) { const was = PLACES[id].live; PLACES[id].live = day => { was(day); for (const k of hereSet()) { const d = decoOf(k); if (d.live) d.live(...outAt(k)); ctx.globalAlpha = 1; } }; }
+
+/* ── Примерка ── */
+const rainbowNow = () => { const q = time * .35 % 6, a = RAINBOW4[q | 0], b = RAINBOW4[((q | 0) + 1) % 6]; return a.map((c, i) => `rgb(${c.map((v, j) => Math.round(v + (b[i][j] - v) * (q % 1)))})`); };
+function cloneLook(c) { if (c.tmp) return c; const h = DECOR[mem.eco.set.chats], k = DECOR[mem.eco.set.cskin]; if (!h && !k) return c; const o = { ...c }; if (k) o.pal = k.wear === 'rainbow' ? rainbowNow() : k.wear; if (h && !c.hat) { o.hat = HATS[h.wear].spr; o.sink = HATS[h.wear].sink; o.onEyes = false; } return o; }
+function dressClone(slot, id) { const c = real(); if (id) feat('cloneWear'); if (!c) { speak('отложу до клона', 1.6); return; } poof(c.x, c.y - c.r, 10); if (id) cloneSay(c, pick(['мне идёт больше', 'теперь нас точно не спутают', 'а зеркало есть?'])); }
+function wearPic(c, slot, id) {
+  const d = DECOR[id]; ctxSwap(c.getContext('2d'), () => {
+    rect('#a9cbdc', 0, 0, 62, 42); rect('#4d7ea8', 0, 36, 62, 6); if (slot === 'pet') { if (id) d.draw(31, 37, 1, { t: 1, run: false, nap: false, blink: false }); return; } if (WARE_OF[slot]) { const k = real(), e = mem.eco.set, h = DECOR[slot === 'chats' ? id : e.chats], s = DECOR[slot === 'cskin' ? id : e.cskin], q = h && HATS[h.wear]; blob({ x: 31, y: 38, r: 10, pal: s ? s.wear : k ? k.pal : opts.color === 'pink' ? 'green' : 'pink', hat: q ? q.spr : null, sink: q ? q.sink : 0, eyes: 'open', mouth: 'smile', look: { x: 31, y: 80 } }); return; } const h = slot === 'hats' && id ? HATS[d.wear] : null, col = slot === 'skin' ? id ? d.wear : SKINS[opts.color] ? 'orange' : opts.color : opts.color;
+    blob({ x: 31, y: 39, r: 12, pal: col, hat: h ? h.spr : null, sink: h ? h.sink + 1 : 0, eyes: 'open', mouth: 'smile', look: { x: 31, y: 80 } });
+  }); return c;
+}
+function putOn(slot, id) {
+  const d = DECOR[id]; if (slot === 'hats') { if (id) { owned.add(d.wear); newHats.delete(d.wear); } putHat(id ? d.wear : ''); }
+  else { opts.color = id ? d.wear : 'orange'; saveOpts(); applyOpts(); if (id) feat('skin'); }
+  puff(body.cx, body.cy, 14, { v: 70, icon: 'star', life: .6 }); if (d) speak(d.say, 2.6);
+}
+</script>
+<script>
+'use strict';
+/* Задания на день и награда за возвращение. Три задания выбирает сама дата, поэтому перезагрузка их не меняет */
+const TASKS = {
+  act: { lv: 0, name: 'Посмотреть действия с вещами', need: 8, pay: 10 }, pet: { lv: 0, name: 'Погладить слайма', need: 5, pay: 10 }, walk: { lv: 0, name: 'Сходить погулять в другое место', need: 2, pay: 10 },
+  mix: { lv: 1, name: 'Соединить две вещи', need: 3, pay: 15 }, craft: { lv: 1, name: 'Смастерить новую вещь', need: 1, pay: 15 }, game: { lv: 1, name: 'Сыграть в мини-игры', need: 3, pay: 20 },
+  errand: { lv: 2, name: 'Выполнить поручение соседа', need: 1, pay: 20 }, chess: { lv: 2, name: 'Доиграть партию в шахматы со слаймом', need: 1, pay: 25 }, cup: { lv: 2, name: 'Доиграть турнир', need: 1, pay: 25 }, scene: { lv: 2, name: 'Увидеть любую сцену', need: 1, pay: 20 },
+};
+const DAY_ALL = 25, dayKey = (t = new Date()) => `${t.getFullYear()}-${String(t.getMonth() + 1).padStart(2, '0')}-${String(t.getDate()).padStart(2, '0')}`;
+const dayBefore = k => { const [y, m, d] = k.split('-').map(Number); return dayKey(new Date(y, m - 1, d - 1)); };
+const dayTasks = key => { const [y, m, d] = key.split('-').map(Number), n = Math.round(Date.UTC(y, m - 1, d) / 864e5); return [n, n + Math.floor(n / 3), n + Math.floor(n / 12)].map((i, lv) => { const l = Object.keys(TASKS).filter(k => TASKS[k].lv === lv); return l[i % l.length]; }); };   // два дня подряд одно и то же не выпадает
+const rowPay = n => Math.min(40, 5 + n * 5);
+function dayFrom(s) {
+  if (!s || !/^\d{4}-\d\d-\d\d$/.test(s.key)) return null; const got = {}; for (const k in TASKS) if (s.got && s.got[k] > 0) got[k] = Math.min(TASKS[k].need, Math.floor(s.got[k]));
+  return { key: s.key, row: Math.max(1, Math.floor(s.row) || 1), got };
+}
+let dayNext = 3;
+function stepDay() {   // раз в пару секунд: не наступил ли новый день. Часы назад не считаются
+  if (time < dayNext || gameOn || cup) return; dayNext = time + 2; const k = dayKey(), d = mem.eco.day; if (d && k <= d.key) return;
+  const row = d && d.key === dayBefore(k) ? d.row + 1 : 1, n = rowPay(row); mem.eco.day = { key: k, row, got: {} }; earn(n); toast(row > 1 ? `Ты вернулся! Дней подряд: ${row}, +${n}` : `Новый день, новые задания, +${n}`, null, 'bulk'); if (row >= 3) feat('row3'); if (row >= 7) feat('row7'); if (shopDlg.open) fillShop();
+}
+function dayDid(kind) {
+  const d = mem.eco.day, t = TASKS[kind]; if (!d || !dayTasks(d.key).includes(kind) || (d.got[kind] || 0) >= t.need) return; d.got[kind] = (d.got[kind] || 0) + 1; remember(); if (d.got[kind] < t.need) return;
+  const all = dayTasks(d.key).every(k => d.got[k] >= TASKS[k].need), n = t.pay + (all ? DAY_ALL : 0); toast(all ? `Все задания на сегодня, +${n}` : `Задание выполнено, +${n}`, null, 'bulk'); earn(n); if (all) feat('day3');
+}
+function fillDay() {
+  const d = mem.eco.day || { key: dayKey(), row: 1, got: {} }, ids = dayTasks(d.key), left = ids.filter(k => !(d.got[k] >= TASKS[k].need)).length;
+  sEl('dayList').replaceChildren(...ids.map(k => { const t = TASKS[k], n = d.got[k] || 0, li = document.createElement('li'), a = document.createElement('b'), p = document.createElement('span'), m = document.createElement('div'), b = document.createElement('b'); a.textContent = t.name; p.textContent = n >= t.need ? 'готово' : `${n}/${t.need}, +${t.pay}`; m.className = 'meter'; b.style.transform = `scaleX(${n / t.need})`; m.append(b); if (n >= t.need) li.className = 'done'; li.append(a, p, m); return li; }));
+  sEl('bedHint').textContent = ripeN() ? `Созрело растений: ${ripeN()}. Собери урожай.` : beds().some(Boolean) ? beds().filter(Boolean).map(p => `${SEEDS[p.k].name}: ${waitText(p)}`).join('. ') : 'Пока пусто. Посади что-нибудь.'; sEl('dayAll').textContent = left ? `Сделай все три и получи ещё ${DAY_ALL}. Завтра будут новые.` : 'Всё сделано. Завтра будут новые.'; sEl('dayRow').textContent = `Дней подряд: ${d.row}. Завтра дадут ${rowPay(d.row + 1)}`;
+}
+</script>
+<script>
+'use strict';
+/* Питомец из лавки: ходит за слаймом, спит, ест то, что ему поднесли */
+SLOTS.pet = 'Питомец'; RACKS[1][1].push('pet'); SLOTS.chats = 'Шапка клона'; SLOTS.cskin = 'Раскраска клона'; RACKS.splice(2, 0, ['Клон', ['chats', 'cskin']]);
+const PET_FOOD = ['cookie', 'melon', 'ice', 'cake', 'cookieman', 'chili', 'shroom', 'candles'];
+/* draw(X, Y, d, s): Y это пол, d куда смотрит, s: {t, run, nap, blink} */
+Object.assign(DECOR, {
+  t_sock: { slot: 'pet', name: 'Живой носок', cost: 120, spd: 46, say: 'он потерялся из стирки. теперь он мой', yes: ['шурх!', 'шур-шур'], draw(X, Y, d, s) {
+    const u = s.run ? Math.abs(Math.sin(s.t * 9)) * 3 : 0, h = s.nap ? 4 : 9 + u; rect('#3a1c33', X - 4, Y - h - 1, 8, h + 1); rect('#3a1c33', X - 5 + (d > 0 ? 0 : -3), Y - 5, 13, 5); rect('#ffffff', X - 3, Y - h, 6, h - 1); rect('#ffffff', X - 4 + (d > 0 ? 0 : -3), Y - 4, 11, 3); for (let i = 1; i < h - 3; i += 4) rect('#e8434f', X - 3, Y - h + i, 6, 2); const x = d > 0 ? X + 5 : X - 6; if (s.nap || s.blink) rect('#2b1024', x - 1, Y - 3, 2, 1); else rect('#2b1024', x, Y - 4, 1, 2); } },
+  t_snail: { slot: 'pet', name: 'Улитка Тур', cost: 180, spd: 26, say: 'она быстрая. внутри', yes: ['...', 'пфф'], draw(X, Y, d, s) {
+    const w = s.run ? Math.round(Math.sin(s.t * 6)) : 0; rect('#3a1c33', X - 8 - w, Y - 4, 17 + w, 4); rect('#c3ec86', X - 7 - w, Y - 3, 15 + w, 2); disc('#3a1c33', X - d * 2, Y - 7, 6); disc('#d9975a', X - d * 2, Y - 7, 5); disc('#9b5a35', X - d * 2, Y - 7, 3); disc('#f3dfb4', X - d * 2, Y - 7, 1); if (s.nap) return; const x = X + d * 6; rect('#3a1c33', x - 1, Y - 9, 4, 7); rect('#c3ec86', x, Y - 8, 2, 6); for (const a of [0, 2]) { rect('#3a1c33', x + a - 1, Y - 12, 1, 4); if (!s.blink) rect('#ffffff', x + a - 1, Y - 13, 1, 2); } } },
+  t_drop: { slot: 'pet', name: 'Капелька', cost: 260, spd: 52, say: 'моя уменьшенная версия. без долгов', yes: ['бу!', 'буль!'], draw(X, Y, d, s) {
+    const u = s.run ? Math.abs(Math.sin(s.t * 8)) : 0; blob({ x: X, y: Y - u * 5, r: 6, sq: s.nap ? .3 : s.run ? .12 - u * .25 : Math.sin(s.t * 3) * .05, pal: 'blue', eyes: s.nap || s.blink ? 'closed' : 'open', mouth: 'smile', look: { x: X + d * 40, y: Y - 6 } }); } },
+  t_ember: { slot: 'pet', name: 'Уголёк', cost: 420, spd: 40, say: 'тёплый. спим у него', yes: ['фырк!', 'пых!'], draw(X, Y, d, s) {
+    const n = s.nap ? 2 : 6; for (let i = -3; i <= 3; i++) { const h = Math.max(1, n - Math.abs(i) + Math.sin(s.t * 11 + i * 2) * 2); rect('#ff8a3c', X + i, Y - 10 - h, 1, h + 2); if (Math.abs(i) < 2) rect('#ffd24a', X + i, Y - 9 - h * .5, 1, h * .5 + 1); } disc('#3a1c33', X, Y - 6, 6); disc('#4a4258', X, Y - 6, 5); rect('#ff8a3c', X - 4, Y - 3, 2, 1); rect('#ff8a3c', X + 2, Y - 9, 2, 1); for (const a of [-2, 2]) if (s.nap || s.blink) rect('#ffd24a', X + a + d - 1, Y - 6, 2, 1); else rect('#ffd24a', X + a + d - 1, Y - 8, 2, 3); const k = s.run && s.t * 8 % 2 < 1; rect('#3a1c33', X - 3, Y - 1, 2, k ? 1 : 2); rect('#3a1c33', X + 2, Y - 1, 2, k ? 2 : 1); } },
+});
+const petOf = () => DECOR[mem.eco.set.pet]; let pet1 = null, petFull = 0;
+const petShown = () => petOf() && !gameOn && !cup && actKind !== 'ref' && !ctl.hidden;
+function petHere() { if (!petShown()) { pet1 = null; return null; } if (!pet1) pet1 = { x: clamp(body.cx - dir * 26, 10, W - 10), hop: 0, vy: 0, d: dir, t: 0, still: 0, blink: 2, run: false, nap: false, go: null }; return pet1; }
+const petAt = (X, Y) => { const p = petHere(); return p && Math.hypot(p.x - X, FLOOR - 7 - p.hop - Y) < 11 ? p : null; };
+function petJoy(p, n = 1) { p.still = 0; p.nap = false; p.vy = 95; for (let i = 0; i < n; i++) emoteAt({ x: p.x, y: FLOOR - p.hop, r: 6 }, 'heart'); sfx(720, .09, 'triangle', .1, 1100); }
+function petTap(p) { petJoy(p); tag(pick(petOf().yes), p.x, FLOOR - 24, { cls: 'foe', life: 1.1, keep: true }); feat('petHi'); }
+function petFeed(p) { petFull = time + 25; mem.eco.fed++; remember(); petJoy(p, 3); noise(.12, .18, 1400); if (mem.eco.fed >= 10) feat('petFed'); feel({ joy: .06 }); }
+function stepPet(dt) {
+  const p = petHere(); if (!p) return; p.t += dt; if ((p.blink -= dt) < -.12) p.blink = rand(2, 5);
+  p.vy -= 420 * dt; p.hop += p.vy * dt; if (p.hop < 0) { p.hop = 0; p.vy = 0; }
+  const near = clamp(body.cx + (p.x < body.cx ? -26 : 26), 10, W - 10), aim = p.go ?? near, gap = aim - p.x, was = p.run; p.run = Math.abs(gap) > (was ? 3 : 16); if (p.run) { p.nap = false; p.still = 0; p.d = Math.sign(gap); p.x += clamp(gap, -petOf().spd * dt, petOf().spd * dt); } else { p.still += dt; p.d = Math.sign(body.cx - p.x) || 1; if (p.still > 9) p.nap = true; }
+  if (time > petFull) for (const it of [...items]) if (it.state === 'loose' && PET_FOOD.includes(it.id) && Math.hypot(it.x - p.x, it.y - FLOOR + 7) < it.r + 9) { removeItem(it, true); petFeed(p); break; }
+}
+function drawPet() { const p = petHere(); if (!p) return; const X = Math.round(p.x), Y = Math.round(FLOOR - p.hop); shadow(p.x, 6, Y); petOf().draw(X, Y, p.d, { t: p.t, run: p.run, nap: p.nap, blink: p.blink < 0 }); if (p.nap && time % 3 < 1.2) rect('#ffffff', X + 7, Y - 16 - time % 3 * 4, 2, 2); }
+/* Чем они заняты вдвоём */
+function* petPlay() {
+  const p = petHere(); if (!p) return; yield* goTo(clamp(p.x + (p.x > W / 2 ? -28 : 28), 20, W - 20), 10, 6); if (pet1 !== p) return; faceTo(p.x); ctl.eyes = 'happy';
+  if (time > petFull && Math.random() < .6) { const c = { x: body.cx, y: body.cy, k: 0 }; front(() => { if (c.k < 1) spr('cookie', c.x, c.y, c.k * 6, 1, .6); }); ctl.arms = true; hold(16, -8); yield* tell('кушать подано', 1.1); const x0 = body.cx + dir * 14; yield* during(.6, u => { c.k = u; c.x = x0 + (p.x - x0) * u; c.y = body.cy + (FLOOR - 7 - body.cy) * u - Math.sin(u * Math.PI) * 18; }); c.k = 1; if (pet1 === p) petFeed(p); yield* wait(.8); yield* tell(pick(['весь в меня', 'он ест! он умеет!', 'а мне оставил?']), 1.5); }
+  else { for (let i = 0; i < 3; i++) { push(0, -85); if (pet1 === p) petJoy(p); yield* wait(.55); } yield* tell(pick(['кто хороший? ты хороший', 'он меня понимает', 'мы команда']), 1.6); }
+  feel({ joy: .1, bore: -.3 }); emote('heart', 2);
+}
+/* Прогулка с питомцем: туда и обратно */
+function* petWalk() { const p = petHere(); if (!p) return; const d = body.cx < W / 2 ? 1 : -1; yield* tell('гулять!', 1); for (const s of [d, -d]) { yield* goTo(s > 0 ? W - 24 : 24, 8, 6); yield* till(6, () => pet1 !== p || Math.abs(p.x - body.cx) < 34); } yield* tell('нагулялись. три шага туда, три обратно', 1.7); feat('petWalk'); feel({ joy: .1, bore: -.3, energy: -.03 }); }
+</script>
+<script>
+'use strict';
+/* Праздники и снег по календарю. Рисуются поверх любой обстановки, сами появляются и сами уходят */
+const HOLI = {
+  ny: { on: k => k >= 1220 || k <= 110, name: 'Новый год', ach: ['С ёлкой!', 'Полюбоваться ёлкой под Новый год', 'hatSanta'], say: ['ёлка! она тоже колючая и зелёная', 'я загадал печенье', 'с наступающим. или с наступившим'] },
+  love: { on: k => k >= 213 && k <= 215, name: 'День влюблённых', ach: ['Сердце из желе', 'Встретить День влюблённых вместе', 'heart'], say: ['это всё тебе', 'у меня целое тело вместо сердца'] },
+  cosmo: { on: k => k === 412, name: 'День космонавтики', ach: ['Двенадцатое апреля', 'Встретить День космонавтики вместе', 'ship'], say: ['сегодня можно говорить «поехали»', 'я тоже круглый, как планета'] },
+  hal: { on: k => k >= 1025 && k <= 1101, name: 'Хэллоуин', ach: ['Бу!', 'Встретить Хэллоуин вместе', 'hatWizard'], say: ['тыква смотрит. я смотрю на тыкву', 'я сегодня страшное желе'] },
+};
+let holiFake = null;   // только для проверки: число вида 1231
+const mdNow = () => { const d = new Date(); return holiFake ?? (d.getMonth() + 1) * 100 + d.getDate(); };
+const holiday = () => { const k = mdNow(); return Object.keys(HOLI).find(h => HOLI[h].on(k)) || ''; }, winter = () => { const m = Math.floor(mdNow() / 100); return m === 12 || m < 3; };
+const holiAt = () => Math.round(W * (room.place === 'yard' ? .1 : room.place === 'roof' ? .38 : room.place === 'space' ? .3 : .47));
+const firTree = (r, X, Y, k = 1) => { r('#3a1c33', X - 2, Y - 5, 5, 5); r('#7a4630', X - 1, Y - 5, 3, 4); for (let s = 0; s < 3; s++) for (let j = 0; j < 12 * k; j++) { const w = Math.round((4 + s * 2.5) * k * (j + 1) / (12 * k)) + s, y = Y - Math.round(32 * k) - 3 + Math.round(s * 9 * k) + j; r('#1d4030', X - w - 1, y, w * 2 + 3, 1); r(j % 4 === 3 ? '#3f9150' : '#4fae5b', X - w, y, w * 2 + 1, 1); } for (let i = 0; i < 9; i++) r(rainbow[i % 6], X - 5 * k + hash(i + 2) * 10 * k, Y - 8 - i * 2.6 * k, 2, 2); };
+const pumpkin = (r, X, Y) => { r('#4fae5b', X, Y - 12, 2, 3); discR(r, '#3a1c33', X, Y - 5, 6); r('#3a1c33', X - 8, Y - 8, 17, 7); r('#ff8a3c', X - 7, Y - 8, 15, 6); discR(r, '#ff8a3c', X, Y - 5, 5); r('#e2552f', X - 3, Y - 9, 1, 8); r('#e2552f', X + 3, Y - 9, 1, 8); r('#ffd24a', X - 5, Y - 7, 3, 2); r('#ffd24a', X + 3, Y - 7, 3, 2); r('#ffd24a', X - 4, Y - 4, 9, 1); r('#ffd24a', X - 2, Y - 3, 2, 1); r('#ffd24a', X + 1, Y - 3, 2, 1); };
+const heartAt = (r, c, X, Y) => { r(c, X - 2, Y - 2, 2, 2); r(c, X + 1, Y - 2, 2, 2); r(c, X - 2, Y, 5, 1); r(c, X - 1, Y + 1, 3, 1); r(c, X, Y + 2, 1, 1); };
+function paintHoliday(r) {
+  const h = holiday(), X = holiAt(), at = room.place, out = at === 'yard' || at === 'roof';
+  if (out && winter()) { const Y = at === 'roof' ? FLOOR - 3 : FLOOR; for (let x = 0; x < W; x++) { const y = 3 + Math.sin(x * .07) * 1.6 + Math.sin(x * .19) * .9; r('#ffffff', x, Y - y, 1, y + (at === 'yard' ? 5 : 3)); if (x % 3 === 0) r('#dcecfb', x, Y + 1, 2, 1); } if (at === 'yard') for (let i = 0; i < W * .8; i++) r(i % 3 ? '#ffffff' : '#dcecfb', hash(i + 21) * W, FLOOR + 5 + hash(i + 61) * (H - FLOOR), 4, 1); for (const p of plats) { r('#ffffff', p.x0 + 1, p.y - 1, p.x1 - p.x0 - 2, 3); for (let i = 3; i < p.x1 - p.x0 - 3; i += 6) r('#ffffff', p.x0 + i, p.y + 2, 2, 1 + i % 3); } }
+  if (h === 'ny') { if (at === 'space') firTree(r, X, FLOOR, .6); else if (at !== 'yard') firTree(r, X, at === 'roof' ? FLOOR - 3 : FLOOR, at === 'room' ? 1.15 : .8); else firTree(r, Math.round(W * .1), FLOOR, .8); }
+  if (h === 'hal') { pumpkin(r, X, at === 'roof' ? FLOOR - 3 : FLOOR); if (at === 'room') { for (let i = 0; i < 9; i++) { r('#ffffff', i * 2, 9 - i, 2, 1); r('#ffffff', i, 18 - i * 2, 1, 2); } } }
+  if (h === 'love') { for (let i = 6; i < W; i += 14) heartAt(r, i % 4 ? '#e8434f' : '#ff93b8', i, room.win.y - 9 + Math.sin(i * .09) * 3); }
+}
+function liveHoliday() {
+  const h = holiday(), at = room.place, w = room.win, X = holiAt();
+  if (winter() && at !== 'space') { ctx.save(); if (at === 'room') { ctx.beginPath(); ctx.rect(w.x + 2, w.y + 2, w.w - 4, w.h - 4); ctx.clip(); } const n = at === 'room' ? 70 : 34; for (let i = 0; i < n; i++) rect('#ffffff', (hash(i) * W + Math.sin(time * .8 + i) * 6 + W) % W, (hash(i + 40) * FLOOR + time * (12 + i % 5 * 4)) % FLOOR, i % 4 ? 1 : 2, i % 4 ? 1 : 2); ctx.restore(); }
+  if (h === 'ny') { const k = at === 'room' ? 1.15 : at === 'space' ? .6 : .8, Y = at === 'roof' ? FLOOR - 3 : FLOOR; for (let i = 0; i < 7; i++) if ((i + Math.floor(time * 2)) % 3 === 0) rect('#fff6c8', X - 5 * k + hash(i + 2) * 10 * k, Y - 8 - i * 2.6 * k, 2, 2); spr('star', X, Y - Math.round(32 * k) - 5, 0, 1, k * (.9 + Math.sin(time * 3) * .08)); if (at === 'room' && giftReady()) { const y = FLOOR - Math.max(0, Math.sin(time * 5)) * 2, q = X + 13; rect('#3a1c33', q - 5, y - 9, 11, 9); rect('#e8434f', q - 4, y - 8, 9, 7); rect('#ffd24a', q - 1, y - 8, 2, 7); rect('#ffd24a', q - 3, y - 11, 3, 2); rect('#ffd24a', q + 1, y - 11, 3, 2); } }
+  if (h === 'hal' && at !== 'space') for (let i = 0; i < 4; i++) { const x = (time * (14 + i * 5) + i * 60) % (W + 20) - 10, y = 34 + i * 11 + Math.sin(time * 3 + i) * 6, u = Math.sin(time * 14 + i) > 0 ? 2 : -1; rect('#2b1024', x - 1, y, 3, 3); rect('#2b1024', x - 5, y - u, 4, 2); rect('#2b1024', x + 2, y - u, 4, 2); }
+  if (h === 'love') for (let i = 0; i < 6; i++) { const t = (time * .14 + i / 6) % 1; ctx.globalAlpha = 1 - t; heartAt(rect, i % 2 ? '#e8434f' : '#ff93b8', hash(i + 9) * W + Math.sin(time + i) * 5, FLOOR - 10 - t * FLOOR * .7); } ctx.globalAlpha = 1;
+  if (h === 'cosmo' && at !== 'space') { const t = time % 14 / 9; if (t < 1) spr('ship', W * .2 + t * W * .5, FLOOR * .75 - t * FLOOR * .9, .5, 1, .8); }
+}
+/* Под ёлкой каждый день лежит подарок */
+const giftReady = () => holiday() === 'ny' && mem.eco.gift !== dayKey(), giftAt = (X, Y) => room.place === 'room' && !gameOn && !cup && giftReady() && Math.hypot(holiAt() + 13 - X, FLOOR - 5 - Y) < 10;
+function takeGift() { mem.eco.gift = dayKey(); remember(); const X = holiAt() + 13; puff(X, FLOOR - 6, 18, { icon: 'star', v: 80, life: .8 }); fanfare(); earn(25, X, FLOOR - 18); feat('gift'); speak(pick(['подарок! это бульки!', 'я не подглядывал. почти']), 2); }
+function* holidayLife() { const h = holiday(); if (!h) return; const X = holiAt(); yield* goTo(clamp(X + (X > W / 2 ? -26 : 26), 20, W - 20), 10, 6); faceTo(X); lookAt({ x: X, y: FLOOR - 22 }); ctl.eyes = 'wide'; yield* wait(.8); yield* tell(pick(HOLI[h].say), 2.1); ctl.eyes = 'happy'; emote(h === 'love' ? 'heart' : 'star', 3); for (let i = 0; i < 2; i++) { push(0, -75); yield* wait(.5); } feat('holi:' + h); feel({ joy: .12, bore: -.3 }); }
+</script>
+<script>
+'use strict';
+/* Грядка во дворе. Растёт по настоящим часам, даже когда игра закрыта: хранится только время посадки */
+const HOUR = 36e5, SEEDS = {
+  radish: { name: 'Редиска', h: 1, cost: 5, pay: 15, icon: 'leaf', say: 'она розовая и круглая. родня', ach: 'Хрум', tip: 'за час' },
+  sun: { name: 'Подсолнух', h: 3, cost: 10, pay: 35, icon: 'leaf', say: 'он смотрит на солнце. а я на него', ach: 'Повёрнутый на солнце', tip: 'за три часа' },
+  melon: { name: 'Арбуз', h: 5, cost: 15, pay: 60, icon: 'melon', gives: 'melon', say: 'я вырастил пуфик!', ach: 'Полосатый рейс', tip: 'за пять часов' },
+  cookie: { name: 'Печеньковый куст', h: 7, cost: 20, pay: 85, icon: 'cookie', gives: 'cookie', say: 'печенье растёт на кустах. я знал', ach: 'Мечта сбылась', tip: 'за семь часов' },
+  bulk: { name: 'Бульковое дерево', h: 10, cost: 30, pay: 130, icon: 'bulk', say: 'деньги растут на деревьях. проверено', ach: 'Экономика желе', tip: 'за десять часов' },
+};
+const WATER = .08, bedFrom = s => [0, 1, 2].map(i => { const p = Array.isArray(s) && s[i]; return p && SEEDS[p.k] && Number.isFinite(p.t) ? { k: p.k, t: p.t, w: clamp(Math.floor(p.w) || 0, 0, 3), r: !!p.r } : null; });
+const beds = () => mem.eco.bed, grown = p => { const now = Date.now(); if (now < p.t) p.t = now; return Math.min(1, (now - p.t) / (SEEDS[p.k].h * HOUR) + p.w * WATER); };
+const thirsty = p => p.w < 3 && grown(p) < 1 && grown(p) >= p.w * .3 + p.w * WATER, ripe = p => !!p && grown(p) >= 1, ripeN = () => beds().filter(ripe).length;
+const waitText = p => { const m = Math.ceil((1 - grown(p)) * SEEDS[p.k].h * 60); return m <= 0 ? 'созрело!' : m < 60 ? `ещё ${m} мин` : `ещё ${Math.floor(m / 60)} ч ${m % 60} мин`; };
+
+/* ── Рисунок растения: u от 0 до 1 ── */
+function plant(k, X, Y, u) {
+  const sway = Math.sin(time * 1.6 + X) * u, g = '#3f9150', G2 = '#74c95c'; if (u < .08) { rect('#5a3222', X - 1, Y - 1, 3, 1); return; }
+  if (u < .25) { rect(g, X, Y - 3, 1, 3); rect(G2, X - 1, Y - 4, 1, 1); rect(G2, X + 1, Y - 4, 1, 1); return; }
+  const done = u >= 1;
+  if (k === 'radish') { const h = 3 + u * 5; for (const d of [-1, 0, 1]) for (let j = 0; j < h; j++) rect(d ? g : G2, X + d * j * .45 + sway * j / h, Y - 2 - j, 2, 1); if (u > .6) { disc('#3a1c33', X, Y - 2, 3); disc('#ff5f8f', X, Y - 2, 2); rect('#ffffff', X - 1, Y - 3, 1, 1); } }
+  if (k === 'sun') { const h = Math.round(5 + u * 17); for (let j = 0; j < h; j++) rect(g, X + sway * j / h, Y - 1 - j, 1, 1); rect(G2, X - 3, Y - h * .45, 3, 1); rect(G2, X + 1, Y - h * .6, 3, 1); const x = X + sway, y = Y - h - 1; if (u > .55) { const r = done ? 4 : 2; disc('#3a1c33', x, y, r + 1); disc('#ffd24a', x, y, r); disc('#9b5a35', x, y, r - 2); } else rect(G2, x - 1, y, 3, 2); }
+  if (k === 'melon') { for (let j = 0; j < 4 + u * 4; j++) rect(j % 2 ? g : G2, X - 4 + j, Y - 1 - Math.abs(Math.sin(j)) * 2, 2, 1); if (u > .4) { const r = Math.round(1 + u * 3); disc('#3a1c33', X, Y - r - 1, r + 1); disc('#4fae5b', X, Y - r - 1, r); if (r > 2) for (const d of [-2, 0, 2]) rect('#1d4030', X + d, Y - r - 1 - (d ? 1 : 2), 1, d ? 3 : 5); } }
+  if (k === 'cookie') { const r = Math.round(2 + u * 3), y = Y - r - 3; rect('#7a4630', X, Y - 4, 1, 4); disc('#1d4030', X, y, r + 1); disc('#4fae5b', X, y, r); rect(G2, X - 2, y - r + 1, 2, 1); if (u > .6) for (const [a, b] of [[-3, 1], [2, -2], [2, 3], [-1, -2]]) { rect('#d9a066', X + a, y + b, done ? 3 : 2, done ? 3 : 2); rect('#5a3222', X + a + 1, y + b, 1, 1); } }
+  if (k === 'bulk') { const h = Math.round(5 + u * 11); rect('#3a1c33', X - 1, Y - h, 3, h); rect('#9b5a35', X, Y - h, 1, h); const r = Math.round(1 + u * 4); disc('#1d4030', X + sway, Y - h - 2, r + 1); disc('#8fe3c8', X + sway, Y - h - 2, r); if (u > .6) for (const [a, b] of [[-4, -1], [2, -4], [3, 1], [-1, 2]]) { rect('#1d2c5e', X + a - 1 + sway, Y - h - 3 + b, 3, 4); rect(done ? '#8fd0f5' : '#3f78d6', X + a + sway, Y - h - 2 + b, 1, 2); } }
+  if (done && Math.sin(time * 4 + X) > .7) { rect('#ffffff', X + 3, Y - 12, 3, 1); rect('#ffffff', X + 4, Y - 13, 1, 3); }
+}
+const bedMid = () => Math.round(Math.min(W - 19, W * .84)), bedAt = (X, Y) => room.place === 'yard' && !gameOn && !cup && Math.abs(X - bedMid()) < 17 && Y > FLOOR - 24 && Y < FLOOR + 6;
+function drawBeds() {
+  if (room.place !== 'yard') return; const X = bedMid(); rect('#3a1c33', X - 16, FLOOR - 6, 33, 7); rect('#9b5a35', X - 15, FLOOR - 5, 31, 5); rect('#c08457', X - 15, FLOOR - 5, 31, 1); rect('#5a3222', X - 14, FLOOR - 6, 29, 2);
+  beds().forEach((p, i) => { const x = X - 10 + i * 10; if (!p) return; if (p.w && !thirsty(p)) rect('#3a2218', x - 4, FLOOR - 6, 9, 2); plant(p.k, x, FLOOR - 6, grown(p)); if (thirsty(p) && !ripe(p) && time % 4 < 2.4) spr('drop' in SPR ? 'drop' : 'bulk', x, FLOOR - 32 + Math.sin(time * 3), 0, 1, .6); });
+  if (ripeN()) spr('bang', X, FLOOR - 40 + Math.sin(time * 4) * 1.5);
+}
+
+/* ── Дела на грядке ── */
+function sow(k) { const s = SEEDS[k], i = beds().findIndex(p => !p); if (i < 0 || bulks() < s.cost) return; mem.eco.spent += s.cost; beds()[i] = { k, t: Date.now(), w: 0, r: false }; remember(); feat('sow'); sfx(300, .1, 'sine', .14, 180); noise(.1, .14, 700); speak(pick(['расти! пожалуйста!', 'я буду ждать. я умею. наверное', 'спи, семечко']), 2); }
+function pour(i) { const p = beds()[i]; if (!p || !thirsty(p)) return; p.w++; remember(); noise(.35, .12, 2400); sfx(700, .2, 'sine', .08, 400); feat('pour'); }
+function pickCrop(i) {
+  const p = beds()[i]; if (!ripe(p)) return; const s = SEEDS[p.k], yard = room.place === 'yard', x = yard ? bedMid() - 10 + i * 10 : body.cx; beds()[i] = null; mem.eco.crops++; remember(); earn(s.pay, x, yard ? FLOOR - 24 : body.top - 8); fanfare(); feat('crop:' + p.k); if (mem.eco.crops >= 10) feat('crop10'); speak(s.say, 2.4);
+  if (s.gives && yard && !items.some(q => q.id === s.gives) && !(real() && real().own === s.gives)) { const it = makeItem(s.gives, x, FLOOR - 20); it.vx = -50; it.vy = -90; it.cool = 3; }
+}
+let bedNext = 4;
+function stepGarden() {
+  if (time < bedNext || gameOn || cup) return; bedNext = time + 1; for (const p of beds()) if (p && !p.r && ripe(p)) { p.r = true; remember(); toast(`Созрело: ${SEEDS[p.k].name.toLowerCase()}. Загляни на грядку`, null, SEEDS[p.k].icon); }
+  if (bedDlg.open) tickGarden();
+}
+function* tendBeds() {   // слайм сам ходит к грядке и поливает
+  const X = bedMid(); yield* goTo(clamp(X - 30, 20, W - 20), 10, 6); faceTo(X); const i = beds().findIndex(p => p && thirsty(p));
+  if (i >= 0) { const c = { on: true }; ctl.arms = true; hold(18, -12); front(() => { if (!c.on) return; const x = body.cx + 20, y = body.cy - 14; rect('#3a1c33', x - 5, y - 4, 11, 9); rect('#8fd0f5', x - 4, y - 3, 9, 7); rect('#3a1c33', x + 6, y - 3, 5, 2); for (let k = 0; k < 6; k++) { const t = (time * 2 + k / 6) % 1; rect('#6cb0f0', x + 10 + t * 5 + k % 3, y + t * (FLOOR - y - 6), 1, 2); } }); speak('пей, маленькое', 1.4); yield* wait(1.8); pour(i); c.on = false; ctl.arms = false; ctl.eyes = 'happy'; yield* tell('я помог. оно подросло', 1.5); }
+  else if (ripeN()) { ctl.eyes = 'hearts'; yield* tell('созрело! собирай, а то съем', 1.8); }
+  else { lookAt({ x: X, y: FLOOR - 10 }); ctl.eyes = 'wide'; yield* during(2.4, () => { ctl.squash = .15; }); ctl.squash = 0; yield* tell(pick(['смотрю, как растёт. очень медленное кино', 'кажется, оно пошевелилось', 'я ему спел. шёпотом']), 1.9); }
+  feel({ joy: .07, bore: -.2 });
+}
+
+/* ── Окно ── */
+const bedDlg = document.getElementById('garden'); let bedSig = '', bedView = [];
+const bedState = () => beds().map(p => p ? p.k + (ripe(p) ? 'R' : thirsty(p) ? 'W' : '') : '-').join() + bulks();
+function plantPic(k, u) { const c = document.createElement('canvas'); c.width = 40; c.height = 36; ctxSwap(c.getContext('2d'), () => { rect('#b9e6fa', 0, 0, 40, 30); rect('#9b5a35', 0, 30, 40, 6); rect('#5a3222', 0, 30, 40, 2); if (k) plant(k, 20, 30, u); }); return c; }
+function fillGarden() {
+  bedSig = bedState(); bedView = []; sEl('bedOut').textContent = `${bulks()} ${bulkWord(bulks())}`; const free = beds().some(p => !p);
+  sEl('bedList').replaceChildren(...beds().map((p, i) => {
+    const li = document.createElement('li'), t = document.createElement('div'), n = document.createElement('b'), s = document.createElement('small'), b = document.createElement('button'), pic = plantPic(p && p.k, p ? grown(p) : 0); n.textContent = p ? SEEDS[p.k].name : 'Пустое место'; b.type = 'button'; b.className = 'go';
+    if (!p) { s.textContent = 'выбери семечко ниже'; t.append(n, s); li.append(pic, t); return li; }
+    const m = document.createElement('div'), f = document.createElement('b'); m.className = 'meter'; m.append(f); t.append(n, s, m); const R = ripe(p); if (R) li.className = 'done'; b.textContent = R ? `Собрать, +${SEEDS[p.k].pay}` : thirsty(p) ? 'Полить' : 'Полито'; b.disabled = !R && !thirsty(p); b.addEventListener('click', () => { if (R) pickCrop(i); else pour(i); fillGarden(); const q = bedDlg.querySelector('.go:not(:disabled)'); (q || sEl('bedClose')).focus(); }); li.append(pic, t, b); bedView.push({ p, s, f }); return li;
+  }));
+  sEl('seedList').replaceChildren(...Object.entries(SEEDS).map(([k, s]) => { const b = document.createElement('button'), n = document.createElement('b'), d = document.createElement('small'), poor = bulks() < s.cost; b.type = 'button'; b.disabled = !free || poor; b.className = b.disabled ? 'shut' : ''; b.dataset.seed = k; n.textContent = s.name; d.textContent = !free ? 'нет места' : poor ? `${s.cost}, не хватает ${s.cost - bulks()}` : `посадить за ${s.cost}`; const e = document.createElement('small'); e.textContent = `растёт ${s.tip.replace('за ', '')}, даст ${s.pay}`; b.append(plantPic(k, 1), n, e, d); b.addEventListener('click', () => { sow(k); fillGarden(); const q = bedDlg.querySelector(`[data-seed=${k}]`); (q.disabled ? sEl('bedClose') : q).focus(); }); return b; }));
+  tickGarden(true);
+}
+function tickGarden(now) { if (!now && bedState() !== bedSig) { const had = bedDlg.contains(document.activeElement); fillGarden(); if (had && !bedDlg.contains(document.activeElement)) sEl('bedClose').focus(); return; } for (const { p, s, f } of bedView) { s.textContent = waitText(p); f.style.transform = `scaleX(${grown(p)})`; } }
+function openGarden() { if (gameOn || cup) return; fillGarden(); bedDlg.showModal(); sEl('bedClose').focus(); }
+sEl('bedClose').addEventListener('click', () => bedDlg.close()); bedDlg.addEventListener('click', e => { if (e.target === bedDlg) bedDlg.close(); }); sEl('bedGo').addEventListener('click', () => { shopDlg.close(); openGarden(); });
+</script>
+<script>
+'use strict';
+/* Фотоальбом: на каждое новое достижение игра сама делает снимок. Картинки маленькие и лежат в браузере */
+const ALB_MAX = 30, ALB_W = 96, ALB_H = 72; let album = [], albSel = -1, shotWant = null, shotLast = -99;
+try { const a = JSON.parse(localStorage.getItem('slime-album') || '[]'); if (Array.isArray(a)) album = a.filter(p => p && typeof p.d === 'string' && p.d.startsWith('data:image/png') && Number.isFinite(p.t)).map(p => ({ d: p.d, n: String(p.n || ''), t: p.t })).slice(-ALB_MAX); } catch { /* начнём новый */ }
+function saveAlbum() { for (;;) try { localStorage.setItem('slime-album', JSON.stringify(album)); return; } catch { if (!album.length) return; album.shift(); } }   // не влезло: уходит самый старый снимок
+function snapShot(n) {
+  const c = document.createElement('canvas'), w = Math.min(W, ALB_W), h = Math.min(H, ALB_H); c.width = ALB_W; c.height = ALB_H; const g = c.getContext('2d'); g.imageSmoothingEnabled = false;
+  g.drawImage(canvas, clamp(Math.round(body.cx - w / 2), 0, W - w), clamp(Math.round(body.cy - h * .6), 0, Math.max(0, H - h)), w, h, 0, 0, ALB_W, ALB_H); album.push({ d: c.toDataURL('image/png'), n, t: Date.now() }); if (album.length > ALB_MAX) album.shift(); saveAlbum(); shotLast = time;
+}
+const wantShot = n => { if (!shotWant && ago(shotLast) > 20) shotWant = { n, at: time + .9 }; };
+function stepAlbum() { if (!shotWant || time < shotWant.at || ctl.hidden) return; const n = shotWant.n; shotWant = null; snapShot(n); }
+
+const albDlg = document.getElementById('album'), dateText = t => new Date(t).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+function fillAlbum() {
+  const big = albSel >= 0 && album[albSel]; if (!big) albSel = -1; sEl('albGrid').hidden = !!big; sEl('albBig').hidden = !big; sEl('albEmpty').hidden = album.length > 0; sEl('albOut').textContent = `${album.length}/${ALB_MAX}`;
+  if (big) { sEl('albImg').src = big.d; sEl('albImg').alt = `Снимок: ${big.n}`; sEl('albName').textContent = big.n; sEl('albDate').textContent = `${dateText(big.t)}, ${albSel + 1} из ${album.length}`; const a = sEl('albSave'); a.href = big.d; a.download = `slime-${albSel + 1}.png`; sEl('albPrev').disabled = albSel === 0; sEl('albNext').disabled = albSel === album.length - 1; return; }
+  sEl('albList').replaceChildren(...album.map((p, i) => { const b = document.createElement('button'), im = new Image(), n = document.createElement('b'), s = document.createElement('small'); b.type = 'button'; im.src = p.d; im.alt = ''; n.textContent = p.n; s.textContent = dateText(p.t); b.append(im, n, s); b.addEventListener('click', () => { albSel = i; fillAlbum(); sEl('albBack').focus(); }); return b; }).reverse());
+}
+const turnPage = d => { const n = albSel + d; if (albSel < 0 || !album[n]) return; albSel = n; fillAlbum(); sfx(500 + d * 60, .05, 'triangle', .08); };
+sEl('albGo').addEventListener('click', () => { document.getElementById('show').close(); albSel = -1; fillAlbum(); albDlg.showModal(); sEl('albClose').focus(); });
+sEl('albClose').addEventListener('click', () => albDlg.close()); albDlg.addEventListener('click', e => { if (e.target === albDlg) albDlg.close(); }); albDlg.addEventListener('keydown', e => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) turnPage(d); });
+sEl('albPrev').addEventListener('click', () => turnPage(-1)); sEl('albNext').addEventListener('click', () => turnPage(1)); sEl('albBack').addEventListener('click', () => { albSel = -1; fillAlbum(); sEl('albClose').focus(); });
+sEl('albDel').addEventListener('click', () => { album.splice(albSel, 1); albSel = Math.min(albSel, album.length - 1); saveAlbum(); fillAlbum(); if (albSel < 0) sEl('albClose').focus(); });
+sEl('albSnap').addEventListener('click', () => { draw(); snapShot(actName ? `Слайм ${actName}` : 'Просто слайм'); sfx(1400, .05, 'square', .08); noise(.08, .16, 3000); feat('photo'); fillAlbum(); });
+</script>
+<script>
+'use strict';
+/* Соседи. Живут каждый в своём месте, загадывают, что им принести, и платят бульками.
+   Вещь надо поднести соседу; кто промахнулся дважды, увидит подсказку */
+const palEars = (o, X, Y) => { const c = PALS[o.pal]; for (const s of [-1, 1]) for (let i = 0; i < 6; i++) rect(i < 5 ? c[2] : c[0], X + s * 6 - 3 + i / 2, Y - 8 - i, 6 - i, 1); for (const s of [-1, 1]) { rect(c[3], X + s * 7 - (s < 0 ? 5 : 0), Y + 1, 5, 1); rect(c[3], X + s * 7 - (s < 0 ? 5 : 0), Y + 3, 5, 1); } const t = Math.sin(time * 2) * 3; for (let i = 0; i < 9; i++) rect(c[2], X + 9 + i * .7, Y + 6 - i + Math.sin(i * .5) * t * .4, 2, 2); };
+const palQuills = (o, X, Y) => { for (let i = 0; i < 13; i++) { const a = -Math.PI * .02 + i / 12 * Math.PI * .95 - Math.PI * .5, d = 10 + i % 2 * 2; for (let k = 6; k < d; k++) rect(k > 9 ? '#3a1c33' : '#7a4630', X + Math.cos(a) * k, Y - 1 + Math.sin(a) * k, 2, 2); } rect('#2b1024', X - 9, Y + 1, 2, 2); };
+const PALS2 = {
+  yard: { name: 'Фыр', k: .8, gift: 'g_hog', look: { r: 9, pal: ['#3a1c33', '#c08457', '#d9a066', '#f3dfb4'], over: palQuills }, at: () => [W * .66, FLOOR],
+    hi: ['фыр. дело есть', 'фыр-фыр. поможешь?', 'я тут подумал...'], idle: ['пока всё есть. фыр', 'сижу, шуршу', 'зайди попозже, придумаю'], thanks: ['оно! фыр от счастья', 'в норку унесу', 'ты добрый. и круглый'], no: ['не то. фыр', 'уколю. шучу. но не то'],
+    chat: [['как колется?', 'с душой'], ['можно обнять?', 'на свой страх и риск'], ['что под листьями?', 'секреты. и жуки'], ['ты подушечка?', 'я личность']],
+    ask: [['umbrella', 'раскрывается, когда небо плачет'], ['melon', 'зелёный шар, а внутри закат'], ['torch', 'палка с маленьким солнцем'], ['water', 'её пьют цветы. и я'], ['pillow', 'мягкая. на ней смотрят сны'], ['bubbles', 'шарики, которые боятся моих иголок'], ['cookie', 'круглое, хрустит, в точечку'], ['leash', 'верёвка, с ней гуляют вдвоём']] },
+  roof: { name: 'Труба', k: 1, gift: 'g_cat', look: { r: 9, pal: 'soot', over: palEars, iris: '#4fae5b' }, at: () => [(plats[1].x0 + plats[1].x1) / 2, plats[1].y],
+    hi: ['мяу. ты вовремя', 'у меня к тебе мур-мур-дело', 'слушай сюда, желе'], idle: ['я сплю. не видно?', 'мне ничего не надо. пока', 'труба тёплая. уйди'], thanks: ['мур. запишу тебя в хорошие', 'приемлемо. даже очень', 'можешь меня погладить. раз'], no: ['ты издеваешься? мяу', 'уронила бы это с крыши'],
+    chat: [['что внизу?', 'всё, что я уронила'], ['ты одна живёшь?', 'с городом'], ['а мыши?', 'мы в мирном договоре'], ['научишь мурчать?', 'ты и так булькаешь']],
+    ask: [['rod', 'палка, на которой приезжает рыба'], ['ball', 'круглый, убегает, если тронуть лапой'], ['gum', 'жуёшь, а съесть нельзя'], ['radio', 'коробка, в ней живут чужие голоса'], ['telescope', 'труба, но не я, а для звёзд'], ['coffee', 'чёрное, горячее, после него не спят'], ['specs', 'два окошка на нос'], ['key', 'маленький, а дверь его слушается']] },
+  space: { name: 'Пых', k: 1.1, gift: 'g_ufo', look: { r: 9, pal: 'green', hat: 'hatAntenna', sink: 4 }, at: () => [W * .68, FLOOR],
+    hi: ['приём, круглый', 'моя тарелка просит помощи', 'пых. изучаю землян'], idle: ['данные собраны. отдыхаю', 'сигнала нет. и хорошо', 'считаю кратеры. пых'], thanks: ['образец принят!', 'отправлю маме. она в другой галактике', 'земляне лучше, чем в отчёте'], no: ['это не соответствует описанию', 'ошибка. пых'],
+    chat: [['тебе не одиноко?', 'я звоню тебе. сейчас'], ['какая у вас погода?', 'метан, местами кисель'], ['у вас есть слаймы?', 'у нас ты в учебнике'], ['ты надолго?', 'лет на триста']],
+    ask: [['phone', 'говоришь в него, а отвечают далеко'], ['battery', 'еда для роботов'], ['cactus', 'растение, которое не обнимают'], ['hourglass', 'время, только сыплется'], ['ice', 'вода, которая задумалась'], ['magnet', 'подкова, её любит железо'], ['duck', 'жёлтая, плавает, крякает'], ['camera', 'один глаз, а помнит всё']] },
+};
+const palMem = k => mem.eco.pals[k] || (mem.eco.pals[k] = { love: 0, want: null, bad: 0, i: 0 });
+const LOVE_GIFT = 3, LOVE_MAX = 8; let pal1 = null, palRest = {};
+/* Кто сейчас рядом. На время сцен и игр сосед отходит, чтобы не было двух ёжиков */
+function palHere() {
+  const p = PALS2[room.place]; if (!p || gameOn || cup || actKind === 'ref') return null;
+  if (pal1 && pal1.id !== room.place && pal1.tag) untag(pal1.tag); if (!pal1 || pal1.id !== room.place) pal1 = { ...p.look, id: room.place, sq: 0, blink: 2, talk: 0, eyes: 'open', mouth: 'smile', dir: 1, up: 12, glad: 0, tag: null }; [pal1.x, pal1.y] = p.at(); return pal1;
+}
+function palSay(n, text, t = 3) { if (n.tag) untag(n.tag); const g = n.tag = tag(text, n.x, n.y, { cls: 'foe', life: t, keep: true, follow: () => [n.x, n.y - n.r * 2 - n.up - 6] }); n.talk = Math.min(t, say3(n, text) || 1); void g; }
+function palTap(n) {
+  const p = PALS2[n.id], m = palMem(n.id); n.sq = .25; feat('pal:' + n.id);
+  if (m.want === null) { if (time < (palRest[n.id] || 0)) { palSay(n, pick(p.idle)); return; } m.want = m.i++ % p.ask.length; m.bad = 0; remember(); palSay(n, pick(p.hi), 1.4); setTimeout(() => { if (palHere() === n && m.want !== null) palSay(n, p.ask[m.want][1], 5); }, 1400); return; }
+  palSay(n, m.bad > 1 ? `ну ${nameOf(p.ask[m.want][0])} же` : p.ask[m.want][1], 5);
+}
+function palTake(n, it) {
+  const p = PALS2[n.id], m = palMem(n.id), pay = Math.max(5, 20 - m.bad * 5); document.body.classList.remove('dragging'); if (it.state === 'held' || it.state === 'act') setAct(null); removeItem(it, true); m.want = null; m.bad = 0; m.love++; palRest[n.id] = time + 30; n.glad = 3; n.sq = -.25; palSay(n, pick(p.thanks), 2.6); for (let i = 0; i < 4; i++) emoteAt(n, 'heart'); fanfare(); earn(pay, n.x, n.y - 30); feat('errand'); dayDid('errand');
+  if (m.love === LOVE_GIFT) giftDecor(p.gift, `Подарок, ${p.name}`); if (m.love === LOVE_MAX) feat('bff:' + n.id); remember(); checkAch();
+}
+const palAt = (X, Y) => { const n = palHere(); return n && Math.hypot(n.x - X, n.y - n.r - Y) < n.r + 5 ? n : null; };
+function stepPals(dt) {
+  const n = palHere(); if (!n) { if (pal1 && pal1.tag) { untag(pal1.tag); pal1.tag = null; } return; } const m = palMem(n.id), p = PALS2[n.id];
+  n.blink -= dt; if (n.blink < -.12) n.blink = rand(2, 5); n.shut = n.blink < 0; n.talk -= dt; n.glad -= dt; n.sq -= n.sq * ease(8, dt); n.eyes = n.shut ? 'closed' : n.glad > 0 ? 'happy' : n.id === 'roof' && m.want === null && n.talk <= 0 ? 'sleepy' : 'open';
+  if (m.want === null) return; const want = p.ask[m.want][0];
+  for (const it of [...items]) { if (it.state !== 'loose' && it.state !== 'drag' || Math.hypot(it.x - n.x, it.y - n.y + n.r) > n.r + it.r + 4) continue; if (it.id === want) { palTake(n, it); return; } if (it.state === 'loose' && it.nope !== m.i) { it.nope = m.i; m.bad++; n.sq = .2; palSay(n, m.bad > 1 ? `не то. нужна вещь: ${nameOf(want)}` : pick(p.no), 3); it.vx = -90; it.vy = -110; it.cool = 2; sfx(200, .15, 'square', .1, 120); remember(); } }
+}
+function drawPals() {
+  const n = palHere(); if (!n) return; if (n.y >= FLOOR) shadow(n.x, n.r, n.y); blob({ ...n, blink: 0 }); const m = palMem(n.id); if (n.talk > 0 || n.tag && tags.includes(n.tag)) return;
+  if (m.want !== null) { const id = PALS2[n.id].ask[m.want][0], Y = n.y - n.r * 2 - 17 + Math.sin(time * 3) * 1.5; if (m.bad > 1) spr(id, n.x, Y); else spr('ask', n.x, Y); } else if (time > (palRest[n.id] || 0)) spr('bang', n.x, n.y - n.r * 2 - 14 + Math.sin(time * 4) * 1.5);
+}
+function* palChat() {
+  const n = palHere(); if (!n) return; yield* goTo(clamp(n.x - 30, 18, W - 18), 10, 7); facing(n); const [a, b] = pick(PALS2[n.id].chat); yield* tell(a, 1.7); if (palHere() !== n) return; palSay(n, b, 2.2); yield* wait(2.3); ctl.eyes = 'happy'; emote('heart', 1); feel({ joy: .07, bore: -.2 }); yield* wait(.6);
+}
+</script>
+<script>
+'use strict';
 /* Характер. Шесть чувств и силы меняются от того, как с ним обращаются,
    а вес каждого поступка считается из них. */
 
@@ -4998,9 +5578,10 @@ const ago = t => time - t;
 try {
   const s = JSON.parse(localStorage.getItem('slime') || '{}');
   if (typeof s.trust === 'number') mood.trust = clamp(s.trust, .15, 1);
-  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.place = s.place; (s.tricks || []).forEach(k => mem.tricks.add(k)); mem.xp = s.xp ?? mem.tricks.size * 2;
+  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.eco = ecoFrom(s.eco); mem.place = s.place; (s.tricks || []).forEach(k => { mem.tricks.add(k === 'chessbox:играет сам с собой и жульничает' ? 'chessbox:двигает фигуры, пока ты не смотришь' : k); }); mem.xp = s.xp ?? mem.tricks.size * 2;
 } catch { /* память недоступна, знакомимся заново */ }
-function remember() { try { localStorage.setItem('slime', JSON.stringify({ trust: mood.trust, met: mem.met + 1, xp: mem.xp, tricks: [...mem.tricks], best: mem.best, place: room.place, clone: (c => c ? { name: c.name, char: c.char, pal: c.pal, love: c.love, own: c.own } : null)(clones.find(c => !c.tmp)) })); } catch { /* не страшно */ } }
+if (!mem.eco) mem.eco = ecoFrom();
+function remember() { try { localStorage.setItem('slime', JSON.stringify({ trust: mood.trust, met: mem.met + 1, xp: mem.xp, tricks: [...mem.tricks], best: mem.best, eco: mem.eco, place: room.place, clone: (c => c ? { name: c.name, char: c.char, pal: c.pal, love: c.love, own: c.own } : null)(clones.find(c => !c.tmp)) })); } catch { /* не страшно */ } }
 
 /* ── Речь ── */
 const SAY = {
@@ -5010,7 +5591,7 @@ const SAY = {
   trust: ['ты мне нравишься', 'с тобой спокойно', 'можно я тут посижу? рядом', 'погладь ещё', 'если что, я на твоей стороне', 'твой курсор самый красивый', 'я бы дал тебе ключ от комнаты, но тут нет двери', 'мы команда?'],
   anger: ['не подходи', 'я киплю', 'р-р-р', 'сейчас как прыгну', 'я всё запомнил', 'нормально обращайся', 'я не игрушка. ну, почти', 'ты в чёрном списке. он короткий: ты', 'хмф'],
   fear: ['не надо меня кидать', 'я маленький и мягкий', 'стрелка опять здесь...', 'меня тут нет', 'пожалуйста, медленнее', 'я спрячусь за пуфиком', 'у меня дрожит всё. потому что я весь желе'],
-  bore: ['скучно', 'дай что-нибудь, а?', 'я посчитал узоры на обоях. дважды', 'кинь мячик', 'может, гитару?', 'что там у тебя в меню снизу?', 'я так засохну', 'эй. эй. эй.', 'сделаем глупость?', 'щёлкни дважды в воздухе, я прокачусь на курсоре', 'дай две вещи сразу, я что-нибудь соберу', 'в мастерской пусто. непорядок', 'сыграем в шахматы?', 'в достижениях есть подсказки. я туда не смотрел. честно', 'собери клонирователь. мне нужен партнёр по шахматам', 'кто съел Первое Печенье? надо расследовать'],
+  bore: ['скучно', 'дай что-нибудь, а?', 'я посчитал узоры на обоях. дважды', 'кинь мячик', 'может, гитару?', 'что там у тебя в меню снизу?', 'я так засохну', 'эй. эй. эй.', 'сделаем глупость?', 'щёлкни дважды в воздухе, я прокачусь на курсоре', 'дай две вещи сразу, я что-нибудь соберу', 'на бульки можно купить мне аквариум', 'давай устроим турнир', 'в мастерской пусто. непорядок', 'сыграем в шахматы?', 'в достижениях есть подсказки. я туда не смотрел. честно', 'собери клонирователь. мне нужен партнёр по шахматам', 'кто съел Первое Печенье? надо расследовать'],
   hunger: ['хочу печенье', 'во мне пусто. буквально видно', 'я бы съел лампу', 'печенька? одна? пять?', 'мой живот это весь я, и он урчит', 'еда приходит снизу, из меню'],
   tired: ['глаза слипаются', 'ещё пять минуточек', 'я растекаюсь', 'пуфик зовёт'],
   think: ['а если я капля чего-то большого?', 'куда уходит мышка, когда её нет?', 'интересно, я жидкость или личность', 'почему пол всегда снизу', 'кто нарисовал мне рот?', 'за окном тоже кто-то живёт?', 'я сплю или страница закрыта?', 'круг это квадрат, который всё простил', 'а у тебя глаза тоже плавают?'],
@@ -5108,7 +5689,7 @@ function playItem() {
   doTrick(it, a);
 }
 function doTrick(it, a) {
-  plays++; const fresh = !mem.tricks.has(a.key); mem.tricks.add(a.key); refreshBar();
+  plays++; dayDid('act'); const fresh = !mem.tricks.has(a.key); mem.tricks.add(a.key); refreshBar();
   setAct(a.f(it), a.n, 'item'); feel({ bore: -.15, energy: -.02 }); care(fresh ? 3 : 1); checkHats();
 }
 
@@ -5150,6 +5731,13 @@ const IDLE = [
   ['залезает на пуфик', () => .5 + (1 - mood.energy), function* () { yield* ontoPouf(); ctl.squash = .1; yield* wait(1); if (mood.energy < .45) yield* sleep(); else { chatter(); yield* wait(2.5); } }],
   ['засыпает', () => mood.energy < .3 ? 5 : ptr.seen && ago(ptr.movedAt) < 25 ? 0 : .8, function* () { if (Math.random() < .7) yield* ontoPouf(); yield* sleep(); }],
   ['смотрит в окно', () => room.place === 'room' ? .5 : 0, function* () { const w = room.win; yield* goTo(w.x + 22, 12, 6); lookAt({ x: w.x + 22, y: w.y + 15 }); yield* wait(1.2); if (Math.random() < .6) line(partOfDay() === 'night' ? 'night' : Math.random() < .5 ? 'think' : 'day'); yield* wait(2); }],
+  ['любуется обновкой', () => !hereSet().length ? 0 : lookNew && isHere(lookNew) ? 6 : .5, admire],
+  ['болтает с соседом', () => palHere() ? .9 : 0, palChat],
+  ['играет с клоном', () => matchT < 0 && real() ? 1 : 0, () => matchRun(), 'ref'],
+  ['ухаживает за грядкой', () => room.place === 'yard' && beds().some(Boolean) ? beds().some(p => p && thirsty(p)) ? 1.8 : .7 : 0, tendBeds],
+  ['играет с питомцем', () => petHere() ? .9 : 0, petPlay],
+  ['выгуливает питомца', () => petHere() ? .45 * mood.energy : 0, petWalk],
+  ['радуется празднику', () => holiday() ? has('feat:holi:' + holiday()) ? .35 : 2 : 0, holidayLife],
   ['зовёт гулять', () => walkT < 0 && cursorNear() ? .8 + mood.bore * 2 : 0, () => offerWalk(), 'item'],
   ['гоняется за бабочкой', () => room.place === 'yard' ? 1 : 0, function* () { const b = { x: clamp(body.cx + away() * 50, 20, W - 20), y: body.cy - 18 }; prop({ draw: () => { const w = Math.sin(time * 18) > 0 ? 3 : 1; rect('#ffd24a', b.x - w, b.y - 2, w, 3); rect('#ffd24a', b.x + 1, b.y - 2, w, 3); rect('#3a1c33', b.x, b.y - 2, 1, 4); } }); lookAt(b); ctl.eyes = 'wide'; for (let i = 0; i < 5; i++) { const X = clamp(b.x + rand(-60, 60), 16, W - 16), Y = body.cy - rand(14, 44), x0 = b.x, y0 = b.y; yield* hop(clamp(b.x - body.cx, -34, 34), 18); yield* during(.4, u => { b.x = x0 + (X - x0) * u; b.y = y0 + (Y - y0) * u; }); } yield* during(1, u => { b.x += (body.cx - b.x) * dT * 5; b.y += (body.top - 3 - b.y) * dT * 5; }); ctl.eyes = 'happy'; yield* tell('я цветок', 1.6); feel({ joy: .06, bore: -.1 }); }],
   ['смотрит на город', () => room.place === 'roof' ? 1 : 0, function* () { yield* goTo(W * .4, 12, 6); lookAt({ x: W * .75, y: FLOOR - 50 }); yield* wait(1); yield* tell(pick(['вон то окно моргнуло', 'кто-то там тоже не спит', 'я махнул. вдруг увидят', 'сколько ламп! и все не мои']), 1.8); yield* wait(1); feel({ bore: -.1 }); }],
@@ -5205,7 +5793,7 @@ function onPoke() {
 }
 function onPet(d) {
   pet += d; if (pet < 70 || ptr.held) return; pet = 0; mem.pet = time; if (mood.anger > .5) sig('mercy');
-  feat('pet'); feel({ joy: .09, trust: .05, anger: -.14, fear: -.12, bore: -.06 }); if (ago(mem.petXp) > 4) { mem.petXp = time; care(1); }
+  feat('pet'); feel({ joy: .09, trust: .05, anger: -.14, fear: -.12, bore: -.06 }); if (ago(mem.petXp) > 4) { mem.petXp = time; care(1); dayDid('pet'); }
   if (!['item', 'pet', 'cursor', 'ref'].includes(actKind)) setAct(petted(), 'тает от удовольствия', 'pet'); else emote('heart');
 }
 function onRob() { mem.robbed = time; if (held && held.id === 'cookie') sig('robcookie'); held = null; setAct(null); feel({ anger: .1, joy: -.05, trust: -.02 }); line('rob'); emote('anger'); idleT = 1; }
@@ -5244,7 +5832,7 @@ function think(dt) {
   if (held && !ptr.held) for (const it of items) if ((it.state === 'loose' && it.thrown > 0 || it.state === 'drag' && ago(it.born || 0) > .15 && (comboOf(held.id, it.id) || held.id === 'cloner' || it.id === 'cloner')) && Math.hypot(it.x - body.cx, it.y - body.cy) < BODYR() + it.r) { it.thrown = 0; if (ptr.item === it) ptr.item = null; give(it); break; }
 
   if ((talkT -= dt) < 0) { talkT = rand(9, 17) * [1, 2.4, 1, .4][opts.talk]; if (!ptr.held && bubble.t <= 0 && actKind === 'idle' && ctl.eyes !== 'closed') chatter(); }
-  carry(dt); stepClones(dt); stepTriggers(dt); stepGames(dt); stepPlace(dt); stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
+  carry(dt); stepClones(dt); stepTriggers(dt); stepGames(dt); stepPlace(dt); stepPals(dt); stepPet(dt); stepGarden(); stepAlbum(); stepShop(); matchT -= dt; stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
 }
 function carry(dt) {
   if (ctl.off) {   // вторая рука
@@ -5294,6 +5882,7 @@ const itemCount = id => ITEMS[id].acts.filter(a => mem.tricks.has(a.key)).length
 const byTricks = n => () => ['действия', trickCount(), n];
 const byCombos = n => () => ['сочетания', comboCount(), n];
 const byItem = (id, n) => () => [ITEMS[id].short || ITEMS[id].name, itemCount(id), n];   // пороги прежние, чтобы уже выданные шапки не пропали
+const bought = id => () => ['лавка', mem.eco.own.includes('h2_' + id) ? 1 : 0, 1];
 const byCrafts = n => () => ['крафт', craftCount(), n];
 
 // sink: на сколько пикселей шапка надета вглубь головы
@@ -5321,6 +5910,13 @@ const HATS = {
   beard:      { name: 'борода мастера', spr: 'beard',    neck: true, need: byCrafts(40) },
   champ:      { name: 'чемпионская', spr: 'hatPork',    sink: 4, need: () => ['медали', medalCount(), 12] },
   farmer:     { name: 'арбузная',  spr: 'melonHat',     sink: 5, need: () => ['прогулки', Object.keys(REFS).filter(k => REFS[k].cat === 'walk' && has('ref:' + k)).length, 8] },
+  ears:       { name: 'ушки',       spr: 'hatEars',      sink: 5, need: bought('ears') },
+  egg:        { name: 'яичница',    spr: 'hatEgg',       sink: 4, need: bought('egg') },
+  donut:      { name: 'пончик',     spr: 'hatDonut',     sink: 5, need: bought('donut') },
+  duckhat:    { name: 'уточка',     spr: 'duck',         sink: 4, need: bought('duckhat') },
+  shroom:     { name: 'мухомор',    spr: 'hatShroom',    sink: 6, need: bought('shroom') },
+  viking:     { name: 'викинг',     spr: 'hatViking',    sink: 6, need: bought('viking') },
+  drop:       { name: 'золотой бульк', spr: 'hatDrop',   sink: 3, need: bought('drop') },
   halo:       { name: 'нимб',       spr: 'hatHalo',      sink: -4, need: byTricks(175) },
 };
 const hasHat = id => { const [, n, max] = HATS[id].need(); return n >= max; };
@@ -5423,6 +6019,7 @@ radios('fColor', 'color', Object.entries(COLORS).map(([k, n]) => [k, n, PALS[k]]
 radios('fVoice', 'voice', [['off', 'нет'], ...Object.entries(VOICES).map(([k, v]) => [k, v.name])]);
 radios('fTalk', 'talk', TALK.map((n, i) => [i, n]));
 
+function fillSkins() { const box = $('fColor'); box.querySelectorAll('.skin').forEach(l => l.remove()); const n = box.children.length; radios('fColor', 'color', Object.entries(SKINS).filter(([k]) => mem.eco.own.includes('k_' + k)).map(([k, name]) => [k, name.toLowerCase(), PALS[k]])); [...box.children].slice(n).forEach(l => l.classList.add('skin')); }
 function applyOpts() {
   const n = opts.name; $('name').textContent = n || 'дать имя'; $('name').setAttribute('aria-label', n ? `${n}, изменить имя` : 'Дать слайму имя'); document.title = n || 'Слайм'; $('dlgTitle').textContent = n || 'Слайм без имени';
   $('volOut').textContent = opts.volume ? opts.volume * 10 + '%' : 'тихо'; $('musOut').textContent = opts.music ? opts.music * 10 + '%' : 'выключена'; $('jellyOut').textContent = JELLY[opts.jelly];
@@ -5430,7 +6027,7 @@ function applyOpts() {
   if ($('mood').hidden === opts.meters) { $('mood').hidden = !opts.meters; if (W) resize(); }
 }
 function fillForm() {
-  fillHats(); fillCraft(); refreshGrowth();
+  fillHats(); fillCraft(); refreshGrowth(); fillSkins();
   nameIn.value = opts.name; $('fVol').value = opts.volume; $('fMus').value = opts.music; $('songName').textContent = songLabel(); dlg.querySelectorAll('input[name=voice]').forEach(i => { i.checked = i.value === opts.voice; }); $('fJelly').value = opts.jelly; $('fMeters').checked = opts.meters;
   dlg.querySelectorAll('input[name=color]').forEach(i => { i.checked = i.value === opts.color; });
   dlg.querySelectorAll('input[name=talk]').forEach(i => { i.checked = +i.value === opts.talk; });
@@ -5500,7 +6097,7 @@ let armed = 0; const resetBtn = $('fReset');
 function disarm() { clearTimeout(armed); armed = 0; resetBtn.textContent = 'Стереть память'; resetBtn.classList.remove('armed'); }
 resetBtn.addEventListener('click', () => {
   if (!armed) { resetBtn.textContent = 'Точно стереть?'; resetBtn.classList.add('armed'); armed = setTimeout(disarm, 4000); return; }
-  disarm(); mem.tricks.clear(); mem.best = {}; if (room.place !== 'room') switchPlace('room'); mem.tricks.clear(); [...clones].forEach(c => mergeClone(c, true)); mem.xp = 0; newHats.clear(); putHat(''); fillHats(); fillCraft(); refreshGrowth(); mem.met = -1; Object.assign(mood, { joy: .6, trust: .45, anger: 0, fear: .1, bore: .3, hunger: .3, energy: .9 });
+  disarm(); mem.tricks.clear(); mem.best = {}; mem.eco = ecoFrom(); album = []; shotWant = null; saveAlbum(); palRest = {}; bgKey = ''; if (room.place !== 'room') switchPlace('room'); mem.tricks.clear(); [...clones].forEach(c => mergeClone(c, true)); mem.xp = 0; if (SKINS[opts.color]) { opts.color = 'orange'; saveOpts(); } newHats.clear(); putHat(''); fillSkins(); fillHats(); fillCraft(); refreshGrowth(); mem.met = -1; Object.assign(mood, { joy: .6, trust: .45, anger: 0, fear: .1, bore: .3, hunger: .3, energy: .9 });
   remember(); mem.met = 0; mem.shaken = mem.pet = -99; refreshBar(); freshAch.clear(); checkAch(true); speak('мы знакомы?');
 });
 
@@ -5604,15 +6201,15 @@ const Chess = (() => {
   return { load, legal, make, undo, play, state, inCheck, think, name, perft, evalu, sq, key, king };
 })();
 
-/* ── Соперники: пародии на манеру игры ── */
+/* ── Соперник всегда один, сам слайм. Он умеет играть собой или изображать кого-то: от роли зависит сила ── */
 const FOES = {
-  bulk: { name: 'Слайм-новичок', pal: 'green', hat: 'hatPropeller', st: { d: 1, wild: .4, fuzz: 60 }, tag: 'ходит куда хочется', hi: 'конь ходит буквой Г, да?', on: ['а так можно?', 'красивая лошадка', 'я слежу за твоей рукой', 'это пешка или печенье?'], win: 'я победил? как?', lose: 'зато я съел две пешки. правда съел' },
-  harmon: { name: 'Слайм Хармон', pal: 'coffee', hat: 'hairGinger', st: { d: 2, fuzz: 25 }, tag: 'видит доску на потолке', book: ['d2d4', 'c2c4'], hi: 'я уже всё доиграла на потолке', on: ['на потолке было красивее', 'ферзь любит центр', 'подожди, досмотрю вариант', 'это ход из моего детства'], win: 'на потолке было так же', lose: 'переиграю ночью. на потолке' },
-  tal: { name: 'Слайм Таль', pal: 'red', hat: 'hatPirate', st: { d: 3, att: 11, fuzz: 40, ms: 500 }, tag: 'жертвует всё и сразу', hi: 'фигуры нужны, чтобы их отдавать', on: ['это жертва. или зевок. разбирайся', 'в лесу, где 2+2=5, хорошо', 'смотрю тебе прямо в курсор', 'атакую, а там посмотрим'], win: 'и никто не понял как', lose: 'зато красиво горело' },
-  fischer: { name: 'Слайм Фишер', pal: 'blue', hat: 'tie', neck: true, st: { d: 3, fuzz: 8, ms: 600 }, book: ['e2e4'], tag: 'только e4 и только точно', hi: 'стул скрипит. лампа яркая. начнём', on: ['лучший ход. проверено', 'камеры жужжат', 'мне нравится этот момент', 'верю в хорошие ходы'], win: 'я верил в ходы, а не в психологию', lose: 'требую другой стул' },
-  hikaru: { name: 'Слайм Накамура', pal: 'gold', hat: 'hatPhones0', st: { d: 4, fuzz: 14, ms: 160 }, fast: true, tag: 'думает быстрее, чем говорит', hi: 'чат, сейчас быстренько', on: ['сюда, сюда, сюда, взял, взял', 'чат, это просто выиграно', 'лёгко. наверное', 'кружочек, стрелочка, ещё стрелочка'], win: 'чат, изи. буквально изи', lose: 'чат, мышка соскользнула' },
-  kasparov: { name: 'Слайм Каспаров', pal: 'violet', hat: 'hatCrown', st: { d: 4, att: 5, fuzz: 6, ms: 900 }, tag: 'давит взглядом', hi: 'я снял часы. это плохой знак для тебя', on: ['смотрю на доску с выражением', 'инициатива у меня', 'однажды я играл с холодильником. он был умный', 'центр мой'], win: 'надеваю часы обратно', lose: 'покажите логи этой мышки!' },
-  magnus: { name: 'Слайм Карлсен', pal: 'orange', hat: 'hairBrown', st: { d: 5, fuzz: 4, ms: 1300 }, tag: 'дожмёт из ничего', hi: 'сыграю любой дебют. мне скучно', on: ['зевну и сделаю ход', 'позиция равная. значит, моя', 'я пришёл в джинсах. это проблема?', 'ладейник на 80 ходов? давай'], win: 'обычный вторник', lose: 'стук кулачком по столу' },
+  bulk: { name: 'Слайм-новичок', role: 'Новичок', hat: 'hatPropeller', st: { d: 1, wild: .4, fuzz: 60 }, tag: 'ходит куда хочется', hi: 'конь ходит буквой Г, да?', on: ['а так можно?', 'красивая лошадка', 'я слежу за твоей рукой', 'это пешка или печенье?'], win: 'я победил? как?', lose: 'зато я съел две пешки. правда съел' },
+  harmon: { name: 'Слайм Хармон', hat: 'hairGinger', st: { d: 2, fuzz: 25 }, tag: 'видит доску на потолке', book: ['d2d4', 'c2c4'], hi: 'я уже всё доиграла на потолке', on: ['на потолке было красивее', 'ферзь любит центр', 'подожди, досмотрю вариант', 'это ход из моего детства'], win: 'на потолке было так же', lose: 'переиграю ночью. на потолке' },
+  tal: { name: 'Слайм Таль', hat: 'hatPirate', st: { d: 3, att: 11, fuzz: 40, ms: 500 }, tag: 'жертвует всё и сразу', hi: 'фигуры нужны, чтобы их отдавать', on: ['это жертва. или зевок. разбирайся', 'в лесу, где 2+2=5, хорошо', 'смотрю тебе прямо в курсор', 'атакую, а там посмотрим'], win: 'и никто не понял как', lose: 'зато красиво горело' },
+  fischer: { name: 'Слайм Фишер', hat: 'tie', neck: true, st: { d: 3, fuzz: 8, ms: 600 }, book: ['e2e4'], tag: 'только e4 и только точно', hi: 'стул скрипит. лампа яркая. начнём', on: ['лучший ход. проверено', 'камеры жужжат', 'мне нравится этот момент', 'верю в хорошие ходы'], win: 'я верил в ходы, а не в психологию', lose: 'требую другой стул' },
+  hikaru: { name: 'Слайм Накамура', hat: 'hatPhones0', st: { d: 4, fuzz: 14, ms: 160 }, fast: true, tag: 'думает быстрее, чем говорит', hi: 'чат, сейчас быстренько', on: ['сюда, сюда, сюда, взял, взял', 'чат, это просто выиграно', 'лёгко. наверное', 'кружочек, стрелочка, ещё стрелочка'], win: 'чат, изи. буквально изи', lose: 'чат, мышка соскользнула' },
+  kasparov: { name: 'Слайм Каспаров', hat: 'hatCrown', st: { d: 4, att: 5, fuzz: 6, ms: 900 }, tag: 'давит взглядом', hi: 'я снял часы. это плохой знак для тебя', on: ['смотрю на доску с выражением', 'инициатива у меня', 'однажды я играл с холодильником. он был умный', 'центр мой'], win: 'надеваю часы обратно', lose: 'покажите логи этой мышки!' },
+  magnus: { name: 'Слайм Карлсен', hat: 'hairBrown', st: { d: 5, fuzz: 4, ms: 1300 }, tag: 'дожмёт из ничего', hi: 'сыграю любой дебют. мне скучно', on: ['зевну и сделаю ход', 'позиция равная. значит, моя', 'я пришёл в джинсах. это проблема?', 'ладейник на 80 ходов? давай'], win: 'обычный вторник', lose: 'стук кулачком по столу' },
 };
 const cdlg = $C('chess'), boardEl = $C('board');
 function $C(id) { return document.getElementById(id); }
@@ -5624,59 +6221,128 @@ function drawBoard() {
   const tgt = new Set(L.filter(m => m.f === sel).map(m => m.to)), chk = Chess.inCheck(G) ? Chess.king(G.b, G.t) : -1;
   cells.forEach((b, k) => { const i = me > 0 ? k : 63 - k, p = G.b[i]; b.replaceChildren(); if (p) b.append(pieceIcon(p)); b.className = ((i & 7) + (i >> 3)) % 2 ? 'dk' : 'lt'; if (i === sel) b.classList.add('sel'); if (tgt.has(i)) b.classList.add('to'); if (lastM && (lastM.f === i || lastM.to === i)) b.classList.add('last'); if (i === chk) b.classList.add('chk'); b.setAttribute('aria-label', `${Chess.sq(i)}${p ? `, ${p > 0 ? 'белые' : 'чёрные'}: ${NAMES[Math.abs(p)]}` : ''}`); });
   const e = Chess.evalu(G, {}) * G.t * me; $C('evalBar').style.transform = `scaleY(${clamp(.5 + e / 1400, .03, .97)})`;
-  $C('moves').textContent = hist.reduce((s, h, i) => s + (i % 2 ? ' ' : `  ${i / 2 + 1}. `) + h.n, '').trim() || 'ходов пока нет'; $C('moves').scrollLeft = 1e6; $C('back').disabled = busy || hist.length < 2 || !!over;
-  $C('turn').textContent = over || (busy ? 'соперник думает' : Chess.inCheck(G) ? 'тебе шах' : 'твой ход');
+  $C('moves').textContent = hist.reduce((s, h, i) => s + (i % 2 ? ' ' : `  ${i / 2 + 1}. `) + h.n, '').trim() || 'ходов пока нет'; $C('moves').scrollLeft = 1e6; $C('back').disabled = busy || hist.length < 2 || !!over || !!puzzle; $C('side').disabled = !!puzzle; $C('puz').textContent = !puzzle ? 'Задача дня' : over ? 'Ещё задача' : 'Другая задача';
+  $C('turn').textContent = over || (busy ? 'слайм думает' : Chess.inCheck(G) ? 'тебе шах' : 'твой ход') + (puzzle && !over && !busy ? hist.length ? ', мат в один' : ', мат в два' : '');
 }
-function foeSay(t) { $C('foeSay').textContent = t; foeFace.talk = voiceOut('foe', t, opts.voice === 'off' ? null : { f: 200, k: 1.1, wave: 'triangle', wet: .5 }) || .9; }
+function foeSay(t) { $C('foeSay').textContent = t; foeFace.talk = say1(t) || .9; }
+const roleOf = f => f.role || f.name.replace('Слайм ', '');
 const foeFace = { talk: 0, eyes: 'open', mouth: 'smile', blink: 2, jump: 0 };
 function newGame(id = foeId, side = me) {
-  foeId = id; me = side; G = Chess.load(); hist = []; sel = -1; busy = false; over = ''; lastM = null; chessTurn++; L = Chess.legal(G); const f = FOES[id]; $C('foeName').textContent = f.name; $C('foeTag').textContent = f.tag; foeFace.eyes = 'open'; foeFace.mouth = 'smile'; foeSay(f.hi);
+  puzzle = null;   foeId = id; me = side; G = Chess.load(); hist = []; sel = -1; busy = false; over = ''; lastM = null; chessTurn++; L = Chess.legal(G); const f = FOES[id]; $C('foeName').textContent = opts.name || 'Слайм'; $C('foeTag').textContent = `${id === 'bulk' ? 'играет как умеет' : `изображает: ${roleOf(f)}`}, ${f.tag}`; foeFace.eyes = 'open'; foeFace.mouth = 'smile'; foeSay(f.hi);
   $C('foes').querySelectorAll('input').forEach(i => { i.checked = i.value === id; }); $C('side').textContent = me > 0 ? 'Я за белых' : 'Я за чёрных'; ctl.eyes = ctl.mouth = null; drawBoard(); if (G.t !== me) reply2();
 }
 function doMove(m) {
   const mine = G.t === me, n = Chess.name(G, m), cap2 = !!m.x; hist.push({ m, n }); Chess.play(G, m); lastM = m; sel = -1; L = Chess.legal(G); sfx(cap2 ? 220 : 520, .06, 'square', .1, cap2 ? 110 : 380); noise(.04, .14, 1400);
-  if (mine) { if (m.ep) feat('enPassant'); if (m.cs) feat('castle'); if (m.pr) feat('promote'); if (Math.abs(m.p) === 6 && hist.length <= 4) feat('bongcloud'); if (m.x === -5 * me) { feat('queenEat'); } if (Math.abs(m.x) === 5) foeFace.eyes = 'wide'; } else if (Math.abs(m.x) === 5) { ctl.eyes = 'wide'; ctl.mouth = 'big'; }
+  if (puzzle) { const e = Chess.state(G); if (e) finish(e, mine); return e; }
+  if (mine) { if (m.ep) feat('enPassant'); if (m.cs) feat('castle'); if (m.pr) feat('promote'); if (Math.abs(m.p) === 6 && hist.length <= 4) feat('bongcloud'); if (m.x === -5 * me) { feat('queenEat'); } if (Math.abs(m.x) === 5) { foeFace.eyes = ctl.eyes = 'wide'; ctl.mouth = 'big'; } } else if (Math.abs(m.x) === 5) { ctl.eyes = 'happy'; ctl.mouth = 'big'; }
   const s = Chess.state(G); if (s) finish(s, mine); return s;
 }
 function finish(s, mine) {
-  const f = FOES[foeId]; feat('chessPlay');
-  if (s === 'mate') { over = mine ? 'мат. ты победил!' : 'мат. победил соперник'; foeSay(mine ? f.lose : f.win); foeFace.eyes = mine ? 'closed' : 'happy'; foeFace.mouth = mine ? 'sad' : 'big'; ctl.eyes = mine ? 'hearts' : 'wide'; ctl.mouth = mine ? 'big' : 'sad'; if (mine) { feat('beat:' + foeId); if (hist.length <= 7) feat('scholar'); if (Math.abs(lastM.p) === 1 || lastM.pr) feat('pawnMate'); tune([523, 659, 784, 1047, 1319], .12); feel({ joy: .3, trust: .08 }); } else sfx(200, .6, 'square', .1, 70); care(mine ? 8 : 3); }
+  if (puzzle) { puzzleDone(); return; } const f = FOES[foeId]; feat('chessPlay'); dayDid('chess'); earn(s !== 'mate' ? 4 : mine ? 10 : 2);
+  if (s === 'mate') { over = mine ? 'мат. ты победил!' : 'мат. победил слайм'; foeSay(mine ? f.lose : f.win); foeFace.eyes = mine ? 'closed' : 'happy'; foeFace.mouth = mine ? 'sad' : 'big'; ctl.eyes = mine ? 'closed' : 'happy'; ctl.mouth = mine ? 'sad' : 'big'; if (mine) { feat('beat:' + foeId); if (hist.length <= 7) feat('scholar'); if (Math.abs(lastM.p) === 1 || lastM.pr) feat('pawnMate'); tune([523, 659, 784, 1047, 1319], .12); feel({ joy: .3, trust: .08 }); } else sfx(200, .6, 'square', .1, 70); care(mine ? 8 : 3); }
   else { over = { stalemate: 'пат. ничья', fifty: 'ничья: 50 ходов без взятий', repeat: 'ничья: позиция повторилась', dead: 'ничья: ставить мат нечем' }[s]; foeSay('ничья? ну, поделим печенье'); feat(s === 'stalemate' ? 'pat' : 'draw'); care(4); }
 }
 function reply2() {
   busy = true; drawBoard(); const t = chessTurn, f = FOES[foeId];
   setTimeout(() => {
-    if (t !== chessTurn || !cdlg.open || over) return; let m = null; const bk = f.book && me < 0 && f.book[hist.length >> 1]; if (bk) m = L.find(q => Chess.sq(q.f) + Chess.sq(q.to) === bk); if (!m) m = Chess.think(G, f.st).m;
+    if (t !== chessTurn || !cdlg.open || over) return; let m = null; const bk = !puzzle && f.book && me < 0 && f.book[hist.length >> 1]; if (bk) m = L.find(q => Chess.sq(q.f) + Chess.sq(q.to) === bk); if (!m) m = puzzle ? pick(L) : Chess.think(G, f.st).m;
     busy = false; if (!doMove(m) && (Math.random() < .3 || m.x)) foeSay(m.x && Math.abs(m.x) > 3 && Math.random() < .6 ? pick(['ням', 'это я заберу', 'спасибо за угощение']) : pick(f.on)); drawBoard();
   }, f.fast ? 180 : rand(420, 800));
 }
 let promo = null;
+/* ── Задача дня: мат в два хода. Позиции из настоящих партий, решение у каждой одно и проверено перебором ── */
+const PUZZLES = [
+  '1k6/4Q3/8/8/P1P4P/5P2/1P4P1/1KR5 w',
+  '3rk3/1pp5/2n3p1/8/p3pPq1/8/2K1N2r/5R2 b',
+  '2k5/1p3p2/5r2/p5Np/Pp3bP1/8/3r4/4K2b b',
+  '1r4k1/ppp3p1/2nb4/2nN4/2P1b1p1/1P2P3/P5r1/2KR2R1 b',
+  '2r1k3/p1p4p/1b6/3p1p2/1n1pqNr1/8/5K2/3R3R b',
+  '4r3/P5k1/R6N/3B2N1/4P3/7P/1PP3P1/6KR w',
+  'r6r/1Q3npp/1B3pq1/p1P1kb2/R1B1P3/2P5/2P2PPP/4K2R w',
+  '1n1q1r2/Q2bk3/2pp2Bp/pp2p1P1/2PN1P1P/4R3/PP1P4/R1B1K3 w',
+  '8/1p2n3/kP3R2/2P4P/8/1PB5/8/5R1K w',
+  'r3kb2/3pp3/1pb2pp1/p7/4P3/P2P1K2/1PP4q/1RB3r1 b',
+  'rn4kr/pb1N1p2/1p6/1B2P3/1P2P3/4Q3/P4PPP/R4RK1 w',
+  'b5r1/6k1/1p1Q4/7P/1PB1P2P/P1p5/2P5/4K3 w',
+  'r3kb1Q/8/2p3R1/B7/1PB5/PR6/2P2pP1/3K4 w',
+  '4k2r/3p1p1p/4pq2/6p1/PbbPP3/3r1PQP/5KP1/2n4R b',
+  'r5k1/ppn3pp/7n/P2p1p2/1P5b/1QPB1P2/R2K1Pq1/1N2r3 b',
+  'r1b5/ppqk1N2/n1p2p1Q/3pp3/P3B3/B1PP4/P4P1P/R3K2R w',
+  '8/8/p3NN1k/P1P1B1p1/2P4P/8/6P1/2K4R w',
+  '3R4/P2N4/3p2k1/3P4/P1B5/6P1/8/3K3R w',
+  '8/2Q5/2p1B3/1k6/8/P2P4/2P2P1P/6K1 w',
+  '1q6/1rpk4/2p3Q1/p7/P1P3nP/2N1P1b1/RP6/2B2RK1 w',
+  '8/5k2/1Q4p1/p4p1p/P2R3P/5KP1/1P6/8 w',
+  '6nr/2P5/1k1b1p1p/2pB1Rp1/Q3P3/5N1P/PP3PP1/4K2R w',
+  '1r1kBQ2/1b5p/1p1p3n/p1p1p3/4P3/N2P3N/PPP2PPP/R4RK1 w',
+  '4rk2/2p4p/1p1p4/1P2p3/r7/1K6/N4n2/4q3 b',
+  'rr4k1/pp6/1n6/2p5/8/4q3/5p2/5K2 b',
+  '2kr3r/ppp2ppp/4b3/5p2/P7/3n3N/6KP/3q3R b',
+  '6k1/1pp2pp1/r1r1bn2/p6p/P4P2/RP1PpP2/4K3/QNq5 b',
+  '2k3r1/pp5p/4p3/5pB1/Rb5P/2r5/4K3/6q1 b',
+  '2k5/5N2/3P4/1RK5/PP3N2/8/2P4P/8 w',
+  '3rkbnr/2R1pppp/8/3p4/8/2P4P/1P1PPP2/2BQKB1R w',
+  '2b5/1p5Q/2pk4/1p6/4R3/8/PP3bPP/2K2B1R w',
+  '4rrk1/ppp2pp1/2n1n3/3qpbpK/P2p4/3P3P/P1P1P1P1/R2Q1B1R b',
+  '6k1/1pp3pp/7n/3bp3/2p4P/K7/1r3rP1/7R b',
+  '1b4r1/6p1/2R5/3R2p1/4Pk1p/P1N2P2/1PP3PP/2K5 w',
+  '4k3/4p3/6p1/5q1p/p1p4P/2P3P1/3r1PK1/2R5 b',
+  'rk1rb3/p7/p2p1Q2/3Np3/4P3/8/PPP2PP1/3RK3 w',
+  'r3k2r/1p3p1p/5B2/3p4/p1q2bbN/7P/P3PP2/R2K1B1R b',
+  'r2q1rk1/p5pp/4p2n/PpbQ1p2/4bP2/1pP4P/7K/RNR5 b',
+  '4k2r/p1p4p/1r6/4p3/b5PR/3K4/3b4/3Nq3 b',
+  '3R4/5k2/8/4p1Pp/P4P2/p1Q5/P3PP2/1K2R3 w',
+  'r5k1/5p2/n1p1pB2/3p3p/pPB1N2R/P5P1/3P3P/6K1 w',
+  '1k6/6N1/Rp6/1P6/8/B3Q1P1/3P1P1P/6K1 w',
+  'r1b1Q3/p2p2k1/1p3p2/7p/1PP1B2P/P3BNP1/6P1/R1R3K1 w',
+  'r5kr/n1N1R2p/b5p1/p1p1PpB1/2P5/1P4Q1/P1N2PPP/6K1 w',
+  '7Q/3p1k2/4p2p/q1P5/4P2P/5B2/5P1P/3R2K1 w',
+  '4kr2/2p2p1p/3p1q2/5p2/2PPnPPp/4P3/1r1NK3/q4BR1 b',
+  '5rk1/r4ppp/3p4/1p2pb2/5n2/4K3/8/3Nb3 b',
+  'r4qk1/3p4/1p2pB2/p7/1bP2N2/8/PP2QPPP/R1K2R2 w',
+  '2k1r2r/1pp2ppp/2n5/p2p3P/5P2/4B1PR/q7/3RKB2 b',
+  'r1b1k2r/1pp3pp/4p3/p4p1P/1n6/K7/8/3q4 b',
+  '3Q2n1/6k1/p5pr/2NB1p2/PP3P1P/4P1P1/R1P5/4K2R w'
+];
+let puzzle = null, puzMore = 0;
+const mateIn1 = g => Chess.legal(g).some(m => { Chess.make(g, m); const ok = Chess.inCheck(g) && !Chess.legal(g).length; Chess.undo(g, m); return ok; });
+function puzzleOk(m) { Chess.make(G, m); const R = Chess.legal(G), ok = !R.length ? Chess.inCheck(G) : !hist.length && R.every(r => { Chess.make(G, r); const q = mateIn1(G); Chess.undo(G, r); return q; }); Chess.undo(G, m); return ok; }
+function openPuzzle() {
+  const day = Math.round(Date.UTC(...dayKey().split('-').map((v, i) => i === 1 ? v - 1 : +v)) / 864e5), paid = mem.eco.puz === dayKey(), i = (day + puzMore * 7) % PUZZLES.length;
+  puzzle = { paid: paid || puzMore > 0 }; G = Chess.load(PUZZLES[i] + ' - -'); me = G.t; hist = []; sel = -1; busy = false; over = ''; lastM = null; chessTurn++; L = Chess.legal(G); foeFace.eyes = 'open'; foeFace.mouth = 'flat';
+  $C('foeName').textContent = opts.name || 'Слайм'; $C('foeTag').textContent = `задача: мат в два хода${puzzle.paid ? '' : ', +20 бульков'}`; $C('foes').querySelectorAll('input').forEach(q => { q.checked = false; }); foeSay(pick(['у тебя есть мат. я его вижу. я молчу', 'ищи. я подожду. не подсказываю', 'мне сейчас станет плохо, да?'])); $C('side').textContent = me > 0 ? 'Я за белых' : 'Я за чёрных'; drawBoard();
+}
+function puzzleMiss() { sel = -1; foeFace.eyes = 'happy'; foeSay(pick(['не-а. я бы убежал', 'мимо. мой король уже надел кроссовки', 'хороший ход. но не тот', 'тут я выкручусь. думай ещё'])); sfx(200, .15, 'square', .09, 120); drawBoard(); }
+function puzzleDone() {
+  over = 'мат! задача решена'; foeFace.eyes = 'closed'; foeFace.mouth = 'sad'; feat('puz1'); tune([523, 659, 784, 1047], .12); care(3);
+  if (!puzzle.paid) { puzzle.paid = true; mem.eco.puz = dayKey(); mem.eco.puzN++; earn(20); if (mem.eco.puzN >= 10) feat('puz10'); foeSay('красиво. держи 20 бульков'); } else foeSay('решено. бульки за задачу дают раз в день'); puzMore++;
+}
 function tapCell(i) {
   if (busy || over || G.t !== me || promo) return; wakeAudio(); const c = L.filter(m => m.f === sel && m.to === i);
-  if (c.length > 1) { askPromo(c); return; } if (c.length) { if (!doMove(c[0])) reply2(); drawBoard(); return; }
+  if (c.length > 1) { askPromo(c); return; } if (c.length && puzzle && !puzzleOk(c[0])) { puzzleMiss(); return; } if (c.length) { if (!doMove(c[0])) reply2(); drawBoard(); return; }
   sel = G.b[i] * me > 0 && sel !== i ? i : -1; if (sel >= 0) { sfx(700, .03, 'triangle', .08); if (!L.some(m => m.f === sel)) speak('эта не может'); } drawBoard();
 }
-function askPromo(c) { promo = c; const b = $C('promo'); b.hidden = false; b.replaceChildren(...c.map(m => { const q = document.createElement('button'); q.type = 'button'; q.append(pieceIcon(m.pr * me)); q.setAttribute('aria-label', NAMES[m.pr]); q.addEventListener('click', () => { promo = null; b.hidden = true; if (m.pr !== 5) feat('underPromo'); if (!doMove(m)) reply2(); drawBoard(); cells[0].focus(); }); return q; })); b.firstChild.focus(); }
-for (const [id, f] of Object.entries(FOES)) { const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span'); i.type = 'radio'; i.name = 'foe'; i.value = id; s.textContent = f.name.replace('Слайм ', '').replace('Слайм-', ''); l.append(i, s); $C('foes').append(l); i.addEventListener('change', () => newGame(id)); }
-$C('newG').addEventListener('click', () => newGame()); $C('side').addEventListener('click', () => newGame(foeId, -me));
+function askPromo(c) { promo = c; const b = $C('promo'); b.hidden = false; b.replaceChildren(...c.map(m => { const q = document.createElement('button'); q.type = 'button'; q.append(pieceIcon(m.pr * me)); q.setAttribute('aria-label', NAMES[m.pr]); q.addEventListener('click', () => { promo = null; b.hidden = true; if (puzzle && !puzzleOk(m)) { puzzleMiss(); return; } if (m.pr !== 5) feat('underPromo'); if (!doMove(m)) reply2(); drawBoard(); cells[0].focus(); }); return q; })); b.firstChild.focus(); }
+for (const [id, f] of Object.entries(FOES)) { const l = document.createElement('label'), i = document.createElement('input'), s = document.createElement('span'); i.type = 'radio'; i.name = 'foe'; i.value = id; s.textContent = roleOf(f); l.append(i, s); $C('foes').append(l); i.addEventListener('change', () => newGame(id)); }
+$C('newG').addEventListener('click', () => newGame()); $C('puz').addEventListener('click', () => { if (promo) { promo = null; $C('promo').hidden = true; } if (puzzle && !over) puzMore++; openPuzzle(); }); $C('side').addEventListener('click', () => newGame(foeId, -me));
 $C('back').addEventListener('click', () => { if (busy || over || hist.length < 2) return; for (let i = 0; i < 2; i++) { Chess.undo(G, hist.pop().m); G.keys.pop(); } lastM = hist.length ? hist[hist.length - 1].m : null; sel = -1; L = Chess.legal(G); feat('takeback'); foeSay(pick(['я ничего не видел', 'касание, вообще-то', 'ладно, но печенье с тебя'])); drawBoard(); });
 $C('chessClose').addEventListener('click', () => cdlg.close()); cdlg.addEventListener('click', e => { if (e.target === cdlg) cdlg.close(); });
 cdlg.addEventListener('close', () => { promo = null; $C('promo').hidden = true; if (actName === 'играет в шахматы') { setAct(null); speak(over ? 'хорошая партия' : 'доиграем потом. я запомнил доску'); } if (busy) { busy = false; } });
-function* chessRoom() {   // в комнате он сидит рядом и переживает за тебя
-  yield* at(W / 2); const X = body.cx; wear('glasses', { eyes: true }); front(() => { rect('#3a1c33', X - 18, FLOOR - 9, 36, 3); rect('#9b5a35', X - 17, FLOOR - 8, 34, 1); rect('#3a1c33', X - 14, FLOOR - 6, 2, 6); rect('#3a1c33', X + 12, FLOOR - 6, 2, 6); spr('cKw', X - 9, FLOOR - 16); spr('cQb', X + 9, FLOOR - 16); }); ctl.squash = .05; while (cdlg.open) { ctl.lean = Math.sin(time * .8) * .05; if (Math.random() < dT * .12) speak(pick(['конём! конём!', 'я бы пошёл пуфиком', 'не зевни ферзя', 'хм. круглая позиция', 'он нервничает'])); yield; }
+function* chessRoom() {   // в комнате он сидит за доской напротив тебя
+  yield* at(W / 2); const X = body.cx; wear('glasses', { eyes: true }); front(() => { rect('#3a1c33', X - 18, FLOOR - 9, 36, 3); rect('#9b5a35', X - 17, FLOOR - 8, 34, 1); rect('#3a1c33', X - 14, FLOOR - 6, 2, 6); rect('#3a1c33', X + 12, FLOOR - 6, 2, 6); spr(me > 0 ? 'cKb' : 'cKw', X - 9, FLOOR - 16); spr(me > 0 ? 'cQb' : 'cQw', X + 9, FLOOR - 16); }); ctl.squash = .05; while (cdlg.open) { ctl.lean = Math.sin(time * .8) * .05; if (Math.random() < dT * .12) speak(pick(['ходи, я не тороплю. тороплю', 'я бы пошёл пуфиком', 'не подглядывай в мой план', 'хм. круглая позиция', 'я спокоен. это желе дрожит'])); yield; }
 }
 function openChess() { wakeAudio(); if (held) letGo(false); if (!G) newGame(); cdlg.showModal(); setAct(chessRoom(), 'играет в шахматы', 'ref'); cells[me > 0 ? 52 : 11].focus({ preventScroll: true }); drawBoard(); if (G.t !== me && !over) reply2(); }
 let offerT = 0;
 function* offerChess() {   // приносит доску и ждёт, согласишься ли ты
   offerT = time + 90; yield* at(W / 2); front(() => { const X = body.cx, Y = body.top - 22 + Math.sin(time * 3) * 2; slab(X - 16, Y - 8, 32, 16, '#9b5a35'); for (let i = 0; i < 28; i++) rect((i % 7 + (i / 7 | 0)) % 2 ? '#c08457' : '#f3dfb4', X - 14 + i % 7 * 4, Y - 8 + (i / 7 | 0) * 4, 4, 4); spr('cKw', X - 8, Y - 12); spr('cKb', X + 8, Y - 12); });
-  ctl.eyes = 'wide'; speak(pick(['сыграем? я уже расставил', 'партию? я почти знаю, как ходит конь', 'спорим, я продержусь десять ходов']), 3); cap('нажми, и сыграем', 'sub'); ctl.tap = () => { ctl.tap = null; openChess(); }; yield* during(7, (u, t) => { ctl.squash = Math.sin(t * 5) * .04; }); ctl.tap = null; cap(); ctl.mouth = 'flat'; yield* tell(real() ? 'ладно. сыграю с собой' : 'ладно. в другой раз', 1.4); if (real()) queued = 'dChess';
+  ctl.eyes = 'wide'; speak(pick(['сыграем? я уже расставил', 'партию? я почти знаю, как ходит конь', 'спорим, я продержусь десять ходов']), 3); cap('нажми, и сыграем', 'sub'); ctl.tap = () => { ctl.tap = null; openChess(); }; yield* during(7, (u, t) => { ctl.squash = Math.sin(t * 5) * .04; }); ctl.tap = null; cap(); ctl.mouth = 'flat'; yield* tell('ладно. в другой раз', 1.4);
 }
 /* Портрет соперника */
 const fc = $C('foePic'), fctx = fc.getContext('2d');
 function drawFoe(dt) {
   if (!cdlg.open) return; foeFace.talk -= dt; if ((foeFace.blink -= dt) < -.12) foeFace.blink = rand(1.5, 4); const f = FOES[foeId];
-  ctxSwap(fctx, () => { rect('#4d7ea8', 0, 0, 58, 50); rect('#a9cbdc', 0, 0, 58, 38); blob({ x: 29, y: 46, r: 14, sq: Math.sin(time * 2.6) * .03 + (busy ? .04 : 0), pal: f.pal, hat: f.neck || f.hat === 'hatPhones0' ? null : f.hat, sink: 6, eyes: foeFace.blink < 0 ? 'closed' : busy ? 'angry' : foeFace.eyes, mouth: foeFace.mouth, talk: foeFace.talk, look: { x: 10, y: 60 }, over(o, X, Y) { if (f.neck) spr('tie', X, Y + 12); if (f.hat === 'hatPhones0') for (const s of [-1, 1]) { rect('#3a1c33', X + s * 14 - 3, Y - 5, 6, 9); rect('#e8434f', X + s * 14 - 2, Y - 4, 4, 7); } } }); });
-  const pc = $C('mePic').getContext('2d'); pc.imageSmoothingEnabled = false; pc.fillStyle = '#4d7ea8'; pc.fillRect(0, 0, 58, 50); pc.drawImage(canvas, clamp(Math.round(body.cx - 29), 0, Math.max(0, W - 58)), clamp(Math.round(body.cy - 32), 0, H - 50), 58, 50, 0, 0, 58, 50);
+  ctxSwap(fctx, () => { rect('#4d7ea8', 0, 0, 58, 50); rect('#a9cbdc', 0, 0, 58, 38); blob({ x: 29, y: 46, r: 14, sq: Math.sin(time * 2.6) * .03 + (busy ? .04 : 0), pal: opts.color, hat: f.neck || f.hat === 'hatPhones0' ? null : f.hat, sink: 6, eyes: foeFace.blink < 0 ? 'closed' : busy ? 'angry' : foeFace.eyes, mouth: foeFace.mouth, talk: foeFace.talk, look: { x: 10, y: 60 }, over(o, X, Y) { if (f.neck) spr('tie', X, Y + 12); if (f.hat === 'hatPhones0') for (const s of [-1, 1]) { rect('#3a1c33', X + s * 14 - 3, Y - 5, 6, 9); rect('#e8434f', X + s * 14 - 2, Y - 4, 4, 7); } } }); });
+  ctxSwap($C('mePic').getContext('2d'), () => { rect('#4d7ea8', 0, 0, 58, 50); const mine = G && G.t === me && !over; spr('arrow', 30, 26 + (mine ? Math.sin(time * 5) * 2 : 0), 0, 1, 3); });
 }
 </script>
 <script>
@@ -5693,9 +6359,19 @@ const COMBO_ACH = {
   'baby+popper': 'Первый день рождения', 'chili+water': 'Живой чайник', 'balloon+gum': 'Липкий полёт', 'skate+spring': 'Трюк «ой»', 'alarm+hammer': 'Доктор будильников', 'leash+rocket': 'Кто кого выгулял', 'glider+vacuum': 'Пылесос авиалинии', 'dice+wand': 'Чистое везение', 'baby+pillow': 'Тс-с', 'battery+guitar': 'Акустика в шоке', 'duck+telescope': 'Планета Кря', 'gold+umbrella': 'Золотой дождь, а я под зонтом', 'boomerang+melon': 'Нарезка с возвратом', 'mask+radio': 'Ночной эфир', 'book+key': 'Не читай чужое', 'baby+chili': 'Весь в папу',
 };
 const FEATS = {
+  chessClone: ['Сам себе соперник', 'Досмотреть шахматы слайма с клоном', 'chessbox'], 'cwin:chess': ['Обыграл сам себя', 'Слайм выиграл у клона в шахматы', 'cKw'], 'close:chess': ['Ученик превзошёл', 'Слайм проиграл клону в шахматы', 'cKb'], ctie: ['Мы же одно', 'Ничья слайма с клоном в шахматах', 'cPw'],
+  'cwin:ball': ['Подача навылет', 'Слайм выиграл у клона в мяч', 'ball'], 'close:ball': ['Солнце в глаза', 'Слайм проиграл клону в мяч', 'sweat'],
+  puz1: ['Мат в два', 'Решить шахматную задачу', 'cQw'], puz10: ['Задачник', 'Решить 10 задач дня', 'cNw'],
+  petHi: ['Кто у нас хороший', 'Погладить питомца', 'heart'], petFed: ['Сытый зверь', 'Накормить питомца 10 раз', 'cookie'], petWalk: ['Три шага туда', 'Дождаться, пока слайм выгуляет питомца', 'leash'], gift: ['Под ёлкой', 'Забрать подарок из-под ёлки', 'hatSanta'],
+  ...Object.fromEntries(Object.entries(HOLI).map(([k, h]) => ['holi:' + k, h.ach])),
+  sow: ['Посадил и ждёт', 'Посадить семечко на грядке', 'leaf'], pour: ['Дождь вручную', 'Полить растение', 'bulk'], crop10: ['Фермер', 'Собрать 10 урожаев', 'melonHat'], ...Object.fromEntries(Object.entries(SEEDS).map(([k, s]) => ['crop:' + k, [s.ach, `Вырастить: ${s.name.toLowerCase()}`, s.icon]])),
+  cloneWear: ['Близнец, но модный', 'Нарядить клона', 'hatTop'], photo: ['Улыбочку', 'Сделать снимок для альбома', 'camera'],
+  day3: ['Дела сделаны', 'Выполнить все три задания за день', 'star'], row3: ['Завсегдатай', 'Зайти три дня подряд', 'heart'], row7: ['Прописан тут', 'Зайти семь дней подряд', 'house'], skin: ['Другая кожа', 'Надеть купленную раскраску', 'wand'],
+  buy: ['Первая покупка', 'Купить что-нибудь в лавке', 'bulk'], furnished: ['Ремонт окончен', 'Обставить все девять мест в комнате', 'house'], rich: ['Полная банка', 'Накопить 1000 бульков', 'bulk'], errand: ['Хороший сосед', 'Выполнить поручение соседа', 'heart'], cup1: ['Чемпион комнаты', 'Выиграть турнир', 'cup'], cup5: ['Династия', 'Выиграть пять турниров', 'cup'], match: ['Сам с собой', 'Доиграть матч слайма с клоном', 'ball'],
+  'pal:yard': ['Колючее знакомство', 'Поговорить с Фыром во дворе', 'leaf'], 'pal:roof': ['Кошка на трубе', 'Поговорить с Трубой на крыше', 'fish'], 'pal:space': ['Приём, приём', 'Поговорить с Пыхом на Луне', 'ufo'], 'bff:yard': ['Обнять ежа', 'Выполнить 8 поручений Фыра', 'heart'], 'bff:roof': ['Мур по дружбе', 'Выполнить 8 поручений Трубы', 'heart'], 'bff:space': ['Межзвёздная дружба', 'Выполнить 8 поручений Пыха', 'heart'],
   'at:yard': ['Свежий воздух', 'Выйти во двор', 'leaf'], 'at:roof': ['Выше некуда. Пока что', 'Подняться на крышу', 'umbrella'], 'at:space': ['Маленький шлёп для слайма', 'Высадиться на Луне. Нужен космический корабль', 'ship'], traveller: ['Домосед в отставке', 'Побывать везде', 'flag'],
   burst: ['Разобранный', 'Довести слайма до распада на капли', 'bomb'], ride: ['Такси «Курсор»', 'Прокатить слайма на курсоре', 'arrow'], lamp: ['Да будет свет', 'Щёлкнуть лампой', 'star'], pet: ['Мррр', 'Погладить его как следует', 'heart'], shake: ['Не взбалтывать', 'Растрясти ему лицо', 'sweat'], catch: ['Глаза на месте', 'Дождаться, пока лицо соберётся', 'star'], self: ['Кулибин', 'Застать, как он мастерит сам', 'motor'], self2: ['Сам себе режиссёр', 'Дать ему самому вспомнить сцену', 'camera'], shoo: ['Уборка', 'Убрать всё из комнаты', 'trash'], night: ['Полуночник', 'Зайти после полуночи', 'zed'], named: ['Имя собственное', 'Дать слайму имя', 'heart'],
-  clone1: ['Раз, два, слайм', 'Клонировать самого слайма', 'cloner'], clone4: ['Полный дом', 'Увидеть сцену, где его четверо', 'heart'], cloneItem: ['Дубль два', 'Клонировать любую вещь', 'cloner'], clone10: ['Поточное производство', 'Клонировать десять разных вещей', 'copier'], cloneGift: ['Поделись с собой', 'Дать клону вещь', 'gold'], cloneSwap: ['Бартер', 'Застать, как они меняются вещами', 'gold'], cloneFight: ['Внутренний конфликт', 'Застать ссору с клоном', 'anger'], clonePeace: ['В мире с собой', 'Дождаться, пока они помирятся', 'heart'], chessClone: ['Сам себе соперник', 'Досмотреть партию слайма с клоном', 'chessbox'], six: ['Шестёрка', 'Выбросить шесть на кубике', 'dice'], nuked: ['Большая красная кнопка', 'Дать ему нажать на неё', 'nuke'], bossHand: ['Сам справился', 'Победить босса своими руками', 'sword'], bossClean: ['Ни царапины', 'Победить босса без единого удара', 'shield'], bossLost: ['Не в этот раз', 'Проиграть боссу', 'sweat'], story: ['Первое Печенье', 'Дойти до конца сюжета', 'cookie'], merge: ['Мы снова я', 'Слить клона обратно', 'heart'], cloneTap: ['И этого погладил', 'Нажать на клона', 'heart'], cloneFly: ['Клон-курьер', 'Как следует бросить клона', 'boomerang'],
+  clone1: ['Раз, два, слайм', 'Клонировать самого слайма', 'cloner'], clone4: ['Полный дом', 'Увидеть сцену, где его четверо', 'heart'], cloneItem: ['Дубль два', 'Клонировать любую вещь', 'cloner'], clone10: ['Поточное производство', 'Клонировать десять разных вещей', 'copier'], cloneGift: ['Поделись с собой', 'Дать клону вещь', 'gold'], cloneSwap: ['Бартер', 'Застать, как они меняются вещами', 'gold'], cloneFight: ['Внутренний конфликт', 'Застать ссору с клоном', 'anger'], clonePeace: ['В мире с собой', 'Дождаться, пока они помирятся', 'heart'], six: ['Шестёрка', 'Выбросить шесть на кубике', 'dice'], nuked: ['Большая красная кнопка', 'Дать ему нажать на неё', 'nuke'], bossHand: ['Сам справился', 'Победить босса своими руками', 'sword'], bossClean: ['Ни царапины', 'Победить босса без единого удара', 'shield'], bossLost: ['Не в этот раз', 'Проиграть боссу', 'sweat'], story: ['Первое Печенье', 'Дойти до конца сюжета', 'cookie'], merge: ['Мы снова я', 'Слить клона обратно', 'heart'], cloneTap: ['И этого погладил', 'Нажать на клона', 'heart'], cloneFly: ['Клон-курьер', 'Как следует бросить клона', 'boomerang'],
   pokeCaught: ['Поймал их всех (одного)', 'Поймать слайма в шарик', 'pokeball'], pillRed: ['Красная таблетка', 'Узнать правду', 'chili'], pillBlue: ['Синяя таблетка', 'Спать дальше', 'zed'], squidWin: ['Игрок 456', 'Пройти «тише едешь» и не шевельнуться', 'cookie'], csAce: ['Эйс', 'Снять всех пятерых в CS2', 'ak'], caseGold: ['★ Нож ★', 'Выбить золото из кейса', 'knife'], wasted: ['Потрачено', 'Провалить миссию в GTA', 'car'], soulsWin: ['Великий враг повержен', 'Победить Желейного Лорда', 'sword'], soulsClean: ['Перекат-мастер', 'Победить босса без единой царапины', 'sword'], soulsDied: ['Ты растёкся', 'Проиграть боссу', 'sweat'], susRight: ['Чутьё капитана', 'Выкинуть настоящего предателя', 'bang'], susWrong: ['Ой. Не тот', 'Выкинуть невиновного', 'ask'], flappy10: ['Десятая труба', 'Пролететь все десять труб', 'feather'], dino12: ['Офлайн-чемпион', 'Перепрыгнуть двенадцать кактусов', 'cactus'], mercy: ['Решимость', 'Пощадить слайма', 'heart'], genocide: ['Зачем ты так', 'Выбрать бой', 'anger'], hooked: ['Свежее мясо', 'Попасться на крюк', 'rod'], ricked: ['Никогда не спрошу про шапки', 'Поверить в тысячу шапок', 'mic'], bongo20: ['Мяу-мастер', 'Двадцать ударов по бонго', 'drum'], npc10: ['Щедрый зритель', 'Десять подарков на стриме', 'ice'], pressF: ['F', 'Отдать честь десять раз', 'cookie'],
   chessPlay: ['Первая партия', 'Доиграть партию до конца', 'cPw'], castle: ['В домике', 'Сделать рокировку', 'cRw'], enPassant: ['Загуглил взятие на проходе', 'Взять пешку на проходе', 'cPb'], promote: ['Пешка мечты', 'Провести пешку', 'cQw'], underPromo: ['Скромность украшает', 'Превратить пешку не в ферзя', 'cNw'], bongcloud: ['Бонгклауд', 'Пойти королём в первые два хода', 'cKw'], queenEat: ['Ферзь был вкусный', 'Съесть ферзя', 'cQb'], scholar: ['Детский мат', 'Поставить мат за четыре хода', 'cQw'], pawnMate: ['Мат пешкой', 'Закончить партию ходом пешки', 'cPw'], pat: ['Пат-ретик', 'Свести партию к пату', 'cKb'], draw: ['Мир и печенье', 'Сыграть вничью', 'cBw'], takeback: ['Я ничего не видел', 'Взять ход назад', 'cNb'],
 };
@@ -5711,12 +6387,12 @@ const total = (name, desc, icon, n, max) => ({ name, desc, icon, ok: () => n() >
   GROUPS.push({ name: 'Мини-игры', list: [...Object.entries(GAMES).map(([id, g]) => ({ name: g.ach, desc: `Золото в игре «${g.name}»: ${g.need[2]}${g.unit || ''}. Дай ему: ${nameOf([].concat(g.item)[0])}`, icon: [].concat(g.item)[0], ok: () => has(`feat:medal:${id}:3`), prog: () => [bestOf(id), g.need[2]] })), total('Сыграем?', 'Доиграть любую мини-игру', 'ball', cnt('feat:game:'), 1), total('Мастер спорта по всему', 'Сыграть во все мини-игры', 'skate', cnt('feat:game:'), Object.keys(GAMES).length), total('Полка просела', 'Собрать 15 медалей', 'gold', cnt('feat:medal:'), 15), total('Золотой запас', 'Собрать все медали', 'hatCrown', cnt('feat:medal:'), Object.keys(GAMES).length * 3)] });
   GROUPS.push({ name: 'Мастер вещи', list: Object.keys(ITEMS).map(id => total(`Знаток: ${ITEMS[id].short || ITEMS[id].name}`, 'Увидеть все действия', id, () => itemCount(id), ITEMS[id].acts.length)) });
   const allRefs = cnt('ref:'), nRef = Object.keys(REFS).length;
-  GROUPS.push({ name: 'Большие цели', list: [total('Меломан', 'Услышать 6 разных мелодий', 'note', cnt('feat:song:'), 6), total('Фонотека', 'Услышать все мелодии', 'record', cnt('feat:song:'), Object.keys(THEMES).length), total('Киноман поневоле', 'Увидеть 10 сцен', 'camera', allRefs, 10), total('Понял отсылку', 'Увидеть 40 сцен', 'camera', allRefs, 40), total('Я понимал их все', 'Увидеть все сцены', 'hatCrown', allRefs, nRef), total('Любопытный', 'Увидеть 50 действий', 'star', trickCount, 50), total('Неугомонный', 'Увидеть 200 действий', 'star', trickCount, 200), total('Алхимик', 'Открыть 12 сочетаний', 'wand', comboCount, 12), total('Великий алхимик', 'Открыть все сочетания', 'wand', comboCount, COMBO_KEYS.length), total('Гардероб', 'Открыть 8 шапок', 'hatTop', () => Object.keys(HATS).filter(hasHat).length, 8), total('Слаймище', 'Вырастить его до предела', 'heart', () => stageOf(mem.xp), STAGES.length - 1), total('Гроссмейстер', 'Обыграть всех соперников', 'cKw', cnt('feat:beat:'), Object.keys(FOES).length), total('Старый друг', 'Зайти к нему 10 раз', 'heart', () => mem.met, 10)] });
+  GROUPS.push({ name: 'Большие цели', list: [total('Уют', 'Собрать 10 вещей из лавки', 'bulk', () => mem.eco.own.length, 10), total('Всё, что было на полке', 'Собрать всю обстановку комнаты', 'bulk', () => ownIn(ROOM_SLOTS), idsIn(ROOM_SLOTS).length), total('Модник', 'Купить 5 нарядов', 'hatTop', () => ownIn(['hats', 'skin']), 5), total('Ландшафтный дизайнер', 'Купить 8 вещей для двора, крыши и Луны', 'leaf', () => ownIn(OUT_SLOTS), 8), total('Меломан', 'Услышать 6 разных мелодий', 'note', cnt('feat:song:'), 6), total('Фонотека', 'Услышать все мелодии', 'record', cnt('feat:song:'), Object.keys(THEMES).length), total('Киноман поневоле', 'Увидеть 10 сцен', 'camera', allRefs, 10), total('Понял отсылку', 'Увидеть 40 сцен', 'camera', allRefs, 40), total('Я понимал их все', 'Увидеть все сцены', 'hatCrown', allRefs, nRef), total('Любопытный', 'Увидеть 50 действий', 'star', trickCount, 50), total('Неугомонный', 'Увидеть 200 действий', 'star', trickCount, 200), total('Алхимик', 'Открыть 12 сочетаний', 'wand', comboCount, 12), total('Великий алхимик', 'Открыть все сочетания', 'wand', comboCount, COMBO_KEYS.length), total('Гардероб', 'Открыть 8 шапок', 'hatTop', () => Object.keys(HATS).filter(hasHat).length, 8), total('Слаймище', 'Вырастить его до предела', 'heart', () => stageOf(mem.xp), STAGES.length - 1), total('Гроссмейстер', 'Обыграть всех соперников', 'cKw', cnt('feat:beat:'), Object.keys(FOES).length), total('Старый друг', 'Зайти к нему 10 раз', 'heart', () => mem.met, 10)] });
 }
 const ACH = GROUPS.flatMap(g => g.list); let gotAch = new Set();
 function checkAch(quiet) {
   const now = new Set(ACH.filter(a => a.ok()));
-  if (!quiet) for (const a of now) if (!gotAch.has(a)) { toast(`Достижение: ${a.name}`, null, a.icon); emote('star', 3); [784, 988, 1319].forEach((f, i) => setTimeout(() => sfx(f, .14, 'triangle', .09), i * 80)); freshAch.add(a); }
+  if (!quiet) for (const a of now) if (!gotAch.has(a)) { toast(`Достижение: ${a.name}, +${ACH_PAY}`, null, a.icon); emote('star', 3); [784, 988, 1319].forEach((f, i) => setTimeout(() => sfx(f, .14, 'triangle', .09), i * 80)); freshAch.add(a); wantShot(a.name); }
   gotAch = now; $('scenes').classList.toggle('fresh', freshAch.size > 0);
 }
 const freshAch = new Set();
@@ -5746,6 +6422,8 @@ canvas.addEventListener('pointerdown', e => {
   wakeAudio(); if (e.button || ptr.held || ptr.item) return; track(e);
   if (ctl.tap) { ctl.tap(ptr.x, ptr.y); return; }
   const it = itemAt(ptr.x, ptr.y), cl = !it && !inside(ptr.x, ptr.y) && cloneAt(ptr.x, ptr.y);
+  const nb = !it && !cl && !inside(ptr.x, ptr.y) && palAt(ptr.x, ptr.y); if (nb) { palTap(nb); return; }
+  if (!it && !cl && !inside(ptr.x, ptr.y)) { const pt = petAt(ptr.x, ptr.y); if (pt) { petTap(pt); return; } if (giftAt(ptr.x, ptr.y)) { takeGift(); return; } if (bedAt(ptr.x, ptr.y)) { openGarden(); return; } }
   if (cl) { ptr.clone = cl; ptr.id = e.pointerId; ptr.moved = 0; cl.lock = null; cl.goal = null; canvas.setPointerCapture(e.pointerId); return; }
   if (it) {
     if (it.state === 'held') onRob(); else if (it.state === 'act') setAct(null);
@@ -5856,7 +6534,7 @@ function advance(dt) {
 function frame(now) {
   const dt = clamp((now - last) / 1000 || 1 / 60, .001, .05); last = now;
   advance(dt * ctl.slow); draw(); drawPortrait(); drawFoe(dt);
-  canvas.style.cursor = ctl.curHide ? 'none' : ctl.tap ? 'pointer' : ptr.held || ptr.item || ptr.clone ? 'grabbing' : ptr.seen && (cloneAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y)) ? 'grab' : 'default';
+  canvas.style.cursor = ctl.curHide ? 'none' : ctl.tap ? 'pointer' : ptr.held || ptr.item || ptr.clone ? 'grabbing' : ptr.seen && (cloneAt(ptr.x, ptr.y) || palAt(ptr.x, ptr.y) || petAt(ptr.x, ptr.y) || giftAt(ptr.x, ptr.y) || bedAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y)) ? 'grab' : 'default';
   requestAnimationFrame(frame);
 }
 showPage(0); if (PLACES[mem.place] && (mem.place !== 'space' || has('craft:ship'))) room.place = mem.place; refreshWhere(); restoreClone(mem.clone); refreshGrowth(); checkHats(true); refreshBar(); { const h = new Date().getHours(); if (h < 5) setTimeout(() => feat('night'), 4000); }

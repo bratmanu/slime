@@ -18,6 +18,7 @@ const cur4 = PALS.orange.map(hex2), pal = { outline: '#5b1a35', dark: '#e2552f',
 let pal32 = [0, 0, 0, 0];
 function stepPalette(dt) {
   const t = (PALS[ctl.pal] || PALS[mood.anger > .7 ? 'red' : mood.fear > .75 ? 'blue' : opts.color]).map(hex2), k = ease(5, dt);
+  if (opts.color === 'rainbow' && !ctl.pal && mood.anger <= .7 && mood.fear <= .75) { const q = time * .35 % 6, a = RAINBOW4[q | 0], b = RAINBOW4[((q | 0) + 1) % 6]; t.forEach((c, i) => c.forEach((v, j) => { c[j] = a[i][j] + (b[i][j] - a[i][j]) * (q % 1); })); }
   cur4.forEach((c, i) => c.forEach((v, j) => { c[j] += (t[i][j] - v) * k; }));
   const r = cur4.map(c => c.map(Math.round));
   ['outline', 'dark', 'base', 'light'].forEach((n, i) => { pal[n] = `rgb(${r[i]})`; });
@@ -42,14 +43,20 @@ function paintRoom(day) {
   bg = document.createElement('canvas'); bg.width = W; bg.height = H;
   const g = bg.getContext('2d'), r = (c, X, Y, w, h) => { g.fillStyle = c; g.fillRect(Math.round(X), Math.round(Y), w, h); };
   if (room.place === 'space') day = 'night';
-  if (room.place !== 'room') PLACES[room.place].paint(r, day); else {
+  if (room.place !== 'room') { PLACES[room.place].paint(r, day); for (const k of hereSet()) decoOf(k).paint?.(r, ...outAt(k)); } else {
+  const dw = decoOf('wall'), df = decoOf('floor'), dp = decoOf('pouf');
+  if (dw) dw.paint(r); else {
   r('#a9cbdc', 0, 0, W, FLOOR);
   for (let j = 0; j * 11 < FLOOR - 8; j++) for (let i = 0; i * 16 < W + 16; i++) {   // обои
     const X = i * 16 + (j % 2) * 8, Y = FLOOR - 16 - j * 11; r('#bcd9e7', X, Y, 1, 3); r('#bcd9e7', X - 1, Y + 1, 3, 1);
   }
   r('#e6f2f7', 0, FLOOR - 6, W, 5); r('#8db3c8', 0, FLOOR - 7, W, 1); r('#8db3c8', 0, FLOOR - 1, W, 1);
+  }
+  if (df) df.paint(r); else {
   r('#4d7ea8', 0, FLOOR, W, H - FLOOR); r('#6c9cc4', 0, FLOOR, W, 1);
   for (let Y = FLOOR + 3; Y < H; Y++) for (let X = 0; X < W; X++) if (BAYER[(Y & 3) * 4 + (X & 3)] < (Y - FLOOR) / (H - FLOOR) * .9) r('#41709a', X, Y, 1, 1);
+  }
+  if (decoOf('rug')) decoOf('rug').paint(r);
   // окно
   const { x: wx, y: wy, w, h } = room.win, sky = { day: ['#7cc8f2', '#b9e6fa'], dusk: ['#f2866f', '#ffc98a'], night: ['#1f2550', '#38407a'] }[day];
   r('#3a1c33', wx - 3, wy - 3, w + 6, h + 6); r('#f6fbfd', wx - 2, wy - 2, w + 4, h + 4);
@@ -62,10 +69,14 @@ function paintRoom(day) {
   r('#3a1c33', s.x0, s.y, sw, 5); r('#d9975a', s.x0 + 1, s.y + 1, sw - 2, 2); r('#9b5a35', s.x0 + 1, s.y + 3, sw - 2, 1);
   r('#3a1c33', s.x0 + 5, s.y + 5, 2, 4); r('#3a1c33', s.x1 - 7, s.y + 5, 2, 4);
   // пуфик
+  if (dp) dp.paint(r); else {
   const p = plats[0], pw = p.x1 - p.x0;
   r('#3a1c33', p.x0, p.y, pw, 11); r('#8a5bd0', p.x0 + 1, p.y + 1, pw - 2, 9); r('#b28be8', p.x0 + 1, p.y + 1, pw - 2, 2); r('#6a3fb0', p.x0 + 1, p.y + 7, pw - 2, 3);
   r('#a9cbdc', p.x0, p.y, 1, 1); r('#a9cbdc', p.x1 - 1, p.y, 1, 1); r('#ffd24a', p.x0 + pw / 2 - 1, p.y + 4, 2, 2);
   }
+  for (const k of FRONTS) if (decoOf(k)) decoOf(k).paint(r, ...decoAt(k));
+  }
+  paintHoliday(r);
   // лампа: стойка
   const L = room.lampX; r('#3a1c33', L - 1, FLOOR - 50, 2, 48); r('#3a1c33', L - 6, FLOOR - 3, 12, 3);
   if (!room.lamp) { g.globalCompositeOperation = 'multiply'; r(day === 'day' ? '#b9bfe0' : '#5a5f9c', 0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
@@ -74,8 +85,9 @@ function paintRoom(day) {
     for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) { const d = Math.hypot(X - L, (Y - FLOOR + 48) * 1.1) / 95; if (d < BAYER[(Y & 3) * 4 + (X & 3)] * .9 + .1) r('#3d2c14', X, Y, 1, 1); }
     g.globalCompositeOperation = 'source-over';
   }
-  const lamp = room.lamp ? ['#ffd24a', '#fff2a8'] : ['#8a7a9c', '#a396b4'];
+  const dl = room.place === 'room' && decoOf('lamp'), lamp = room.lamp ? dl ? dl.shade : ['#ffd24a', '#fff2a8'] : ['#8a7a9c', '#a396b4'];
   for (let i = 0; i < 12; i++) { const hw = 5 + (i >> 1); r('#3a1c33', L - hw - 1, FLOOR - 60 + i, hw * 2 + 2, 1); if (i && i < 11) { r(lamp[0], L - hw, FLOOR - 60 + i, hw * 2, 1); r(lamp[1], L - hw + 2, FLOOR - 60 + i, 3, 1); } }
+  if (dl && dl.over && room.lamp) dl.over(r, L);
 }
 
 /* ── Спрайты ── */
@@ -220,11 +232,12 @@ function shadow(cx, rx, bottom) {
 function draw() {
   measure();
   const sky = ctl.sky || partOfDay(), lamp = room.lamp; room.lamp = lamp && !ctl.dark;   // темнота на время сцены, лампа после неё как была
-  const key = room.place + sky + room.lamp; if (key !== bgKey) { bgKey = key; paintRoom(sky); } room.lamp = lamp;
+  const key = holiday() + mdNow() + room.place + sky + room.lamp; if (key !== bgKey) { bgKey = key; paintRoom(sky); } room.lamp = lamp;
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (room.shake) ctx.translate(Math.round(rand(-3, 3) * room.shake), Math.round(rand(-3, 3) * room.shake));
-  ctx.drawImage(bg, 0, 0); if (PLACES[room.place].live) PLACES[room.place].live(sky);
+  ctx.drawImage(bg, 0, 0); if (PLACES[room.place].live) PLACES[room.place].live(sky); liveHoliday(); drawBeds();
   for (const p of props) if (p.back) p.draw(p);
+  drawPals(); drawPet();
   if (!ctl.hidden) shadow(body.cx, (body.right - body.left) / 2, body.bottom);
   for (const it of items) if (it.state !== 'held' && it.state !== 'gone' && !it.inside && !(ctl.off && ctl.off.it === it)) { shadow(it.x, it.r, it.y + it.r); drawItem(it); }
   drawClones();

@@ -151,7 +151,7 @@ function* playCombo(key, a, b) {
   for (const it of [a, b]) it.cool = 15;     // чтобы не повторял одно и то же без остановки
 }
 function combine(a, b) {
-  const key = comboOf(a.id, b.id), made = CRAFT[key]; b.vx = b.vy = b.vr = 0; b.homing = b.thrown = 0;
+  const key = comboOf(a.id, b.id), made = CRAFT[key]; dayDid('mix'); b.vx = b.vy = b.vr = 0; b.homing = b.thrown = 0;
   if (made) { setAct(craftScene(a, b, made), 'что-то мастерит', 'item'); mixAct = act; a.state = b.state = 'act'; a.still = b.still = true; b.rot = 0; plays = 0; idleT = .8; return; }
   setAct(playCombo(key, a, b), COMBOS[key][0], 'item'); mixAct = act; b.state = 'act'; b.still = true; b.rot = 0;
   const fresh = !mem.tricks.has('combo:' + key); mem.tricks.add('combo:' + key); refreshBar(); plays++; idleT = 1;

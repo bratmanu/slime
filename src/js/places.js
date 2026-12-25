@@ -57,7 +57,7 @@ function switchPlace(id) {
   leftAt[room.place] = items.filter(i => i.state === 'loose' || i.state === 'act'); for (const i of leftAt[room.place]) items.splice(items.indexOf(i), 1);
   room.place = id; bgKey = ''; photos.splice(0); for (let i = props.length - 1; i >= 0; i--) if (!props[i].act) props.splice(i, 1);
   for (const i of leftAt[id] || []) if (!items.some(q => q.id === i.id) && !(real() && real().own === i.id)) { i.state = 'loose'; i.still = false; i.cool = 3; items.push(i); } leftAt[id] = [];
-  refreshWhere(); feat('at:' + id); if (++trips && ['room', 'yard', 'roof', 'space'].every(k => has('feat:at:' + k))) feat('traveller'); remember();
+  refreshWhere(); dayDid('walk'); feat('at:' + id); if (++trips && ['room', 'yard', 'roof', 'space'].every(k => has('feat:at:' + k))) feat('traveller'); remember();
 }
 function* travel(id) {
   let k = 0; const c = real(), up = id === 'space' || room.place === 'space', d = id === 'room' ? -1 : 1, keep2 = held; if (c) c.lock = act; speak(id === 'room' ? 'домой!' : up ? 'пристегнись. хотя чем?' : `пойдём ${id === 'yard' ? 'во двор' : 'на крышу'}!`, 1.4); front(() => { if (k <= 0) return; for (let Y = 0; Y < H; Y += 4) for (let X = 0; X < W; X += 4) if (BAYER[(Y / 4 & 3) * 4 + (X / 4 & 3)] < k) rect('#1c1420', X, Y, 4, 4); });
@@ -80,7 +80,7 @@ function fillMap() {
   const was = room.place, day = partOfDay(), box = document.getElementById('mapList');
   box.replaceChildren(...Object.entries(PLACES).map(([id, p]) => {
     const b = document.createElement('button'), c = document.createElement('canvas'), n = document.createElement('b'), s = document.createElement('small'), ok = placeOpen(id); room.place = id; paintRoom(day); c.width = Math.min(W, 150); c.height = 84; c.getContext('2d').drawImage(bg, -Math.max(0, Math.round((W - c.width) * .45)), -(FLOOR - 76)); room.place = was;
-    const seen = Object.keys(REFS).filter(k => REFS[k].cat === 'walk' && REFS[k].at === id), got = seen.filter(k => has('ref:' + k)).length; b.type = 'button'; b.disabled = !ok || id === was; b.className = ok ? id === was ? 'here' : '' : 'shut'; n.textContent = p.name; s.textContent = !ok ? 'сначала собери космический корабль' : id === was ? 'вы здесь' : seen.length ? `сцен открыто ${got}/${seen.length}` : 'пуфик и лампа'; b.append(c, n, s); b.addEventListener('click', () => { mapDlg.close(); goPlace(id); }); return b;
+    const seen = Object.keys(REFS).filter(k => REFS[k].cat === 'walk' && REFS[k].at === id), got = seen.filter(k => has('ref:' + k)).length; b.type = 'button'; b.disabled = !ok || id === was; b.className = ok ? id === was ? 'here' : '' : 'shut'; n.textContent = p.name; s.textContent = id === 'yard' && ripeN() ? 'урожай созрел!' : !ok ? 'сначала собери космический корабль' : id === was ? 'вы здесь' : seen.length ? `сцен открыто ${got}/${seen.length}` : 'пуфик и лампа'; b.append(c, n, s); b.addEventListener('click', () => { mapDlg.close(); goPlace(id); }); return b;
   })); bgKey = '';
 }
 whereBtn.addEventListener('click', () => { wakeAudio(); if (gameOn) return; fillMap(); mapDlg.showModal(); document.getElementById('mapClose').focus(); });

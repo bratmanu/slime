@@ -74,7 +74,7 @@ const REFS = {}, CATS = { anime: 'Аниме', film: 'Кино', game: 'Игры
 const ref = (cat, id, name, src, ach, f, o = {}) => { REFS[id] = { cat, name, src, ach, f, ...o }; };
 function* refRun(id) {
   const r = REFS[id]; actName = r.name; refNow = id; if ((yield* r.f()) === false) return; const fresh = !mem.tricks.has('ref:' + id);
-  mem.tricks.add('ref:' + id); feel({ bore: -.35, joy: .06 }); care(fresh ? 4 : 1); checkHats(); refreshBar();
+  mem.tricks.add('ref:' + id); dayDid('scene'); feel({ bore: -.35, joy: .06 }); care(fresh ? 4 : 1); checkHats(); refreshBar();
 }
 function playRef(id) { if (ptr.held || ptr.item) return; if (held) letGo(false); face.dizzy = 0; setAct(refRun(id), REFS[id].name, 'ref'); }
 let lastRefs = [], refNow = '';

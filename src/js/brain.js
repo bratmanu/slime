@@ -11,9 +11,10 @@ const ago = t => time - t;
 try {
   const s = JSON.parse(localStorage.getItem('slime') || '{}');
   if (typeof s.trust === 'number') mood.trust = clamp(s.trust, .15, 1);
-  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.place = s.place; (s.tricks || []).forEach(k => mem.tricks.add(k)); mem.xp = s.xp ?? mem.tricks.size * 2;
+  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.eco = ecoFrom(s.eco); mem.place = s.place; (s.tricks || []).forEach(k => { mem.tricks.add(k === 'chessbox:играет сам с собой и жульничает' ? 'chessbox:двигает фигуры, пока ты не смотришь' : k); }); mem.xp = s.xp ?? mem.tricks.size * 2;
 } catch { /* память недоступна, знакомимся заново */ }
-function remember() { try { localStorage.setItem('slime', JSON.stringify({ trust: mood.trust, met: mem.met + 1, xp: mem.xp, tricks: [...mem.tricks], best: mem.best, place: room.place, clone: (c => c ? { name: c.name, char: c.char, pal: c.pal, love: c.love, own: c.own } : null)(clones.find(c => !c.tmp)) })); } catch { /* не страшно */ } }
+if (!mem.eco) mem.eco = ecoFrom();
+function remember() { try { localStorage.setItem('slime', JSON.stringify({ trust: mood.trust, met: mem.met + 1, xp: mem.xp, tricks: [...mem.tricks], best: mem.best, eco: mem.eco, place: room.place, clone: (c => c ? { name: c.name, char: c.char, pal: c.pal, love: c.love, own: c.own } : null)(clones.find(c => !c.tmp)) })); } catch { /* не страшно */ } }
 
 /* ── Речь ── */
 const SAY = {
@@ -23,7 +24,7 @@ const SAY = {
   trust: ['ты мне нравишься', 'с тобой спокойно', 'можно я тут посижу? рядом', 'погладь ещё', 'если что, я на твоей стороне', 'твой курсор самый красивый', 'я бы дал тебе ключ от комнаты, но тут нет двери', 'мы команда?'],
   anger: ['не подходи', 'я киплю', 'р-р-р', 'сейчас как прыгну', 'я всё запомнил', 'нормально обращайся', 'я не игрушка. ну, почти', 'ты в чёрном списке. он короткий: ты', 'хмф'],
   fear: ['не надо меня кидать', 'я маленький и мягкий', 'стрелка опять здесь...', 'меня тут нет', 'пожалуйста, медленнее', 'я спрячусь за пуфиком', 'у меня дрожит всё. потому что я весь желе'],
-  bore: ['скучно', 'дай что-нибудь, а?', 'я посчитал узоры на обоях. дважды', 'кинь мячик', 'может, гитару?', 'что там у тебя в меню снизу?', 'я так засохну', 'эй. эй. эй.', 'сделаем глупость?', 'щёлкни дважды в воздухе, я прокачусь на курсоре', 'дай две вещи сразу, я что-нибудь соберу', 'в мастерской пусто. непорядок', 'сыграем в шахматы?', 'в достижениях есть подсказки. я туда не смотрел. честно', 'собери клонирователь. мне нужен партнёр по шахматам', 'кто съел Первое Печенье? надо расследовать'],
+  bore: ['скучно', 'дай что-нибудь, а?', 'я посчитал узоры на обоях. дважды', 'кинь мячик', 'может, гитару?', 'что там у тебя в меню снизу?', 'я так засохну', 'эй. эй. эй.', 'сделаем глупость?', 'щёлкни дважды в воздухе, я прокачусь на курсоре', 'дай две вещи сразу, я что-нибудь соберу', 'на бульки можно купить мне аквариум', 'давай устроим турнир', 'в мастерской пусто. непорядок', 'сыграем в шахматы?', 'в достижениях есть подсказки. я туда не смотрел. честно', 'собери клонирователь. мне нужен партнёр по шахматам', 'кто съел Первое Печенье? надо расследовать'],
   hunger: ['хочу печенье', 'во мне пусто. буквально видно', 'я бы съел лампу', 'печенька? одна? пять?', 'мой живот это весь я, и он урчит', 'еда приходит снизу, из меню'],
   tired: ['глаза слипаются', 'ещё пять минуточек', 'я растекаюсь', 'пуфик зовёт'],
   think: ['а если я капля чего-то большого?', 'куда уходит мышка, когда её нет?', 'интересно, я жидкость или личность', 'почему пол всегда снизу', 'кто нарисовал мне рот?', 'за окном тоже кто-то живёт?', 'я сплю или страница закрыта?', 'круг это квадрат, который всё простил', 'а у тебя глаза тоже плавают?'],
@@ -121,7 +122,7 @@ function playItem() {
   doTrick(it, a);
 }
 function doTrick(it, a) {
-  plays++; const fresh = !mem.tricks.has(a.key); mem.tricks.add(a.key); refreshBar();
+  plays++; dayDid('act'); const fresh = !mem.tricks.has(a.key); mem.tricks.add(a.key); refreshBar();
   setAct(a.f(it), a.n, 'item'); feel({ bore: -.15, energy: -.02 }); care(fresh ? 3 : 1); checkHats();
 }
 
@@ -163,6 +164,13 @@ const IDLE = [
   ['залезает на пуфик', () => .5 + (1 - mood.energy), function* () { yield* ontoPouf(); ctl.squash = .1; yield* wait(1); if (mood.energy < .45) yield* sleep(); else { chatter(); yield* wait(2.5); } }],
   ['засыпает', () => mood.energy < .3 ? 5 : ptr.seen && ago(ptr.movedAt) < 25 ? 0 : .8, function* () { if (Math.random() < .7) yield* ontoPouf(); yield* sleep(); }],
   ['смотрит в окно', () => room.place === 'room' ? .5 : 0, function* () { const w = room.win; yield* goTo(w.x + 22, 12, 6); lookAt({ x: w.x + 22, y: w.y + 15 }); yield* wait(1.2); if (Math.random() < .6) line(partOfDay() === 'night' ? 'night' : Math.random() < .5 ? 'think' : 'day'); yield* wait(2); }],
+  ['любуется обновкой', () => !hereSet().length ? 0 : lookNew && isHere(lookNew) ? 6 : .5, admire],
+  ['болтает с соседом', () => palHere() ? .9 : 0, palChat],
+  ['играет с клоном', () => matchT < 0 && real() ? 1 : 0, () => matchRun(), 'ref'],
+  ['ухаживает за грядкой', () => room.place === 'yard' && beds().some(Boolean) ? beds().some(p => p && thirsty(p)) ? 1.8 : .7 : 0, tendBeds],
+  ['играет с питомцем', () => petHere() ? .9 : 0, petPlay],
+  ['выгуливает питомца', () => petHere() ? .45 * mood.energy : 0, petWalk],
+  ['радуется празднику', () => holiday() ? has('feat:holi:' + holiday()) ? .35 : 2 : 0, holidayLife],
   ['зовёт гулять', () => walkT < 0 && cursorNear() ? .8 + mood.bore * 2 : 0, () => offerWalk(), 'item'],
   ['гоняется за бабочкой', () => room.place === 'yard' ? 1 : 0, function* () { const b = { x: clamp(body.cx + away() * 50, 20, W - 20), y: body.cy - 18 }; prop({ draw: () => { const w = Math.sin(time * 18) > 0 ? 3 : 1; rect('#ffd24a', b.x - w, b.y - 2, w, 3); rect('#ffd24a', b.x + 1, b.y - 2, w, 3); rect('#3a1c33', b.x, b.y - 2, 1, 4); } }); lookAt(b); ctl.eyes = 'wide'; for (let i = 0; i < 5; i++) { const X = clamp(b.x + rand(-60, 60), 16, W - 16), Y = body.cy - rand(14, 44), x0 = b.x, y0 = b.y; yield* hop(clamp(b.x - body.cx, -34, 34), 18); yield* during(.4, u => { b.x = x0 + (X - x0) * u; b.y = y0 + (Y - y0) * u; }); } yield* during(1, u => { b.x += (body.cx - b.x) * dT * 5; b.y += (body.top - 3 - b.y) * dT * 5; }); ctl.eyes = 'happy'; yield* tell('я цветок', 1.6); feel({ joy: .06, bore: -.1 }); }],
   ['смотрит на город', () => room.place === 'roof' ? 1 : 0, function* () { yield* goTo(W * .4, 12, 6); lookAt({ x: W * .75, y: FLOOR - 50 }); yield* wait(1); yield* tell(pick(['вон то окно моргнуло', 'кто-то там тоже не спит', 'я махнул. вдруг увидят', 'сколько ламп! и все не мои']), 1.8); yield* wait(1); feel({ bore: -.1 }); }],
@@ -218,7 +226,7 @@ function onPoke() {
 }
 function onPet(d) {
   pet += d; if (pet < 70 || ptr.held) return; pet = 0; mem.pet = time; if (mood.anger > .5) sig('mercy');
-  feat('pet'); feel({ joy: .09, trust: .05, anger: -.14, fear: -.12, bore: -.06 }); if (ago(mem.petXp) > 4) { mem.petXp = time; care(1); }
+  feat('pet'); feel({ joy: .09, trust: .05, anger: -.14, fear: -.12, bore: -.06 }); if (ago(mem.petXp) > 4) { mem.petXp = time; care(1); dayDid('pet'); }
   if (!['item', 'pet', 'cursor', 'ref'].includes(actKind)) setAct(petted(), 'тает от удовольствия', 'pet'); else emote('heart');
 }
 function onRob() { mem.robbed = time; if (held && held.id === 'cookie') sig('robcookie'); held = null; setAct(null); feel({ anger: .1, joy: -.05, trust: -.02 }); line('rob'); emote('anger'); idleT = 1; }
@@ -257,7 +265,7 @@ function think(dt) {
   if (held && !ptr.held) for (const it of items) if ((it.state === 'loose' && it.thrown > 0 || it.state === 'drag' && ago(it.born || 0) > .15 && (comboOf(held.id, it.id) || held.id === 'cloner' || it.id === 'cloner')) && Math.hypot(it.x - body.cx, it.y - body.cy) < BODYR() + it.r) { it.thrown = 0; if (ptr.item === it) ptr.item = null; give(it); break; }
 
   if ((talkT -= dt) < 0) { talkT = rand(9, 17) * [1, 2.4, 1, .4][opts.talk]; if (!ptr.held && bubble.t <= 0 && actKind === 'idle' && ctl.eyes !== 'closed') chatter(); }
-  carry(dt); stepClones(dt); stepTriggers(dt); stepGames(dt); stepPlace(dt); stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
+  carry(dt); stepClones(dt); stepTriggers(dt); stepGames(dt); stepPlace(dt); stepPals(dt); stepPet(dt); stepGarden(); stepAlbum(); stepShop(); matchT -= dt; stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
 }
 function carry(dt) {
   if (ctl.off) {   // вторая рука

@@ -20,6 +20,7 @@ radios('fColor', 'color', Object.entries(COLORS).map(([k, n]) => [k, n, PALS[k]]
 radios('fVoice', 'voice', [['off', 'нет'], ...Object.entries(VOICES).map(([k, v]) => [k, v.name])]);
 radios('fTalk', 'talk', TALK.map((n, i) => [i, n]));
 
+function fillSkins() { const box = $('fColor'); box.querySelectorAll('.skin').forEach(l => l.remove()); const n = box.children.length; radios('fColor', 'color', Object.entries(SKINS).filter(([k]) => mem.eco.own.includes('k_' + k)).map(([k, name]) => [k, name.toLowerCase(), PALS[k]])); [...box.children].slice(n).forEach(l => l.classList.add('skin')); }
 function applyOpts() {
   const n = opts.name; $('name').textContent = n || 'дать имя'; $('name').setAttribute('aria-label', n ? `${n}, изменить имя` : 'Дать слайму имя'); document.title = n || 'Слайм'; $('dlgTitle').textContent = n || 'Слайм без имени';
   $('volOut').textContent = opts.volume ? opts.volume * 10 + '%' : 'тихо'; $('musOut').textContent = opts.music ? opts.music * 10 + '%' : 'выключена'; $('jellyOut').textContent = JELLY[opts.jelly];
@@ -27,7 +28,7 @@ function applyOpts() {
   if ($('mood').hidden === opts.meters) { $('mood').hidden = !opts.meters; if (W) resize(); }
 }
 function fillForm() {
-  fillHats(); fillCraft(); refreshGrowth();
+  fillHats(); fillCraft(); refreshGrowth(); fillSkins();
   nameIn.value = opts.name; $('fVol').value = opts.volume; $('fMus').value = opts.music; $('songName').textContent = songLabel(); dlg.querySelectorAll('input[name=voice]').forEach(i => { i.checked = i.value === opts.voice; }); $('fJelly').value = opts.jelly; $('fMeters').checked = opts.meters;
   dlg.querySelectorAll('input[name=color]').forEach(i => { i.checked = i.value === opts.color; });
   dlg.querySelectorAll('input[name=talk]').forEach(i => { i.checked = +i.value === opts.talk; });
@@ -97,7 +98,7 @@ let armed = 0; const resetBtn = $('fReset');
 function disarm() { clearTimeout(armed); armed = 0; resetBtn.textContent = 'Стереть память'; resetBtn.classList.remove('armed'); }
 resetBtn.addEventListener('click', () => {
   if (!armed) { resetBtn.textContent = 'Точно стереть?'; resetBtn.classList.add('armed'); armed = setTimeout(disarm, 4000); return; }
-  disarm(); mem.tricks.clear(); mem.best = {}; if (room.place !== 'room') switchPlace('room'); mem.tricks.clear(); [...clones].forEach(c => mergeClone(c, true)); mem.xp = 0; newHats.clear(); putHat(''); fillHats(); fillCraft(); refreshGrowth(); mem.met = -1; Object.assign(mood, { joy: .6, trust: .45, anger: 0, fear: .1, bore: .3, hunger: .3, energy: .9 });
+  disarm(); mem.tricks.clear(); mem.best = {}; mem.eco = ecoFrom(); album = []; shotWant = null; saveAlbum(); palRest = {}; bgKey = ''; if (room.place !== 'room') switchPlace('room'); mem.tricks.clear(); [...clones].forEach(c => mergeClone(c, true)); mem.xp = 0; if (SKINS[opts.color]) { opts.color = 'orange'; saveOpts(); } newHats.clear(); putHat(''); fillSkins(); fillHats(); fillCraft(); refreshGrowth(); mem.met = -1; Object.assign(mood, { joy: .6, trust: .45, anger: 0, fear: .1, bore: .3, hunger: .3, energy: .9 });
   remember(); mem.met = 0; mem.shaken = mem.pet = -99; refreshBar(); freshAch.clear(); checkAch(true); speak('мы знакомы?');
 });
 

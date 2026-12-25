@@ -7,6 +7,7 @@ const itemCount = id => ITEMS[id].acts.filter(a => mem.tricks.has(a.key)).length
 const byTricks = n => () => ['действия', trickCount(), n];
 const byCombos = n => () => ['сочетания', comboCount(), n];
 const byItem = (id, n) => () => [ITEMS[id].short || ITEMS[id].name, itemCount(id), n];   // пороги прежние, чтобы уже выданные шапки не пропали
+const bought = id => () => ['лавка', mem.eco.own.includes('h2_' + id) ? 1 : 0, 1];
 const byCrafts = n => () => ['крафт', craftCount(), n];
 
 // sink: на сколько пикселей шапка надета вглубь головы
@@ -34,6 +35,13 @@ const HATS = {
   beard:      { name: 'борода мастера', spr: 'beard',    neck: true, need: byCrafts(40) },
   champ:      { name: 'чемпионская', spr: 'hatPork',    sink: 4, need: () => ['медали', medalCount(), 12] },
   farmer:     { name: 'арбузная',  spr: 'melonHat',     sink: 5, need: () => ['прогулки', Object.keys(REFS).filter(k => REFS[k].cat === 'walk' && has('ref:' + k)).length, 8] },
+  ears:       { name: 'ушки',       spr: 'hatEars',      sink: 5, need: bought('ears') },
+  egg:        { name: 'яичница',    spr: 'hatEgg',       sink: 4, need: bought('egg') },
+  donut:      { name: 'пончик',     spr: 'hatDonut',     sink: 5, need: bought('donut') },
+  duckhat:    { name: 'уточка',     spr: 'duck',         sink: 4, need: bought('duckhat') },
+  shroom:     { name: 'мухомор',    spr: 'hatShroom',    sink: 6, need: bought('shroom') },
+  viking:     { name: 'викинг',     spr: 'hatViking',    sink: 6, need: bought('viking') },
+  drop:       { name: 'золотой бульк', spr: 'hatDrop',   sink: 3, need: bought('drop') },
   halo:       { name: 'нимб',       spr: 'hatHalo',      sink: -4, need: byTricks(175) },
 };
 const hasHat = id => { const [, n, max] = HATS[id].need(); return n >= max; };

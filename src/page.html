@@ -13,26 +13,55 @@
 <div id="say"></div>
 <div id="toast" role="status" hidden></div>
 <div id="cap" role="status" hidden></div><div id="tags" aria-hidden="true"></div>
-<div id="corner"><button id="where" type="button">Комната</button><button id="gear" type="button">Настройки</button><button id="mute" type="button" aria-pressed="false">Звук вкл</button><button id="scenes" type="button">Достижения</button></div>
+<div id="corner"><button id="bulkBtn" type="button"><span id="bulkN">0</span></button><button id="where" type="button">Комната</button><button id="gear" type="button">Настройки</button><button id="mute" type="button" aria-pressed="false">Звук вкл</button><button id="scenes" type="button">Достижения</button></div>
 <dialog id="show" class="win" aria-labelledby="showTitle">
   <header><h2 id="showTitle">Достижения</h2><button id="showClose" class="x" type="button" aria-label="Закрыть">×</button></header>
   <div class="rows">
-    <section class="pane" id="paneAch"><p class="lab">Открыто <span id="achOut"></span></p><div class="meter"><b id="achBar"></b></div><select id="achGroup" aria-label="Раздел достижений"></select><ul id="achList" class="list" tabindex="0" aria-label="Достижения"></ul></section>
+    <section class="pane" id="paneAch"><p class="lab">Открыто <span id="achOut"></span></p><div class="meter"><b id="achBar"></b></div><select id="achGroup" aria-label="Раздел достижений"></select><button id="albGo" class="go" type="button">Фотоальбом</button><ul id="achList" class="list" tabindex="0" aria-label="Достижения"></ul></section>
+  </div>
+</dialog>
+<dialog id="shop" class="win" aria-labelledby="shopTitle">
+  <header><h2 id="shopTitle">Лавка</h2><b id="bulkOut"></b><button id="shopClose" class="x" type="button" aria-label="Закрыть">×</button></header>
+  <div class="rows">
+    <div class="seg tabs three" role="tablist" aria-label="Разделы"><button type="button" role="tab" id="shopBuy" aria-controls="shopPaneBuy">Лавка</button><button type="button" role="tab" id="shopDay" aria-controls="shopPaneDay">Задания</button><button type="button" role="tab" id="shopCup" aria-controls="shopPaneCup">Турнир</button></div>
+    <section class="pane" role="tabpanel" id="shopPaneBuy" aria-labelledby="shopBuy"><select id="shopSlot" aria-label="Что обставляем"></select><div id="shopList" class="cards"></div></section>
+    <section class="pane" role="tabpanel" id="shopPaneDay" aria-labelledby="shopDay" hidden>
+      <div><p class="lab">На сегодня</p><ul id="dayList"></ul><p class="hint" id="dayAll"></p></div>
+      <div><p class="lab">Грядка</p><button id="bedGo" class="go" type="button">Открыть грядку</button><p class="hint" id="bedHint"></p></div>
+      <div><p class="lab" id="dayRow"></p><p class="hint">Заходи каждый день: за возвращение дают от 10 до 40 бульков, чем больше дней подряд, тем больше.</p></div>
+    </section>
+    <section class="pane" role="tabpanel" id="shopPaneCup" aria-labelledby="shopCup" hidden>
+      <div><p class="lab" id="cupWins"></p><button id="cupGo" class="go" type="button">Начать турнир</button><p class="hint" id="cupWho"></p><p class="hint">Призы: 60, 30, 15 или 5 бульков.</p></div>
+      <div><button id="matchGo" class="go" type="button">Мяч с клоном</button><button id="cloneChess" class="go" type="button">Шахматы с клоном</button><p class="hint" id="matchHint"></p></div>
+      <div><p class="lab">Соседи</p><ul id="palList"></ul><p class="hint">Нажми на соседа, он загадает вещь. Поднеси её ему: до 20 бульков.</p></div>
+      <p class="hint">Ещё бульки дают за достижения, по 10, и за мини-игры: до 10 за партию и 10, 15, 25 за новые медали. За партию в шахматы: 10 за победу, 4 за ничью, 2 за проигрыш.</p>
+    </section>
+  </div>
+</dialog>
+<dialog id="garden" class="win" aria-labelledby="bedTitle">
+  <header><h2 id="bedTitle">Грядка</h2><b id="bedOut"></b><button id="bedClose" class="x" type="button" aria-label="Закрыть">×</button></header>
+  <div class="rows"><ul id="bedList"></ul><p class="hint">Растёт по настоящим часам, даже когда игра закрыта. Полить можно три раза, каждый полив ускоряет рост.</p><div><p class="lab">Семена</p><div id="seedList" class="cards"></div></div></div>
+</dialog>
+<dialog id="album" class="win" aria-labelledby="albTitle">
+  <header><h2 id="albTitle">Фотоальбом</h2><b id="albOut"></b><button id="albClose" class="x" type="button" aria-label="Закрыть">×</button></header>
+  <div class="rows">
+    <div id="albGrid"><button id="albSnap" class="go" type="button">Сделать снимок</button><p class="hint" id="albEmpty">Пока пусто. Снимки появляются сами, когда ты открываешь достижения.</p><div id="albList" class="cards"></div></div>
+    <div id="albBig" hidden><img id="albImg" alt=""><p class="lab" id="albName"></p><p class="hint" id="albDate"></p><div class="cbtn"><button id="albPrev" type="button">Назад</button><button id="albNext" type="button">Вперёд</button><a id="albSave">Скачать</a><button id="albDel" type="button">Удалить</button><button id="albBack" type="button">Все снимки</button></div></div>
   </div>
 </dialog>
 <dialog id="map" class="win" aria-labelledby="mapTitle">
   <header><h2 id="mapTitle">Куда пойдём</h2><button id="mapClose" class="x" type="button" aria-label="Закрыть">×</button></header>
-  <div class="rows"><div id="mapList"></div></div>
+  <div class="rows"><div id="mapList" class="cards"></div></div>
 </dialog>
 <dialog id="chess" class="win" aria-labelledby="chessTitle">
-  <header><h2 id="chessTitle">Шахматы</h2><button id="chessClose" class="x" type="button" aria-label="Закрыть">×</button></header>
+  <header><h2 id="chessTitle">Ты против слайма</h2><button id="chessClose" class="x" type="button" aria-label="Закрыть">×</button></header>
   <div class="rows">
     <div class="versus"><canvas id="foePic" width="58" height="50" aria-hidden="true"></canvas><div><b id="foeName"></b> <small id="foeTag"></small><p id="foeSay" role="status"></p></div></div>
     <div class="table"><div id="eval" aria-hidden="true"><b id="evalBar"></b></div><div id="board" role="group" aria-label="Шахматная доска"></div></div>
     <div id="promo" role="group" aria-label="Во что превратить пешку" hidden></div>
     <div class="versus"><canvas id="mePic" width="58" height="50" aria-hidden="true"></canvas><div><b id="turn" role="status"></b><p id="moves" tabindex="0" aria-label="Запись ходов"></p></div></div>
-    <div class="cbtn"><button id="newG" type="button">Заново</button><button id="back" type="button">Ход назад</button><button id="side" type="button">Я за белых</button></div>
-    <div id="foes" class="seg foes" role="radiogroup" aria-label="Соперник"></div>
+    <div class="cbtn"><button id="newG" type="button">Заново</button><button id="back" type="button">Ход назад</button><button id="side" type="button">Я за белых</button><button id="puz" type="button">Задача дня</button></div>
+    <div><p class="lab" id="foesLab">Кого изображает слайм</p><div id="foes" class="seg foes" role="radiogroup" aria-labelledby="foesLab"></div></div>
   </div>
 </dialog>
 <dialog id="settings" class="win" aria-labelledby="dlgTitle">
@@ -69,7 +98,7 @@
       <section class="pane" role="tabpanel" id="paneGame" aria-labelledby="tabGame">
         <fieldset><legend>Разговорчивость</legend><div id="fTalk" class="seg"></div></fieldset>
         <label class="check"><input id="fMeters" type="checkbox"><span>Показывать шкалы</span></label>
-        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды и достижения. Имя и настройки останутся.</p></div>
+        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды, бульки, обстановку, дружбу с соседями, грядку, фотоальбом и достижения. Имя и настройки останутся.</p></div>
       </section>
     </div>
   </form>
@@ -112,6 +141,14 @@
 <script src="js/campaign.js"></script>
 <script src="js/games.js"></script>
 <script src="js/places.js"></script>
+<script src="js/shop.js"></script>
+<script src="js/outside.js"></script>
+<script src="js/daily.js"></script>
+<script src="js/pets.js"></script>
+<script src="js/holidays.js"></script>
+<script src="js/garden.js"></script>
+<script src="js/album.js"></script>
+<script src="js/pals.js"></script>
 <script src="js/brain.js"></script>
 <script src="js/hats.js"></script>
 <script src="js/settings.js"></script>
