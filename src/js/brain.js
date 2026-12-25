@@ -11,7 +11,8 @@ const ago = t => time - t;
 try {
   const s = JSON.parse(localStorage.getItem('slime') || '{}');
   if (typeof s.trust === 'number') mood.trust = clamp(s.trust, .15, 1);
-  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.eco = ecoFrom(s.eco); mem.place = s.place; (s.tricks || []).forEach(k => { mem.tricks.add(k === 'chessbox:играет сам с собой и жульничает' ? 'chessbox:двигает фигуры, пока ты не смотришь' : k); }); mem.xp = s.xp ?? mem.tricks.size * 2;
+  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.eco = ecoFrom(s.eco); mem.place = s.place; if (!(s.eco && s.eco.kit)) mem.eco.kit = Object.keys(PAID).filter(id => (s.tricks || []).some(k => k.startsWith(id + ':')));   // чем уже играли, то остаётся
+  (s.tricks || []).forEach(k => { mem.tricks.add(k === 'chessbox:играет сам с собой и жульничает' ? 'chessbox:двигает фигуры, пока ты не смотришь' : k); }); mem.xp = s.xp ?? mem.tricks.size * 2;
 } catch { /* память недоступна, знакомимся заново */ }
 if (!mem.eco) mem.eco = ecoFrom();
 function remember() { try { localStorage.setItem('slime', JSON.stringify({ trust: mood.trust, met: mem.met + 1, xp: mem.xp, tricks: [...mem.tricks], best: mem.best, eco: mem.eco, place: room.place, clone: (c => c ? { name: c.name, char: c.char, pal: c.pal, love: c.love, own: c.own } : null)(clones.find(c => !c.tmp)) })); } catch { /* не страшно */ } }
@@ -109,7 +110,7 @@ function letGo(say = true) {
 }
 let bagOf = '';
 function playItem() {
-  const it = held, all = ITEMS[it.id].acts;
+  const it = held, all = ITEMS[it.id].acts.filter(q => room.place === 'room' && !deskFree() || !/room\.lampX/.test(q.f)); bag = bag.filter(q => all.includes(q));   // лампа есть только в комнате
   let a;
   if (bagOf !== it.id) { bagOf = it.id; bag = []; plays = 0; }
   if (plays && cursorNear() && mood.trust > .4 && mood.anger < .5 && Math.random() < .13) { plays++; setAct(rideCursor(), 'катается на курсоре', 'item'); return; }
@@ -154,11 +155,11 @@ const IDLE = [
   ['пытается съесть курсор', () => cursorNear() ? .3 + mood.hunger : 0, () => eatCursor(), 'cursor'],
   ['дразнит курсор', () => cursorNear() ? .7 * mood.joy * (1 - mood.fear) : 0, () => teaseCursor(), 'cursor'],
   ['крутится вокруг курсора', () => cursorNear() ? .5 * mood.joy * mood.energy : 0, () => spinCursor(), 'cursor'],
-  ['достаёт реквизит', () => 1.3 + mood.bore * 3, () => stageProps(), 'item'],
+  ['достаёт реквизит', () => ago(propAt) > 45 ? 1.3 + mood.bore * 1.8 : 0, () => stageProps(), 'item'],
   ['вспоминает сцену', () => withClone(() => 1), function* () { yield* refRun(nextRef()); }, 'ref'],
   ['предлагает партию', () => cursorNear() && !(offerT > time) ? .25 + mood.bore * .7 : 0, () => offerChess(), 'item'],
   ...PAIRLIFE,
-  ['что-то мастерит сам', () => craftWait < 0 && items.length < 5 ? .6 + mood.bore * 1.5 : 0, () => selfCraft(), 'item'],
+  ['что-то мастерит сам', () => craftWait < 0 && items.length < 5 ? .35 + mood.bore * .9 : 0, () => selfCraft(), 'item'],
   ['гуляет', () => .9 * mood.energy, function* () { yield* goTo(rand(20, W - 20), 10, 5); }],
   ['катится колобком', () => .7 * mood.joy * mood.energy, function* () { const d = body.cx < W / 2 ? 1 : -1; dir = d; ctl.eyes = 'happy'; ctl.roll = d; yield* during(2, () => { if (body.cx > W - 20 || body.cx < 20) ctl.roll = 0; }); ctl.roll = 0; yield* wait(.6); feel({ joy: .04, bore: -.1 }); }],
   ['залезает на пуфик', () => .5 + (1 - mood.energy), function* () { yield* ontoPouf(); ctl.squash = .1; yield* wait(1); if (mood.energy < .45) yield* sleep(); else { chatter(); yield* wait(2.5); } }],
@@ -168,6 +169,7 @@ const IDLE = [
   ['болтает с соседом', () => palHere() ? .9 : 0, palChat],
   ['играет с клоном', () => matchT < 0 && real() ? 1 : 0, () => matchRun(), 'ref'],
   ['ухаживает за грядкой', () => room.place === 'yard' && beds().some(Boolean) ? beds().some(p => p && thirsty(p)) ? 1.8 : .7 : 0, tendBeds],
+  ['показывает трюк', () => mem.eco.tricks.length ? .8 * mood.joy : 0, () => TRICKS[pick(mem.eco.tricks)].run()],
   ['играет с питомцем', () => petHere() ? .9 : 0, petPlay],
   ['выгуливает питомца', () => petHere() ? .45 * mood.energy : 0, petWalk],
   ['радуется празднику', () => holiday() ? has('feat:holi:' + holiday()) ? .35 : 2 : 0, holidayLife],
@@ -175,7 +177,7 @@ const IDLE = [
   ['гоняется за бабочкой', () => room.place === 'yard' ? 1 : 0, function* () { const b = { x: clamp(body.cx + away() * 50, 20, W - 20), y: body.cy - 18 }; prop({ draw: () => { const w = Math.sin(time * 18) > 0 ? 3 : 1; rect('#ffd24a', b.x - w, b.y - 2, w, 3); rect('#ffd24a', b.x + 1, b.y - 2, w, 3); rect('#3a1c33', b.x, b.y - 2, 1, 4); } }); lookAt(b); ctl.eyes = 'wide'; for (let i = 0; i < 5; i++) { const X = clamp(b.x + rand(-60, 60), 16, W - 16), Y = body.cy - rand(14, 44), x0 = b.x, y0 = b.y; yield* hop(clamp(b.x - body.cx, -34, 34), 18); yield* during(.4, u => { b.x = x0 + (X - x0) * u; b.y = y0 + (Y - y0) * u; }); } yield* during(1, u => { b.x += (body.cx - b.x) * dT * 5; b.y += (body.top - 3 - b.y) * dT * 5; }); ctl.eyes = 'happy'; yield* tell('я цветок', 1.6); feel({ joy: .06, bore: -.1 }); }],
   ['смотрит на город', () => room.place === 'roof' ? 1 : 0, function* () { yield* goTo(W * .4, 12, 6); lookAt({ x: W * .75, y: FLOOR - 50 }); yield* wait(1); yield* tell(pick(['вон то окно моргнуло', 'кто-то там тоже не спит', 'я махнул. вдруг увидят', 'сколько ламп! и все не мои']), 1.8); yield* wait(1); feel({ bore: -.1 }); }],
   ['прыгает по Луне', () => room.place === 'space' ? 1.2 : 0, function* () { ctl.eyes = 'happy'; for (let i = 0; i < 3; i++) yield* hop(away() * rand(20, 50), rand(34, 70)); yield* tell(pick(['маленький шлёп для слайма', 'я почти не падаю', 'тут даже скука лёгкая']), 1.7); feel({ joy: .06, bore: -.12 }); }],
-  ['щёлкает лампой', () => room.place !== 'room' ? .12 : room.lamp ? .22 : 1, function* () { yield* goTo(room.lampX - 22, 9, 8); lookAt({ x: room.lampX, y: FLOOR - 54 }); yield* wait(.3); yield* hop(6, 32); room.lamp = !room.lamp; sfx(1300, .04, 'square', .08); line('lamp'); yield* wait(.6); }],
+  ['щёлкает лампой', () => room.place !== 'room' ? 0 : room.lamp ? .22 : 1, function* () { yield* goTo(room.lampX - 22, 9, 8); lookAt({ x: room.lampX, y: FLOOR - 54 }); yield* wait(.3); yield* hop(6, 32); room.lamp = !room.lamp; sfx(1300, .04, 'square', .08); line('lamp'); yield* wait(.6); }],
   ['делает зарядку', () => .4 * mood.energy + mood.bore * .4, function* () { for (const f of ['tall', 'flat', 'cube', 'star'].sort(() => Math.random() - .5).slice(0, 3)) { ctl.form = f; sfx(rand(300, 500), .1, 'triangle', .08); yield* wait(.8); } ctl.form = 'ball'; yield* hop(0, 20); feel({ bore: -.1 }); }],
   ['корчит рожи', () => mood.bore * mood.trust, function* () { lookAt(null); for (let i = 0; i < 4; i++) { ctl.mouth = pick(['tongue', 'zig', 'big', 'smirk']); ctl.eyes = pick(['wide', 'happy', 'sleepy', 'angry']); face.shake = .25; babble(); yield* wait(.7); } }],
   ['размышляет', () => .6, function* () { lookAt({ x: body.cx + 20, y: body.cy - 50 }); ctl.mouth = 'flat'; yield* wait(.7); chatter(); yield* wait(3); }],
@@ -257,7 +259,7 @@ function think(dt) {
     if (held && mood.anger > .7) { const it = held, c = target(); faceTo(c.x); it.state = 'loose'; held = null; it.cool = 8; it.vx = Math.sign(c.x - body.cx) * 220; it.vy = -90; line('anger'); feel({ anger: -.15 }); idleT = 1; }
     else if (held && partner() && Math.random() < .55) setAct(bringPartner(partner()), 'что-то придумал', 'item');
     else if (held) playItem();
-    else { const list = IDLE.map(b => [b, Math.max(0, b[1]()) * (b[0] === mem.did ? .25 : 1)]), b = weighted(list); mem.did = b[0]; setAct(b[2](), b[0], b[3]); }
+    else { const list = IDLE.filter(b => !desk || !DESK_OFF.includes(b[0])).map(b => [b, Math.max(0, b[1]()) * (b[0] === mem.did ? .25 : 1)]), b = weighted(list); mem.did = b[0]; setAct(b[2](), b[0], b[3]); }
   }
   if (ptr.item && !held && !ptr.held && !['beg', 'ref'].includes(actKind) && actKind !== 'react' && mood.fear < .6 && mood.anger < .6) setAct(beg(ptr.item), 'тянется за вещью', 'beg');
   // подарок коснулся слайма
@@ -265,7 +267,7 @@ function think(dt) {
   if (held && !ptr.held) for (const it of items) if ((it.state === 'loose' && it.thrown > 0 || it.state === 'drag' && ago(it.born || 0) > .15 && (comboOf(held.id, it.id) || held.id === 'cloner' || it.id === 'cloner')) && Math.hypot(it.x - body.cx, it.y - body.cy) < BODYR() + it.r) { it.thrown = 0; if (ptr.item === it) ptr.item = null; give(it); break; }
 
   if ((talkT -= dt) < 0) { talkT = rand(9, 17) * [1, 2.4, 1, .4][opts.talk]; if (!ptr.held && bubble.t <= 0 && actKind === 'idle' && ctl.eyes !== 'closed') chatter(); }
-  carry(dt); stepClones(dt); stepTriggers(dt); stepGames(dt); stepPlace(dt); stepPals(dt); stepPet(dt); stepGarden(); stepAlbum(); stepShop(); matchT -= dt; stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
+  carry(dt); stepClones(dt); if (!desk) { stepTriggers(dt); stepGames(dt); } stepPlace(dt); stepPals(dt); stepPet(dt); stepGarden(); stepAlbum(); stepShop(); matchT -= dt; stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
 }
 function carry(dt) {
   if (ctl.off) {   // вторая рука
@@ -295,10 +297,10 @@ const bars = HUD.map(([k, n, c]) => {
 function showHud(dt) {
   for (const b of bars) { const v = Math.round((b[0] === 'grow' ? growth() : mood[b[0]]) * 24) / 24; if (v !== b[2]) { b[2] = v; b[1].style.transform = `scaleX(${v})`; } }
   const d = ptr.held ? face.shake > .4 ? 'взбалтывается' : 'висит в воздухе' : face.dizzy > 0 ? 'собирает лицо' : act ? actName : held ? 'придумывает, что сделать' : 'осматривается';
-  const d2 = room.place === 'room' ? d : d.replace('пуфик', PLACES[room.place].seat).replace('лампой', 'фонарём'); if (doingEl.textContent !== d2) doingEl.textContent = d2;
+  const d2 = room.place === 'room' ? d : d.replace('пуфик', PLACES[room.place].seat); if (doingEl.textContent !== d2) doingEl.textContent = d2;
   if (bubble.t > 0) {
     bubble.t -= dt; if (bubble.talk > 0) { bubble.talk -= dt; }
-    const cx = body.cx * P, x0 = clamp(cx - bubble.w / 2, 8, innerWidth - bubble.w - 8); let Y = (body.top - 6) * P - bubble.h - 8;
+    const cx = body.cx * P, x0 = clamp(cx - bubble.w / 2, 8, viewW() - bubble.w - 8); let Y = (body.top - 6) * P - bubble.h - 8;
     const under = Y < 8; if (under) Y = body.bottom * P + 16;
     sayEl.classList.toggle('under', under); sayEl.style.transform = `translate(${Math.round(x0)}px,${Math.round(Y)}px)`; sayEl.style.setProperty('--tail', clamp(cx - x0 - bubble.w / 2, -bubble.w / 2 + 12, bubble.w / 2 - 12) + 'px');
     if (bubble.t <= 0) sayEl.style.visibility = 'hidden';

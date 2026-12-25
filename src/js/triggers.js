@@ -43,7 +43,9 @@ function stepTriggers(dt) {
   rest[id] = time + (TRIG[id].now ? 20 : 500); calm = 4; rush = 0; emote('bang', 2); sfx(660, .09, 'triangle', .13, 990); setTimeout(() => sfx(990, .14, 'triangle', .12), 90); playRef(id);
 }
 /* Ему скучно: сам достаёт две вещи и ставит сцену */
+let propAt = 0;
 function* stageProps() {
+  propAt = time;
   const all = Object.keys(TRIG).filter(id => { const t = TRIG[id], r = REFS[id]; return t.pair && t.pair.every(q => !locked(q)) && !(rest[id] > time) && (!r.tap || cursorNear()) && r.cat !== 'boss'; }), fresh = all.filter(id => !mem.tricks.has('ref:' + id)), id = pick(fresh.length ? fresh : all); if (!id) return;
   feat('self2'); const p = plats[0], got = []; while (items.length > 5) { const o = items.find(q => q.state === 'loose'); if (!o) break; removeItem(o, true); }
   yield* goTo(p.x1 + 14, 10, 9); dir = -1; speak(pick(['у меня идея', 'не хватает реквизита', 'сейчас я тебе покажу...']), 1.6); ctl.arms = true;

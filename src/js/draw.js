@@ -25,11 +25,13 @@ function stepPalette(dt) {
   pal32 = r.map(c => (255 << 24 | c[2] << 16 | c[1] << 8 | c[0]) >>> 0);
 }
 
+let desk = '', pip = null;   // где он сейчас: '' в игре, free поверх экрана, mini в окошке
+const viewW = () => pip ? pip.innerWidth : innerWidth, viewH = () => pip ? pip.innerHeight : innerHeight;
 function resize() {
   const oF = FLOOR, oW = W;
-  P = Math.max(3, Math.round(Math.min(innerWidth * 1.2, innerHeight) / 170));
-  W = Math.max(60, Math.ceil(innerWidth / P)); H = Math.max(90, Math.ceil(innerHeight / P));
-  FLOOR = H - Math.ceil((document.getElementById('dock').offsetHeight + 34) / P);
+  P = desk ? 3 : Math.max(3, Math.round(Math.min(viewW() * 1.2, viewH()) / 170));
+  W = Math.max(desk ? 40 : 60, Math.ceil(viewW() / P)); H = Math.max(desk ? 40 : 90, Math.ceil(viewH() / P));
+  FLOOR = desk ? H - (desk === 'free' ? 4 : 9) : H - Math.ceil((document.getElementById('dock').offsetHeight + 34) / P);
   canvas.width = W; canvas.height = H; canvas.style.width = W * P + 'px'; canvas.style.height = H * P + 'px';
   layer = document.createElement('canvas'); layer.width = W; layer.height = H; layerCtx = layer.getContext('2d');
   img = layerCtx.createImageData(W, H); buf = new Uint32Array(img.data.buffer); mask = new Uint8Array(W * H);
@@ -78,14 +80,15 @@ function paintRoom(day) {
   }
   paintHoliday(r);
   // лампа: стойка
-  const L = room.lampX; r('#3a1c33', L - 1, FLOOR - 50, 2, 48); r('#3a1c33', L - 6, FLOOR - 3, 12, 3);
+  const L = room.lampX, home = room.place === 'room'; if (home) { r('#3a1c33', L - 1, FLOOR - 50, 2, 48); r('#3a1c33', L - 6, FLOOR - 3, 12, 3); }
   if (!room.lamp) { g.globalCompositeOperation = 'multiply'; r(day === 'day' ? '#b9bfe0' : '#5a5f9c', 0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
   else if (day !== 'day') {
     g.globalCompositeOperation = 'multiply'; r(day === 'night' ? '#c3bede' : '#ecd2cc', 0, 0, W, H); g.globalCompositeOperation = 'screen';
-    for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) { const d = Math.hypot(X - L, (Y - FLOOR + 48) * 1.1) / 95; if (d < BAYER[(Y & 3) * 4 + (X & 3)] * .9 + .1) r('#3d2c14', X, Y, 1, 1); }
+    if (home) for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) { const d = Math.hypot(X - L, (Y - FLOOR + 48) * 1.1) / 95; if (d < BAYER[(Y & 3) * 4 + (X & 3)] * .9 + .1) r('#3d2c14', X, Y, 1, 1); }
     g.globalCompositeOperation = 'source-over';
   }
-  const dl = room.place === 'room' && decoOf('lamp'), lamp = room.lamp ? dl ? dl.shade : ['#ffd24a', '#fff2a8'] : ['#8a7a9c', '#a396b4'];
+  if (!home) return;
+  const dl = decoOf('lamp'), lamp = room.lamp ? dl ? dl.shade : ['#ffd24a', '#fff2a8'] : ['#8a7a9c', '#a396b4'];
   for (let i = 0; i < 12; i++) { const hw = 5 + (i >> 1); r('#3a1c33', L - hw - 1, FLOOR - 60 + i, hw * 2 + 2, 1); if (i && i < 11) { r(lamp[0], L - hw, FLOOR - 60 + i, hw * 2, 1); r(lamp[1], L - hw + 2, FLOOR - 60 + i, 3, 1); } }
   if (dl && dl.over && room.lamp) dl.over(r, L);
 }
@@ -226,18 +229,21 @@ function shadow(cx, rx, bottom) {
   if (lvl < FLOOR) return;
   const h = clamp((FLOOR - bottom) / 110, 0, 1); rx *= 1 - h * .55;
   for (let j = 0; j < 4; j++) for (let c = Math.round(cx - rx); c < cx + rx; c++)
-    if (((c - cx) / rx) ** 2 + ((j - 1) / 3) ** 2 < 1 && BAYER[((j + FLOOR) & 3) * 4 + (c & 3)] < 1.05 - h) rect(PLACES[room.place].shade, c, FLOOR + j + 1, 1, 1);
+    if (((c - cx) / rx) ** 2 + ((j - 1) / 3) ** 2 < 1 && BAYER[((j + FLOOR) & 3) * 4 + (c & 3)] < 1.05 - h) rect(desk === 'free' ? 'rgba(28,20,32,.28)' : PLACES[room.place].shade, c, FLOOR + j + 1, 1, 1);
 }
 
 function draw() {
   measure();
   const sky = ctl.sky || partOfDay(), lamp = room.lamp; room.lamp = lamp && !ctl.dark;   // темнота на время сцены, лампа после неё как была
-  const key = holiday() + mdNow() + room.place + sky + room.lamp; if (key !== bgKey) { bgKey = key; paintRoom(sky); } room.lamp = lamp;
+  const free = desk === 'free'; if (free) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); } else {
+  const key = holiday() + mdNow() + room.place + sky + room.lamp; if (key !== bgKey) { bgKey = key; paintRoom(sky); } 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (room.shake) ctx.translate(Math.round(rand(-3, 3) * room.shake), Math.round(rand(-3, 3) * room.shake));
   ctx.drawImage(bg, 0, 0); if (PLACES[room.place].live) PLACES[room.place].live(sky); liveHoliday(); drawBeds();
+  }
+  room.lamp = lamp;
   for (const p of props) if (p.back) p.draw(p);
-  drawPals(); drawPet();
+  if (!free) drawPals(); drawPet();
   if (!ctl.hidden) shadow(body.cx, (body.right - body.left) / 2, body.bottom);
   for (const it of items) if (it.state !== 'held' && it.state !== 'gone' && !it.inside && !(ctl.off && ctl.off.it === it)) { shadow(it.x, it.r, it.y + it.r); drawItem(it); }
   drawClones();
@@ -246,5 +252,5 @@ function draw() {
   if (!ctl.hidden) { drawFace(); drawHats(); drawArms(true); } if (held && !held.inside) drawItem(held); if (ctl.off) drawItem(ctl.off.it); drawHands();
   for (const p of props) if (!p.back) p.draw(p);
   for (const p of fx) p.icon ? spr(p.icon, p.x, p.y) : rect(p.c, p.x, p.y, p.r, p.r);
-  if (room.flash > 0) { ctx.globalAlpha = Math.min(1, room.flash); rect('#ffffff', 0, 0, W, H); ctx.globalAlpha = 1; }
+  if (room.flash > 0 && !free) { ctx.globalAlpha = Math.min(1, room.flash); rect('#ffffff', 0, 0, W, H); ctx.globalAlpha = 1; }
 }

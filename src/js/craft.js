@@ -17,7 +17,8 @@ const CHAINS = [
 const CRAFT = {}, MADE = {};      // пара → что выйдет; вещь → {цепочка, этап}
 CHAINS.forEach(c => c.steps.forEach(([a, b, r], i) => { CRAFT[[a, b].sort().join('+')] = r; MADE[r] = { chain: c, i, from: [a, b] }; }));
 const CRAFTED = Object.keys(MADE);
-const locked = id => !!MADE[id] && !mem.tricks.has('craft:' + id);
+const PAID = { hourglass: 40, telescope: 40, camera: 50, hammer: 60, mask: 60, wand: 80, key: 80, mirror: 100, gold: 100, battery: 120 };   // из них выходит больше всего крафтов
+const locked = id => MADE[id] ? !mem.tricks.has('craft:' + id) : !!PAID[id] && !mem.eco.kit.includes(id);
 const craftCount = () => CRAFTED.filter(id => !locked(id)).length;
 
 /* ── Сама сборка: три способа, выбираются случайно ── */
@@ -43,16 +44,18 @@ function* craftScene(a, b, id) {
 /* Подсказка, когда нажали на закрытую вещь */
 const hinted = {};
 function hintCraft(id) {
+  if (PAID[id]) { sfx(220, .1, 'square', .08, 160); shopSlot = 'gear'; openShop('Buy'); return; }
   const [a, b] = MADE[id].from, nm = q => ITEMS[q].short || ITEMS[q].name; sfx(220, .1, 'square', .08, 160); hinted[id] = (hinted[id] || 0) + 1;
+  if (locked(a) && PAID[a] || locked(b) && PAID[b] && hinted[id] > 1) { speak(`в лавке продают нужную вещь: ${nm(locked(a) ? a : b)}`, 3); return; }
   if (locked(a)) { speak(MADE[a].i || MADE[id].i > 1 ? 'сначала собери то, что перед этим' : 'это потом. начни с первой закрытой вещи', 2.4); return; }
   speak(hinted[id] < 2 ? `тут точно нужно вот это: ${nm(a)}. и что-то ещё...` : `вспомнил! ${nm(a)} и ${nm(b)}`, 3);
 }
 /* Сам роется в хламе за пуфиком и собирает следующий этап */
-let craftWait = 40;
+let craftWait = 90;
 const nextCraft = () => CHAINS.map(c => c.steps.find(s => locked(s[2]))).filter(Boolean);
-const selfPair = () => { const n = nextCraft(); return n.length ? pick(n) : pick(CHAINS.flatMap(c => c.steps)); };
+const selfPair = () => { const can = ([a, b]) => !locked(a) && !locked(b), n = nextCraft().filter(can); return pick(n.length ? n : CHAINS.flatMap(c => c.steps).filter(can)); };
 function* selfCraft() {
-  feat('self');   craftWait = 150; const [a, b] = selfPair(), p = plats[0]; yield* goTo(p.x1 + 14, 10, 9); dir = -1; speak(pick(['где-то тут было...', 'мне нужен хлам. хороший хлам']), 1.6); ctl.arms = true; const got = [];
+  feat('self');   craftWait = 260; const [a, b] = selfPair(), p = plats[0]; yield* goTo(p.x1 + 14, 10, 9); dir = -1; speak(pick(['где-то тут было...', 'мне нужен хлам. хороший хлам']), 1.6); ctl.arms = true; const got = [];
   for (const id of [a, b]) {
     yield* during(.9, (u, t) => { hold(16 + Math.sin(t * 20) * 4, 8); ctl.free = { x: 14 + Math.cos(t * 20) * 4, y: 9 }; if (tick(t, 9)) { puff(p.x1 - 6, p.y, 2, { a: -1.2, v: 70, g: 240, c: ['#8a5bd0', '#c9d3de', '#d9975a'], r: [1, 2] }); noise(.04, .06, 900); } });
     let it = items.find(q => q.id === id && q !== held && q.state === 'loose'); if (it) { it.x = p.x1 - 8; it.y = p.y - 4; } else it = makeItem(id, p.x1 - 8, p.y - 4); it.cool = 30; it.state = 'act'; it.vx = 30; it.vy = -130; got.push(it); speak(got.length < 2 ? 'ага!' : 'и вот!', .8); sfx(600 + got.length * 200, .1, 'triangle', .1); yield* wait(.6);

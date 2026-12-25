@@ -28,10 +28,23 @@ function stepStage(dt) {
   for (const g of [...tags]) { if ((g.life -= dt) < 0) { untag(g); continue; } if (g.follow) [g.x, g.y] = g.follow(); g.y += g.vy * dt; const w = g.w || (g.w = g.el.offsetWidth); g.el.style.transform = `translate(${Math.round(clamp(g.x * P - g.el.offsetWidth / 2, 4, innerWidth - g.el.offsetWidth - 4))}px,${Math.round(g.y * P - 10)}px)`; void w; }
 }
 
+/* Кошачьи уши, усы и хвост: растут из тела и двигаются вместе с ним */
+function catTail(o, X, Y, rx, ry) { const c = PALS[o.pal], d = -(o.dir || 1), wag = Math.sin(time * (o.eyes === 'wide' ? 9 : 2.2) + X * .01) * (o.eyes === 'wide' ? 3 : 2), p = i => { const u = i / 13; return [X + d * (rx - 3 + Math.sin(u * 2.2) * 7) + d * wag * u * u, Y + ry - 3 - u * u * 13]; }; for (let i = 0; i < 14; i++) { const [a, b] = p(i); rect(c[0], a - 1, b - 1, 4, 4); } for (let i = 0; i < 14; i++) { const [a, b] = p(i); rect(i > 10 ? c[3] : c[2], a, b, 2, 2); } }
+function catEars(o, X, Y, rx, ry) {
+  const c = PALS[o.pal], perk = o.eyes === 'wide' ? 1 : o.eyes === 'closed' || o.eyes === 'sleepy' ? -2 : 0, h = 7 + perk;
+  for (const s of [-1, 1]) {
+    const tw = Math.sin(time * 1.3 + s * 2) > .94 ? Math.round(Math.sin(time * 40)) : 0, bx = X + s * Math.round(rx * .6), by = Y - Math.round(ry * .72), row = i => { const w = Math.max(1, Math.round((h - i) * .85)), m = bx + s * Math.round(i * .25) + (i > h / 2 ? tw : 0); return [m - (w >> 1), w]; };
+    for (let i = 0; i <= h; i++) { const [a, w] = row(i); rect(c[0], a - 1, by - i, w + 2, 1); } rect(c[0], row(h)[0], by - h - 1, 1, 1);
+    for (let i = -2; i < h; i++) { const [a, w] = row(Math.max(0, i)); rect(s < 0 ? c[3] : c[2], a, by - i, w, 1); if (i > 0 && w > 2) rect('#ff93b8', a + 1, by - i, w - 2, 1); }
+    for (const y of [1, 3]) rect(c[3], s < 0 ? X - rx - 3 : X + rx - 1, Y + y + Math.round(Math.sin(time * 5 + y) * .4), 5, 1);
+  }
+}
+
 /* ── Второй персонаж: такой же круглый, но проще. x, y — точка опоры ── */
 function blob(o) {
   const r = o.r || 12, sq = o.sq || 0, rx = Math.max(2, Math.round(r * (1 + sq * .6))), ry = Math.max(2, Math.round(r * (1 - sq))), X = Math.round(o.x), Y = Math.round(o.y) - ry, c = PALS[o.pal] || o.pal || PALS.green;
   if (o.alpha !== undefined) ctx.globalAlpha = o.alpha;
+  if (o.under) o.under(o, X, Y, rx, ry);
   const half = (j, a, b) => Math.floor((a + .4) * Math.sqrt(Math.max(0, 1 - (j / (b + .4)) ** 2)));
   for (let j = -ry; j <= ry; j++) { const w = half(j, rx, ry); rect(c[0], X - w, Y + j, w * 2 + 1, 1); }
   for (let j = -ry + 1; j < ry; j++) {
@@ -41,7 +54,7 @@ function blob(o) {
   }
   if (!o.noface) blobFace(o, X, Y, r, c);
   if (o.hat) { const s = SPR[o.hat]; spr(o.hat, X, o.onEyes ? Y - r * .15 : Y - ry - s.height / 2 + (o.sink ?? 5), 0, o.dir || 1); }
-  ctx.globalAlpha = 1; if (o.over) o.over(o, X, Y);
+  ctx.globalAlpha = 1; if (o.over) o.over(o, X, Y, rx, ry);
 }
 function blobFace(o, X, Y, r, c) {
   const ink = '#2b1024', big = r > 8, gap = Math.max(2, Math.round(r * .36)), eyes = o.blink > 0 ? 'closed' : o.eyes || 'open', look = o.look || (ptr.seen ? ptr : body), a = Math.atan2((look.y ?? look.cy) - Y, (look.x ?? look.cx) - X), E = Y - Math.round(r * .15);

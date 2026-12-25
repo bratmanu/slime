@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a1c33">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Слайм</title>
 <link rel="stylesheet" href="css/style.css">
 </head>
@@ -10,6 +13,7 @@
 <canvas id="c" role="img" aria-label="Комната, в которой живёт пиксельный слайм. Его можно таскать, гладить и давать ему предметы."></canvas>
 <div id="now"><div class="who"><button id="name" type="button">дать имя</button><span id="doing">осматривается</span></div><div id="mood"></div><span id="combos"></span><button id="play" type="button" hidden></button></div>
 <div id="score"><span id="scoreT" role="status"></span><button id="quit" type="button">Хватит</button></div>
+<div id="away" hidden><p>Слайм вышел в окошко</p><button id="awayBack" class="go" type="button">Вернуть домой</button></div>
 <div id="say"></div>
 <div id="toast" role="status" hidden></div>
 <div id="cap" role="status" hidden></div><div id="tags" aria-hidden="true"></div>
@@ -96,9 +100,11 @@
         <fieldset><legend>Голос</legend><div id="fVoice" class="seg five"></div><p class="hint">У клона голос свой, по характеру.</p></fieldset>
       </section>
       <section class="pane" role="tabpanel" id="paneGame" aria-labelledby="tabGame">
+        <div><p class="lab">На экран</p><button id="deskGo" class="go" type="button">Выпустить на экран</button><p class="hint" id="deskHint"></p></div>
+        <div><p class="lab">Приложение</p><button id="installGo" class="go" type="button" hidden>Установить игру</button><p class="hint" id="installHint"></p></div>
         <fieldset><legend>Разговорчивость</legend><div id="fTalk" class="seg"></div></fieldset>
         <label class="check"><input id="fMeters" type="checkbox"><span>Показывать шкалы</span></label>
-        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды, бульки, обстановку, дружбу с соседями, грядку, фотоальбом и достижения. Имя и настройки останутся.</p></div>
+        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды, бульки, покупки, трюки, обстановку, дружбу с соседями, грядку, фотоальбом и достижения. Имя и настройки останутся.</p></div>
       </section>
     </div>
   </form>
@@ -148,6 +154,7 @@
 <script src="js/holidays.js"></script>
 <script src="js/garden.js"></script>
 <script src="js/album.js"></script>
+<script src="js/goods.js"></script>
 <script src="js/pals.js"></script>
 <script src="js/brain.js"></script>
 <script src="js/hats.js"></script>
@@ -155,5 +162,6 @@
 <script src="js/chess.js"></script>
 <script src="js/ach.js"></script>
 <script src="js/main.js"></script>
+<script src="js/desk.js"></script>
 </body>
 </html>

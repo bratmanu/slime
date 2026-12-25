@@ -6,12 +6,12 @@ paint('bulk', 9, 11, 'Db 4 6 4|Yb 4 0 8 5 1 5|EB 4 6 2 3|Rw 2 5 1 3');
 paint('cup', 13, 13, 'Ry 2 0 9 6|Ry 3 6 7 2|Ry 0 1 2 1|Ry 0 2 1 3|Ry 1 5 1 1|Ry 11 1 2 1|Ry 12 2 1 3|Ry 11 5 1 1|Ry 6 8 1 2|Rn 3 10 7 2|Rw 3 1 1 4|Ro 9 1 1 6');
 const ACH_PAY = 10, MEDAL_PAY = [0, 10, 15, 25];
 function ecoFrom(s) {
-  const n = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0, e = { earn: 0, spent: 0, own: [], set: {}, pals: {}, cups: 0, day: null, fed: 0, puz: '', puzN: 0, gift: '', bed: [null, null, null], crops: 0 };
+  const n = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0, e = { earn: 0, spent: 0, own: [], set: {}, pals: {}, cups: 0, day: null, fed: 0, puz: '', puzN: 0, gift: '', bed: [null, null, null], crops: 0, kit: [], tricks: [] };
   if (!s || typeof s !== 'object') return e;
   e.earn = n(s.earn); e.spent = n(s.spent); e.cups = n(s.cups); e.own = (Array.isArray(s.own) ? s.own : []).filter(id => DECOR[id]);
   for (const k in SLOTS) if (e.own.includes((s.set || {})[k])) e.set[k] = s.set[k];
   for (const k in PALS2) { const p = (s.pals || {})[k]; if (p) e.pals[k] = { love: n(p.love), want: Number.isInteger(p.want) && PALS2[k].ask[p.want] ? p.want : null, bad: n(p.bad), i: n(p.i) }; }
-  e.fed = n(s.fed); e.crops = n(s.crops); e.bed = bedFrom(s.bed); e.puzN = n(s.puzN); for (const k of ['puz', 'gift']) if (typeof s[k] === 'string') e[k] = s[k].slice(0, 10); e.day = dayFrom(s.day); return e;
+  e.kit = (Array.isArray(s.kit) ? s.kit : []).filter(id => PAID[id]); e.tricks = (Array.isArray(s.tricks) ? s.tricks : []).filter(id => TRICKS[id]); e.fed = n(s.fed); e.crops = n(s.crops); e.bed = bedFrom(s.bed); e.puzN = n(s.puzN); for (const k of ['puz', 'gift']) if (typeof s[k] === 'string') e[k] = s[k].slice(0, 10); e.day = dayFrom(s.day); return e;
 }
 const bulks = () => Math.max(0, gotAch.size * ACH_PAY + mem.eco.earn - mem.eco.spent);
 const bulkWord = n => { const a = n % 100, b = n % 10; return a > 10 && a < 20 || b === 0 || b > 4 ? 'бульков' : b === 1 ? 'бульк' : 'булька'; };
@@ -113,8 +113,8 @@ function fillShop() {
   for (const t of ['Buy', 'Day', 'Cup']) { const on = t === shopTab; sEl('shop' + t).setAttribute('aria-selected', String(on)); sEl('shopPane' + t).hidden = !on; }
   sEl('bulkOut').textContent = `${bulks()} ${bulkWord(bulks())}`;
   if (shopTab === 'Buy') {
-    const s = sEl('shopSlot'), list = k => Object.keys(DECOR).filter(id => DECOR[id].slot === (WARE_OF[k] || k)); if (!s.options.length) for (const [name, ks] of RACKS) { const g = document.createElement('optgroup'); g.label = name; for (const k of ks) g.append(new Option('', k)); s.append(g); }
-    [...s.options].forEach(o => { o.textContent = `${SLOTS[o.value]}  ${list(o.value).filter(id => mem.eco.own.includes(id)).length}/${list(o.value).length}`; }); s.value = shopSlot; sEl('shopList').replaceChildren(...['', ...list(shopSlot)].map(id => card(shopSlot, id)));
+    const s = sEl('shopSlot'), list = k => WARES[k] ? Object.keys(WARES[k].list) : Object.keys(DECOR).filter(id => DECOR[id].slot === (WARE_OF[k] || k)); if (!s.options.length) for (const [name, ks] of RACKS) { const g = document.createElement('optgroup'); g.label = name; for (const k of ks) g.append(new Option('', k)); s.append(g); }
+    [...s.options].forEach(o => { o.textContent = WARES[o.value] ? WARES[o.value].label() : `${SLOTS[o.value]}  ${list(o.value).filter(id => mem.eco.own.includes(id)).length}/${list(o.value).length}`; }); s.value = shopSlot; sEl('shopList').replaceChildren(...WARES[shopSlot] ? list(shopSlot).map(id => wareCard(shopSlot, id)) : ['', ...list(shopSlot)].map(id => card(shopSlot, id)));
   } else if (shopTab === 'Day') fillDay(); else {
     sEl('cupWins').textContent = mem.eco.cups ? `Выиграно турниров: ${mem.eco.cups}` : 'Кубок пока ничей'; sEl('cupWho').textContent = `Соперники: ${cupRivals().map(r => r.name).join(', ')}. Три случайные мини-игры, за место дают очки.`; sEl('matchGo').disabled = sEl('cloneChess').disabled = !real(); sEl('matchHint').textContent = real() ? 'Слайм играет сам и может проиграть. В мяче можно помочь: нажми, когда мяч подлетает к нему.' : 'Нужен клон. Его делает клонирователь.';
     sEl('palList').replaceChildren(...Object.entries(PALS2).map(([k, p]) => { const li = document.createElement('li'), m = palMem(k); li.textContent = `${p.name}, ${PLACES[k].name.toLowerCase()}: ${m.love ? '♥'.repeat(Math.min(8, m.love)) : 'ещё не дружите'}`; return li; }));

@@ -11,6 +11,9 @@ const COMBO_ACH = {
   'baby+popper': 'Первый день рождения', 'chili+water': 'Живой чайник', 'balloon+gum': 'Липкий полёт', 'skate+spring': 'Трюк «ой»', 'alarm+hammer': 'Доктор будильников', 'leash+rocket': 'Кто кого выгулял', 'glider+vacuum': 'Пылесос авиалинии', 'dice+wand': 'Чистое везение', 'baby+pillow': 'Тс-с', 'battery+guitar': 'Акустика в шоке', 'duck+telescope': 'Планета Кря', 'gold+umbrella': 'Золотой дождь, а я под зонтом', 'boomerang+melon': 'Нарезка с возвратом', 'mask+radio': 'Ночной эфир', 'book+key': 'Не читай чужое', 'baby+chili': 'Весь в папу',
 };
 const FEATS = {
+  desk: ['Сбежал из игры', 'Выпустить слайма поверх экрана', 'house'],
+  hunt: ['Охотница', 'Подразнить Трубу курсором, пока она не прыгнет', 'fish'], gear1: ['Серьёзный инструмент', 'Купить вещь для крафта', 'hammer'], gearAll: ['Полный набор', 'Купить все вещи для крафта', 'key'],
+  ...Object.fromEntries(Object.entries(FUN).map(([k, f]) => ['fun:' + k, [f.ach, `Купить в лавке: ${f.name.toLowerCase()}`, f.icon]])), ...Object.fromEntries(Object.entries(TRICKS).map(([k, f]) => ['trick:' + k, [f.ach, `Научить слайма трюку: ${f.name.toLowerCase()}`, f.icon]])),
   chessClone: ['Сам себе соперник', 'Досмотреть шахматы слайма с клоном', 'chessbox'], 'cwin:chess': ['Обыграл сам себя', 'Слайм выиграл у клона в шахматы', 'cKw'], 'close:chess': ['Ученик превзошёл', 'Слайм проиграл клону в шахматы', 'cKb'], ctie: ['Мы же одно', 'Ничья слайма с клоном в шахматах', 'cPw'],
   'cwin:ball': ['Подача навылет', 'Слайм выиграл у клона в мяч', 'ball'], 'close:ball': ['Солнце в глаза', 'Слайм проиграл клону в мяч', 'sweat'],
   puz1: ['Мат в два', 'Решить шахматную задачу', 'cQw'], puz10: ['Задачник', 'Решить 10 задач дня', 'cNw'],

@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#3a1c33">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
 <title>Слайм</title>
 <style>
 :root { --ink: #3a1c33; --paper: #eaf4f8; --hot: #ffbd59; }
@@ -15,7 +18,7 @@ canvas#c { position: fixed; top: 0; left: 0; image-rendering: pixelated; touch-a
 #mood i { display: block; height: 8px; background: #c9d3de; }
 #mood b { display: block; height: 100%; width: 100%; transform-origin: 0 0; }
 #say {
-  position: fixed; left: 0; top: 0; max-width: 210px; padding: 8px 11px; background: #fff; box-shadow: 0 0 0 3px var(--ink);
+  position: fixed; left: 0; top: 0; max-width: min(210px, calc(100vw - 42px)); padding: 8px 11px; background: #fff; box-shadow: 0 0 0 3px var(--ink);
   pointer-events: none; visibility: hidden; font-size: 14px; text-align: center; will-change: transform;
 }
 #say::after { content: ''; position: absolute; left: calc(50% - 5px + var(--tail, 0px)); bottom: -9px; width: 10px; height: 6px; background: #fff; box-shadow: -3px 0 0 var(--ink), 3px 0 0 var(--ink), 0 3px 0 var(--ink); }
@@ -224,12 +227,19 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
 #albList img { width: 100%; image-rendering: pixelated; display: block; margin-bottom: 4px; } #albList button { align-content: start; } #albList button small { text-decoration: none; }
 #albImg { width: calc(100% - 6px); margin: 3px 3px 14px; image-rendering: pixelated; display: block; box-shadow: 0 0 0 3px var(--ink); } #albName { margin-bottom: 0; overflow-wrap: anywhere; } #albDate { margin: 4px 0 14px; }
 #albSave { display: grid; place-items: center; background: var(--paper); color: inherit; text-decoration: none; box-shadow: 0 0 0 3px var(--ink); padding: 8px 4px; } #albSave:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3px; } #albBack { grid-column: span 2; }
+
+.cards .tip { text-decoration: none !important; }
+#bar button.paid { background: #ffe2ad; } #bar button.paid canvas { filter: grayscale(.4); opacity: .75; }
+#away { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; font-size: 16px; } #away[hidden] { display: none; }
+.desk, .desk body { background: transparent !important; } .desk #now, .desk #corner, .desk #dock, .desk #toast, .desk #score { display: none !important; }
+#deskGo[hidden], #installGo[hidden] { display: none; }
 </style>
 </head>
 <body>
 <canvas id="c" role="img" aria-label="Комната, в которой живёт пиксельный слайм. Его можно таскать, гладить и давать ему предметы."></canvas>
 <div id="now"><div class="who"><button id="name" type="button">дать имя</button><span id="doing">осматривается</span></div><div id="mood"></div><span id="combos"></span><button id="play" type="button" hidden></button></div>
 <div id="score"><span id="scoreT" role="status"></span><button id="quit" type="button">Хватит</button></div>
+<div id="away" hidden><p>Слайм вышел в окошко</p><button id="awayBack" class="go" type="button">Вернуть домой</button></div>
 <div id="say"></div>
 <div id="toast" role="status" hidden></div>
 <div id="cap" role="status" hidden></div><div id="tags" aria-hidden="true"></div>
@@ -316,9 +326,11 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
         <fieldset><legend>Голос</legend><div id="fVoice" class="seg five"></div><p class="hint">У клона голос свой, по характеру.</p></fieldset>
       </section>
       <section class="pane" role="tabpanel" id="paneGame" aria-labelledby="tabGame">
+        <div><p class="lab">На экран</p><button id="deskGo" class="go" type="button">Выпустить на экран</button><p class="hint" id="deskHint"></p></div>
+        <div><p class="lab">Приложение</p><button id="installGo" class="go" type="button" hidden>Установить игру</button><p class="hint" id="installHint"></p></div>
         <fieldset><legend>Разговорчивость</legend><div id="fTalk" class="seg"></div></fieldset>
         <label class="check"><input id="fMeters" type="checkbox"><span>Показывать шкалы</span></label>
-        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды, бульки, обстановку, дружбу с соседями, грядку, фотоальбом и достижения. Имя и настройки останутся.</p></div>
+        <div><button id="fReset" type="button">Стереть память</button><p class="hint">Он забудет доверие, рост, открытые действия, шапки, собранные вещи, рекорды, бульки, покупки, трюки, обстановку, дружбу с соседями, грядку, фотоальбом и достижения. Имя и настройки останутся.</p></div>
       </section>
     </div>
   </form>
@@ -1781,9 +1793,12 @@ function layout() {
   plats[0] = { x0: 6, x1: 6 + pw, y: FLOOR - 11, on: false };                                   // пуфик
   const sw = Math.min(40, W * .26), sx = Math.round(W * .6);
   plats[1] = { x0: sx, x1: sx + sw, y: FLOOR - 50, on: false };                                 // полка
+  if (desk === 'free') for (const p of plats) p.y = FLOOR;   // поверх экрана мебели нет
   room.lampX = W - 13;
-  room.win.x = Math.round(W * .3 - 22); room.win.y = Math.max(Math.ceil(document.getElementById('now').getBoundingClientRect().bottom / P) + 7, FLOOR - 108);
+  room.win.x = Math.round(W * .3 - 22); room.win.y = desk ? Math.max(4, FLOOR - 82) : Math.max(Math.ceil(document.getElementById('now').getBoundingClientRect().bottom / P) + 7, FLOOR - 108);
 }
+
+const lampHere = (X, Y) => room.place === 'room' && desk !== 'free' && Math.abs(X - room.lampX) < 13 && Math.abs(Y - FLOOR + 54) < 12;
 
 /* ── Предметы ── */
 const items = [];
@@ -1950,11 +1965,13 @@ function stepPalette(dt) {
   pal32 = r.map(c => (255 << 24 | c[2] << 16 | c[1] << 8 | c[0]) >>> 0);
 }
 
+let desk = '', pip = null;   // где он сейчас: '' в игре, free поверх экрана, mini в окошке
+const viewW = () => pip ? pip.innerWidth : innerWidth, viewH = () => pip ? pip.innerHeight : innerHeight;
 function resize() {
   const oF = FLOOR, oW = W;
-  P = Math.max(3, Math.round(Math.min(innerWidth * 1.2, innerHeight) / 170));
-  W = Math.max(60, Math.ceil(innerWidth / P)); H = Math.max(90, Math.ceil(innerHeight / P));
-  FLOOR = H - Math.ceil((document.getElementById('dock').offsetHeight + 34) / P);
+  P = desk ? 3 : Math.max(3, Math.round(Math.min(viewW() * 1.2, viewH()) / 170));
+  W = Math.max(desk ? 40 : 60, Math.ceil(viewW() / P)); H = Math.max(desk ? 40 : 90, Math.ceil(viewH() / P));
+  FLOOR = desk ? H - (desk === 'free' ? 4 : 9) : H - Math.ceil((document.getElementById('dock').offsetHeight + 34) / P);
   canvas.width = W; canvas.height = H; canvas.style.width = W * P + 'px'; canvas.style.height = H * P + 'px';
   layer = document.createElement('canvas'); layer.width = W; layer.height = H; layerCtx = layer.getContext('2d');
   img = layerCtx.createImageData(W, H); buf = new Uint32Array(img.data.buffer); mask = new Uint8Array(W * H);
@@ -2003,14 +2020,15 @@ function paintRoom(day) {
   }
   paintHoliday(r);
   // лампа: стойка
-  const L = room.lampX; r('#3a1c33', L - 1, FLOOR - 50, 2, 48); r('#3a1c33', L - 6, FLOOR - 3, 12, 3);
+  const L = room.lampX, home = room.place === 'room'; if (home) { r('#3a1c33', L - 1, FLOOR - 50, 2, 48); r('#3a1c33', L - 6, FLOOR - 3, 12, 3); }
   if (!room.lamp) { g.globalCompositeOperation = 'multiply'; r(day === 'day' ? '#b9bfe0' : '#5a5f9c', 0, 0, W, H); g.globalCompositeOperation = 'source-over'; }
   else if (day !== 'day') {
     g.globalCompositeOperation = 'multiply'; r(day === 'night' ? '#c3bede' : '#ecd2cc', 0, 0, W, H); g.globalCompositeOperation = 'screen';
-    for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) { const d = Math.hypot(X - L, (Y - FLOOR + 48) * 1.1) / 95; if (d < BAYER[(Y & 3) * 4 + (X & 3)] * .9 + .1) r('#3d2c14', X, Y, 1, 1); }
+    if (home) for (let Y = 0; Y < H; Y++) for (let X = 0; X < W; X++) { const d = Math.hypot(X - L, (Y - FLOOR + 48) * 1.1) / 95; if (d < BAYER[(Y & 3) * 4 + (X & 3)] * .9 + .1) r('#3d2c14', X, Y, 1, 1); }
     g.globalCompositeOperation = 'source-over';
   }
-  const dl = room.place === 'room' && decoOf('lamp'), lamp = room.lamp ? dl ? dl.shade : ['#ffd24a', '#fff2a8'] : ['#8a7a9c', '#a396b4'];
+  if (!home) return;
+  const dl = decoOf('lamp'), lamp = room.lamp ? dl ? dl.shade : ['#ffd24a', '#fff2a8'] : ['#8a7a9c', '#a396b4'];
   for (let i = 0; i < 12; i++) { const hw = 5 + (i >> 1); r('#3a1c33', L - hw - 1, FLOOR - 60 + i, hw * 2 + 2, 1); if (i && i < 11) { r(lamp[0], L - hw, FLOOR - 60 + i, hw * 2, 1); r(lamp[1], L - hw + 2, FLOOR - 60 + i, 3, 1); } }
   if (dl && dl.over && room.lamp) dl.over(r, L);
 }
@@ -2151,18 +2169,21 @@ function shadow(cx, rx, bottom) {
   if (lvl < FLOOR) return;
   const h = clamp((FLOOR - bottom) / 110, 0, 1); rx *= 1 - h * .55;
   for (let j = 0; j < 4; j++) for (let c = Math.round(cx - rx); c < cx + rx; c++)
-    if (((c - cx) / rx) ** 2 + ((j - 1) / 3) ** 2 < 1 && BAYER[((j + FLOOR) & 3) * 4 + (c & 3)] < 1.05 - h) rect(PLACES[room.place].shade, c, FLOOR + j + 1, 1, 1);
+    if (((c - cx) / rx) ** 2 + ((j - 1) / 3) ** 2 < 1 && BAYER[((j + FLOOR) & 3) * 4 + (c & 3)] < 1.05 - h) rect(desk === 'free' ? 'rgba(28,20,32,.28)' : PLACES[room.place].shade, c, FLOOR + j + 1, 1, 1);
 }
 
 function draw() {
   measure();
   const sky = ctl.sky || partOfDay(), lamp = room.lamp; room.lamp = lamp && !ctl.dark;   // темнота на время сцены, лампа после неё как была
-  const key = holiday() + mdNow() + room.place + sky + room.lamp; if (key !== bgKey) { bgKey = key; paintRoom(sky); } room.lamp = lamp;
+  const free = desk === 'free'; if (free) { ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H); } else {
+  const key = holiday() + mdNow() + room.place + sky + room.lamp; if (key !== bgKey) { bgKey = key; paintRoom(sky); } 
   ctx.setTransform(1, 0, 0, 1, 0, 0);
   if (room.shake) ctx.translate(Math.round(rand(-3, 3) * room.shake), Math.round(rand(-3, 3) * room.shake));
   ctx.drawImage(bg, 0, 0); if (PLACES[room.place].live) PLACES[room.place].live(sky); liveHoliday(); drawBeds();
+  }
+  room.lamp = lamp;
   for (const p of props) if (p.back) p.draw(p);
-  drawPals(); drawPet();
+  if (!free) drawPals(); drawPet();
   if (!ctl.hidden) shadow(body.cx, (body.right - body.left) / 2, body.bottom);
   for (const it of items) if (it.state !== 'held' && it.state !== 'gone' && !it.inside && !(ctl.off && ctl.off.it === it)) { shadow(it.x, it.r, it.y + it.r); drawItem(it); }
   drawClones();
@@ -2171,7 +2192,7 @@ function draw() {
   if (!ctl.hidden) { drawFace(); drawHats(); drawArms(true); } if (held && !held.inside) drawItem(held); if (ctl.off) drawItem(ctl.off.it); drawHands();
   for (const p of props) if (!p.back) p.draw(p);
   for (const p of fx) p.icon ? spr(p.icon, p.x, p.y) : rect(p.c, p.x, p.y, p.r, p.r);
-  if (room.flash > 0) { ctx.globalAlpha = Math.min(1, room.flash); rect('#ffffff', 0, 0, W, H); ctx.globalAlpha = 1; }
+  if (room.flash > 0 && !free) { ctx.globalAlpha = Math.min(1, room.flash); rect('#ffffff', 0, 0, W, H); ctx.globalAlpha = 1; }
 }
 </script>
 <script>
@@ -3409,7 +3430,8 @@ const CHAINS = [
 const CRAFT = {}, MADE = {};      // пара → что выйдет; вещь → {цепочка, этап}
 CHAINS.forEach(c => c.steps.forEach(([a, b, r], i) => { CRAFT[[a, b].sort().join('+')] = r; MADE[r] = { chain: c, i, from: [a, b] }; }));
 const CRAFTED = Object.keys(MADE);
-const locked = id => !!MADE[id] && !mem.tricks.has('craft:' + id);
+const PAID = { hourglass: 40, telescope: 40, camera: 50, hammer: 60, mask: 60, wand: 80, key: 80, mirror: 100, gold: 100, battery: 120 };   // из них выходит больше всего крафтов
+const locked = id => MADE[id] ? !mem.tricks.has('craft:' + id) : !!PAID[id] && !mem.eco.kit.includes(id);
 const craftCount = () => CRAFTED.filter(id => !locked(id)).length;
 
 /* ── Сама сборка: три способа, выбираются случайно ── */
@@ -3435,16 +3457,18 @@ function* craftScene(a, b, id) {
 /* Подсказка, когда нажали на закрытую вещь */
 const hinted = {};
 function hintCraft(id) {
+  if (PAID[id]) { sfx(220, .1, 'square', .08, 160); shopSlot = 'gear'; openShop('Buy'); return; }
   const [a, b] = MADE[id].from, nm = q => ITEMS[q].short || ITEMS[q].name; sfx(220, .1, 'square', .08, 160); hinted[id] = (hinted[id] || 0) + 1;
+  if (locked(a) && PAID[a] || locked(b) && PAID[b] && hinted[id] > 1) { speak(`в лавке продают нужную вещь: ${nm(locked(a) ? a : b)}`, 3); return; }
   if (locked(a)) { speak(MADE[a].i || MADE[id].i > 1 ? 'сначала собери то, что перед этим' : 'это потом. начни с первой закрытой вещи', 2.4); return; }
   speak(hinted[id] < 2 ? `тут точно нужно вот это: ${nm(a)}. и что-то ещё...` : `вспомнил! ${nm(a)} и ${nm(b)}`, 3);
 }
 /* Сам роется в хламе за пуфиком и собирает следующий этап */
-let craftWait = 40;
+let craftWait = 90;
 const nextCraft = () => CHAINS.map(c => c.steps.find(s => locked(s[2]))).filter(Boolean);
-const selfPair = () => { const n = nextCraft(); return n.length ? pick(n) : pick(CHAINS.flatMap(c => c.steps)); };
+const selfPair = () => { const can = ([a, b]) => !locked(a) && !locked(b), n = nextCraft().filter(can); return pick(n.length ? n : CHAINS.flatMap(c => c.steps).filter(can)); };
 function* selfCraft() {
-  feat('self');   craftWait = 150; const [a, b] = selfPair(), p = plats[0]; yield* goTo(p.x1 + 14, 10, 9); dir = -1; speak(pick(['где-то тут было...', 'мне нужен хлам. хороший хлам']), 1.6); ctl.arms = true; const got = [];
+  feat('self');   craftWait = 260; const [a, b] = selfPair(), p = plats[0]; yield* goTo(p.x1 + 14, 10, 9); dir = -1; speak(pick(['где-то тут было...', 'мне нужен хлам. хороший хлам']), 1.6); ctl.arms = true; const got = [];
   for (const id of [a, b]) {
     yield* during(.9, (u, t) => { hold(16 + Math.sin(t * 20) * 4, 8); ctl.free = { x: 14 + Math.cos(t * 20) * 4, y: 9 }; if (tick(t, 9)) { puff(p.x1 - 6, p.y, 2, { a: -1.2, v: 70, g: 240, c: ['#8a5bd0', '#c9d3de', '#d9975a'], r: [1, 2] }); noise(.04, .06, 900); } });
     let it = items.find(q => q.id === id && q !== held && q.state === 'loose'); if (it) { it.x = p.x1 - 8; it.y = p.y - 4; } else it = makeItem(id, p.x1 - 8, p.y - 4); it.cool = 30; it.state = 'act'; it.vx = 30; it.vy = -130; got.push(it); speak(got.length < 2 ? 'ага!' : 'и вот!', .8); sfx(600 + got.length * 200, .1, 'triangle', .1); yield* wait(.6);
@@ -4097,10 +4121,23 @@ function stepStage(dt) {
   for (const g of [...tags]) { if ((g.life -= dt) < 0) { untag(g); continue; } if (g.follow) [g.x, g.y] = g.follow(); g.y += g.vy * dt; const w = g.w || (g.w = g.el.offsetWidth); g.el.style.transform = `translate(${Math.round(clamp(g.x * P - g.el.offsetWidth / 2, 4, innerWidth - g.el.offsetWidth - 4))}px,${Math.round(g.y * P - 10)}px)`; void w; }
 }
 
+/* Кошачьи уши, усы и хвост: растут из тела и двигаются вместе с ним */
+function catTail(o, X, Y, rx, ry) { const c = PALS[o.pal], d = -(o.dir || 1), wag = Math.sin(time * (o.eyes === 'wide' ? 9 : 2.2) + X * .01) * (o.eyes === 'wide' ? 3 : 2), p = i => { const u = i / 13; return [X + d * (rx - 3 + Math.sin(u * 2.2) * 7) + d * wag * u * u, Y + ry - 3 - u * u * 13]; }; for (let i = 0; i < 14; i++) { const [a, b] = p(i); rect(c[0], a - 1, b - 1, 4, 4); } for (let i = 0; i < 14; i++) { const [a, b] = p(i); rect(i > 10 ? c[3] : c[2], a, b, 2, 2); } }
+function catEars(o, X, Y, rx, ry) {
+  const c = PALS[o.pal], perk = o.eyes === 'wide' ? 1 : o.eyes === 'closed' || o.eyes === 'sleepy' ? -2 : 0, h = 7 + perk;
+  for (const s of [-1, 1]) {
+    const tw = Math.sin(time * 1.3 + s * 2) > .94 ? Math.round(Math.sin(time * 40)) : 0, bx = X + s * Math.round(rx * .6), by = Y - Math.round(ry * .72), row = i => { const w = Math.max(1, Math.round((h - i) * .85)), m = bx + s * Math.round(i * .25) + (i > h / 2 ? tw : 0); return [m - (w >> 1), w]; };
+    for (let i = 0; i <= h; i++) { const [a, w] = row(i); rect(c[0], a - 1, by - i, w + 2, 1); } rect(c[0], row(h)[0], by - h - 1, 1, 1);
+    for (let i = -2; i < h; i++) { const [a, w] = row(Math.max(0, i)); rect(s < 0 ? c[3] : c[2], a, by - i, w, 1); if (i > 0 && w > 2) rect('#ff93b8', a + 1, by - i, w - 2, 1); }
+    for (const y of [1, 3]) rect(c[3], s < 0 ? X - rx - 3 : X + rx - 1, Y + y + Math.round(Math.sin(time * 5 + y) * .4), 5, 1);
+  }
+}
+
 /* ── Второй персонаж: такой же круглый, но проще. x, y — точка опоры ── */
 function blob(o) {
   const r = o.r || 12, sq = o.sq || 0, rx = Math.max(2, Math.round(r * (1 + sq * .6))), ry = Math.max(2, Math.round(r * (1 - sq))), X = Math.round(o.x), Y = Math.round(o.y) - ry, c = PALS[o.pal] || o.pal || PALS.green;
   if (o.alpha !== undefined) ctx.globalAlpha = o.alpha;
+  if (o.under) o.under(o, X, Y, rx, ry);
   const half = (j, a, b) => Math.floor((a + .4) * Math.sqrt(Math.max(0, 1 - (j / (b + .4)) ** 2)));
   for (let j = -ry; j <= ry; j++) { const w = half(j, rx, ry); rect(c[0], X - w, Y + j, w * 2 + 1, 1); }
   for (let j = -ry + 1; j < ry; j++) {
@@ -4110,7 +4147,7 @@ function blob(o) {
   }
   if (!o.noface) blobFace(o, X, Y, r, c);
   if (o.hat) { const s = SPR[o.hat]; spr(o.hat, X, o.onEyes ? Y - r * .15 : Y - ry - s.height / 2 + (o.sink ?? 5), 0, o.dir || 1); }
-  ctx.globalAlpha = 1; if (o.over) o.over(o, X, Y);
+  ctx.globalAlpha = 1; if (o.over) o.over(o, X, Y, rx, ry);
 }
 function blobFace(o, X, Y, r, c) {
   const ink = '#2b1024', big = r > 8, gap = Math.max(2, Math.round(r * .36)), eyes = o.blink > 0 ? 'closed' : o.eyes || 'open', look = o.look || (ptr.seen ? ptr : body), a = Math.atan2((look.y ?? look.cy) - Y, (look.x ?? look.cx) - X), E = Y - Math.round(r * .15);
@@ -4715,7 +4752,9 @@ function stepTriggers(dt) {
   rest[id] = time + (TRIG[id].now ? 20 : 500); calm = 4; rush = 0; emote('bang', 2); sfx(660, .09, 'triangle', .13, 990); setTimeout(() => sfx(990, .14, 'triangle', .12), 90); playRef(id);
 }
 /* Ему скучно: сам достаёт две вещи и ставит сцену */
+let propAt = 0;
 function* stageProps() {
+  propAt = time;
   const all = Object.keys(TRIG).filter(id => { const t = TRIG[id], r = REFS[id]; return t.pair && t.pair.every(q => !locked(q)) && !(rest[id] > time) && (!r.tap || cursorNear()) && r.cat !== 'boss'; }), fresh = all.filter(id => !mem.tricks.has('ref:' + id)), id = pick(fresh.length ? fresh : all); if (!id) return;
   feat('self2'); const p = plats[0], got = []; while (items.length > 5) { const o = items.find(q => q.state === 'loose'); if (!o) break; removeItem(o, true); }
   yield* goTo(p.x1 + 14, 10, 9); dir = -1; speak(pick(['у меня идея', 'не хватает реквизита', 'сейчас я тебе покажу...']), 1.6); ctl.arms = true;
@@ -4961,12 +5000,12 @@ const placeOpen = id => !PLACES[id].need || has('craft:' + PLACES[id].need) || r
 const airG = () => CFG.gravity * (room.place === 'space' && actKind !== 'ref' ? PLACES.space.grav : 1);
 
 /* ── Переход. Вещи остаются там, где их оставили ── */
-const leftAt = {}; let trips = 0;
+const leftAt = {}; let trips = 0, cameAt = 0;
 function switchPlace(id) {
   leftAt[room.place] = items.filter(i => i.state === 'loose' || i.state === 'act'); for (const i of leftAt[room.place]) items.splice(items.indexOf(i), 1);
-  room.place = id; bgKey = ''; photos.splice(0); for (let i = props.length - 1; i >= 0; i--) if (!props[i].act) props.splice(i, 1);
+  room.place = id; if (id !== 'room') room.lamp = true; bgKey = ''; photos.splice(0); for (let i = props.length - 1; i >= 0; i--) if (!props[i].act) props.splice(i, 1);
   for (const i of leftAt[id] || []) if (!items.some(q => q.id === i.id) && !(real() && real().own === i.id)) { i.state = 'loose'; i.still = false; i.cool = 3; items.push(i); } leftAt[id] = [];
-  refreshWhere(); dayDid('walk'); feat('at:' + id); if (++trips && ['room', 'yard', 'roof', 'space'].every(k => has('feat:at:' + k))) feat('traveller'); remember();
+  cameAt = time; refreshWhere(); dayDid('walk'); feat('at:' + id); if (++trips && ['room', 'yard', 'roof', 'space'].every(k => has('feat:at:' + k))) feat('traveller'); remember();
 }
 function* travel(id) {
   let k = 0; const c = real(), up = id === 'space' || room.place === 'space', d = id === 'room' ? -1 : 1, keep2 = held; if (c) c.lock = act; speak(id === 'room' ? 'домой!' : up ? 'пристегнись. хотя чем?' : `пойдём ${id === 'yard' ? 'во двор' : 'на крышу'}!`, 1.4); front(() => { if (k <= 0) return; for (let Y = 0; Y < H; Y += 4) for (let X = 0; X < W; X += 4) if (BAYER[(Y / 4 & 3) * 4 + (X / 4 & 3)] < k) rect('#1c1420', X, Y, 4, 4); });
@@ -4999,7 +5038,7 @@ document.getElementById('mapClose').addEventListener('click', () => mapDlg.close
 CATS.walk = 'Прогулки';
 const walk = (at0, id, name, ach, item, f) => {
   ref('walk', id, name, PLACES[at0].name.toLowerCase(), ach, f, { at: at0 }); const w = PLACES[at0].at; REF_ICON[id] = item || 'star';
-  TRIG[id] = item ? when(`${w} дай ему: ${nameOf(item)}`, () => room.place === at0 && !!held && held.id === item) : when(`${w} погаси фонарь`, () => room.place === at0 && !room.lamp && !held); TRIG[id].solo = item;
+  TRIG[id] = item ? when(`${w} дай ему: ${nameOf(item)}`, () => room.place === at0 && !!held && held.id === item) : when(`${w} не трогай ничего полминуты`, () => room.place === at0 && !held && ago(cameAt) > 30 && ago(ptr.movedAt) > 30); TRIG[id].solo = item;
 };
 const critter = o => foe({ r: 9, ...o });
 walk('yard', 'wBubble', 'надувает пузырь размером с себя', ['Лёгкая походка', 'Полетать в пузыре над двором'], 'bubbles', function* () {
@@ -5018,7 +5057,7 @@ walk('yard', 'wCamp', 'рассказывает страшную историю 
 walk('yard', 'wHog', 'знакомится с ёжиком', ['Осторожно, свой', 'Угостить ёжика печеньем'], 'cookie', function* () {
   const h = critter({ x: W + 12, r: 9, pal: ['#3a1c33', '#c08457', '#d9a066', '#f3dfb4'], slide: true, over(o, X, Y) { for (let i = 0; i < 13; i++) { const a = -Math.PI * .02 + i / 12 * Math.PI * .95 - Math.PI * .5, d = 10 + i % 2 * 2; for (let k = 6; k < d; k++) rect(k > 9 ? '#3a1c33' : '#7a4630', X + Math.cos(a) * k, Y - 1 + Math.sin(a) * k, 2, 2); } rect('#2b1024', X - 9, Y + 1, 2, 2); } }); yield* at(W * .35); dir = 1; facing(h); h.vx = -34; for (let t = 0; t < 2.6 && h.x > body.cx + 40; t += dT) yield; h.vx = 0; yield* reply(h, 'фыр', .9); ctl.eyes = 'wide'; yield* tell('подушка для иголок! живая!', 1.6); yield* reply(h, 'фыр-фыр', .9); yield* tell('голодная подушка', 1.2); let ate = 0; front(() => { if (ate < 1) spr('cookie', body.cx + 20 + ate * 16, FLOOR - 6); }); ctl.arms = true; hold(20, 8); yield* during(.7, u => { ate = u * .98; }); ate = 1; for (let i = 0; i < 4; i++) { noise(.05, .15, 1500); h.sq = .2; puff(h.x - 8, FLOOR - 5, 3, { v: 30, c: ['#d9975a'] }); yield* wait(.22); } h.eyes = 'happy'; emoteAt(h, 'heart'); yield* wait(.5); h.vx = -26; yield* wait(.5); h.vx = 0; ctl.eyes = 'squint'; push(-70, -60); sfx(900, .08, 'square', .12, 300); yield* wait(.4); yield* tell('обнимается больно. но искренне', 1.8); h.vx = 60; h.dir = -1; yield* wait(1.4);
 });
-walk('yard', 'wFirefly', 'слушает светлячков', ['Живые звёзды', 'Погасить фонарь во дворе'], null, function* () {
+walk('yard', 'wFirefly', 'слушает светлячков', ['Живые звёзды', 'Полминуты тишины во дворе'], null, function* () {
   ctl.dark = true; ctl.sky = 'night'; yield* at(W / 2); const n = 34, F = Array.from({ length: n }, (_, i) => ({ x: rand(0, W), y: rand(20, FLOOR), a: rand(0, 6) })); let goal = null; front(() => F.forEach((f, i) => { const q = goal && goal[i % goal.length]; if (q) { f.x += (q[0] - f.x) * dT * 3; f.y += (q[1] - f.y) * dT * 3; } else { f.x += Math.sin(time + f.a) * 14 * dT; f.y += Math.cos(time * 1.3 + f.a * 2) * 12 * dT; } ctx.globalAlpha = .25; disc('#e9ff9a', f.x, f.y, 2); ctx.globalAlpha = .55 + .45 * Math.sin(time * 4 + f.a); rect('#f7ffd0', f.x, f.y, 2, 2); ctx.globalAlpha = 1; }));
   ctl.eyes = 'wide'; lookAt({ x: W / 2, y: 20 }); yield* wait(1.6); yield* tell('они разговаривают. светом', 1.7); const cy = FLOOR * .36; goal = Array.from({ length: n }, (_, i) => { const t = i / n * TAU, s = Math.sin(t); return [W / 2 + 16 * s ** 3 * 1.7, cy - (13 * Math.cos(t) - 5 * Math.cos(2 * t) - 2 * Math.cos(3 * t) - Math.cos(4 * t)) * 1.6]; }); tune([523, 659, 784, 988], .24, 'sine', .08); yield* wait(2.4); ctl.eyes = 'hearts'; yield* tell('это мне? или тебе?', 1.5); const c = target(); goal = ring(c.x, c.y, 13, n); yield* wait(1.6); yield* tell('тебе', 1.2); emote('heart', 3); goal = null; yield* wait(1.4);
 });
@@ -5029,12 +5068,12 @@ walk('roof', 'wFly', 'улетает на зонтике над городом',
   yield* at(W * .45); dir = 1; ctl.arms = true; hold(2, -23); let sx = 0, k = 0; rear(() => { if (k <= 0) return; ctx.globalAlpha = k; rect('#ffb27a', 0, 0, W, H); rect('#ffd9a0', 0, FLOOR * .5, W, H); ctx.globalAlpha = k; for (let L = 0; L < 2; L++) for (let i = 0; i < W / 18 + 3; i++) { const o = sx * (L ? 1 : .5), n = i + Math.floor(o / 18), h = 18 + hash(n + L * 99) * (L ? 42 : 60), X = i * 18 - o % 18; rect(L ? '#55305c' : '#a05a80', X, FLOOR - h + (L ? 14 : 0), 17, h + 40); for (let y = 5; y < h; y += 8) if (hash(n * 3 + y) < .55) rect('#ffd24a', X + 4 + y % 3 * 3, FLOOR - h + (L ? 14 : 0) + y, 3, 3); } ctx.globalAlpha = 1; }); front(() => spr('umbrella', body.cx + dir * 2, body.top - 15 + 4, Math.sin(time * 2) * .12)); noise(.8, .14, 700); speak('ой. ветер', 1); yield* wait(.8); ctl.grav = 0; ctl.eyes = 'wide'; const c = real(); yield* during(7, (u, t) => { k = Math.min(1, t * 1.4, (7 - t) * 1.4); sx += 42 * dT; push((W * .45 - body.cx) * .4 - body.vx * .12, (FLOOR * .42 + Math.sin(t * 1.5) * 12 - body.cy) * .45 - body.vy * .12); if (c) lead(c, body.cx - 6, body.bottom + 18); ctl.lean = Math.sin(t * 1.5) * .15; if (t > 1.6 && t - dT <= 1.6) { ctl.eyes = 'happy'; speak('я вижу наше окно! там темно и никого', 2.2); } if (t > 4.4 && t - dT <= 4.4) speak('привет, чужие лампы!', 1.6); if (Math.random() < dT * 5) fx.push({ x: W + 4, y: rand(20, FLOOR), vx: -90, vy: 8, g: 0, life: 3, icon: 'leaf', sway: 14, r: 1, c: '#fff' }); }); ctl.grav = 1; ctl.lean = 0; yield* land(); yield* tell('следующая остановка: ужин', 1.6);
 });
 walk('roof', 'wCats', 'поёт с котами на трубе', ['Мартовский квинтет', 'Собрать на крыше кошачий хор'], 'radio', function* () {
-  ctl.sky = 'night'; yield* at(W * .3); dir = 1; front(() => spr('radio', body.cx + 24, FLOOR - 7)); const ears = (o, X, Y) => { const c = PALS[o.pal]; for (const s of [-1, 1]) for (let i = 0; i < 6; i++) rect(i < 5 ? c[2] : c[0], X + s * 6 - 3 + i / 2, Y - 8 - i, 6 - i, 1); for (const s of [-1, 1]) { rect('#3a1c33', X + s * 7 - (s < 0 ? 5 : 0), Y + 1, 5, 1); rect('#3a1c33', X + s * 7 - (s < 0 ? 5 : 0), Y + 3, 5, 1); } }; const K = [['soot', .56, 0], ['gold', .72, 0], ['pink', .88, 0]].map(([p, x], i) => critter({ x: W + 14 + i * 16, pal: p, r: 9, slide: true, over: ears, to: W * x, run(q) { q.x += (q.to - q.x) * dT * 2; } })); speak('кто-то идёт. мягко', 1.4); yield* wait(1.9); yield* reply(K[0], 'мяу. ми-бемоль', 1.4); ctl.hat = 'hatTop'; ctl.arms = true; yield* tell('и... раз!', .8); const m = [0, 2, 4, 2, 5, 4, 2, 1, 0, 2, 4, 5, 7, 5, 4, 4]; for (let i = 0; i < 24; i++) { const q = K[i % 3], f = hertz(69 + [0, 2, 4, 5, 7, 9, 11, 12][m[i % 16]]); voiceOut('cat' + i % 3, 'мяу', { f: f / 1.5, k: 1.5, wave: 'sawtooth', flat: true, rate: .8 }); q.talk = .3; q.sq = -.15; emoteAt(q, 'note'); hold(16, i % 2 ? -16 : -2); ctl.lean = i % 2 ? .1 : -.1; if (i % 4 === 3) { ctl.mouth = 'big'; sfx(f / 2, .25, 'triangle', .14); } else ctl.mouth = 'smile'; yield* wait(.24); } boom(70, .3); yield* wait(.4); const b = { x: W * .7, y: -10 }; lob(b, { x: W * .7, y: FLOOR - 4 }, .6, 2, p => spr('boot', p.x, p.y, p.t * 9), () => { room.shake = .3; noise(.08, .2, 600); }); yield* wait(.8); K.forEach(q => { q.eyes = 'wide'; q.to = W + 30; }); yield* tell('ботинок! значит, услышали', 1.7);
+  ctl.sky = 'night'; yield* at(W * .3); dir = 1; front(() => spr('radio', body.cx + 24, FLOOR - 7)); let b0 = null; const K = [['soot', .56, 0], ['gold', .72, 0], ['pink', .88, 0]].map(([p, x], i) => critter({ x: W + 14 + i * 16, pal: p, r: 9, slide: true, over: catEars, under: catTail, to: W * x, run(q) { const v = (q.to - q.x) * 2; q.x += v * dT; q.dir = Math.abs(v) > 6 ? Math.sign(v) : -1; if (Math.abs(v) > 12 && q.on && tick(time, 4)) leap(q, 0, 5); q.look = b0 ? b0 : { x: body.cx, y: body.cy }; } })); speak('кто-то идёт. мягко', 1.4); yield* wait(1.9); yield* reply(K[0], 'мяу. ми-бемоль', 1.4); ctl.hat = 'hatTop'; ctl.arms = true; yield* tell('и... раз!', .8); const m = [0, 2, 4, 2, 5, 4, 2, 1, 0, 2, 4, 5, 7, 5, 4, 4]; for (let i = 0; i < 24; i++) { const q = K[i % 3], f = hertz(69 + [0, 2, 4, 5, 7, 9, 11, 12][m[i % 16]]); voiceOut('cat' + i % 3, 'мяу', { f: f / 1.5, k: 1.5, wave: 'sawtooth', flat: true, rate: .8 }); q.talk = .3; q.sq = -.15; emoteAt(q, 'note'); hold(16, i % 2 ? -16 : -2); ctl.lean = i % 2 ? .1 : -.1; if (i % 4 === 3) { ctl.mouth = 'big'; sfx(f / 2, .25, 'triangle', .14); } else ctl.mouth = 'smile'; yield* wait(.24); } boom(70, .3); yield* wait(.4); const b = { x: W * .7, y: -10 }; lob(b, { x: W * .7, y: FLOOR - 4 }, .6, 2, p => { b0 = p; spr('boot', p.x, p.y, p.t * 9); }, () => { room.shake = .3; noise(.08, .2, 600); }); yield* wait(.8); K.forEach(q => { q.eyes = 'wide'; q.to = W + 30; }); yield* tell('ботинок! значит, услышали', 1.7);
 });
 walk('roof', 'wDove', 'получает голубиную почту', ['Доставлено перьями', 'Дождаться голубя с письмом'], 'phone', function* () {
   yield* at(W * .36); dir = 1; ctl.arms = true; hold(18, -8); front(() => spr('phone', body.cx + dir * 17, body.cy - 7)); yield* tell('нет сети. ни одной', 1.4); const d = { x: W + 14, y: 40, got: true, f: -1 }; front(() => { const w = Math.sin(time * 22) > 0 ? -5 : 2, on = d.y > FLOOR - 9; disc('#3a1c33', d.x, d.y, 6); disc('#c9d3de', d.x, d.y, 5); disc('#3a1c33', d.x + d.f * 5, d.y - 5, 4); disc('#7e8798', d.x + d.f * 5, d.y - 5, 3); rect('#ff8a3c', d.x + d.f * 9 - 1, d.y - 5, 3, 2); rect('#2b1024', d.x + d.f * 6, d.y - 6, 1, 2); if (!on) rect('#ffffff', d.x - 6, d.y + w, 9, 4); if (d.got) { slab(d.x - 5, d.y + 6, 10, 7, '#ffffff'); rect('#e8434f', d.x - 1, d.y + 8, 2, 2); } }); lookAt(d); yield* during(1.8, u => { d.x = W + 14 + (body.cx + 44 - W - 14) * u; d.y = 40 + (FLOOR - 46) * u * u; }); d.y = FLOOR - 7; const F = { x: d.x, y: FLOOR, r: 6, talk: 0 }; yield* reply(F, 'курлык. вам сообщение', 1.5); d.got = false; sfx(900, .1, 'triangle', .12, 1400); ctl.eyes = 'wide'; yield* tell('«Здравствуйте. Это крыша напротив»', 2); yield* tell('«Вы очень круглый. Одобряем»', 1.9); ctl.eyes = 'hearts'; yield* reply(F, 'ответ будет?', 1.1); yield* tell('напиши: спасибо, я старался', 1.7); ctl.eyes = 'happy'; d.f = 1; yield* during(1.5, u => { d.x += 75 * dT; d.y -= 60 * dT; }); const w2 = room.win; void w2; for (let i = 0; i < 5; i++) prop({ life: 1.6, back: true, draw: () => rect('#ffd24a', W * .7 + i * 7, FLOOR - 40 - i % 2 * 8, 3, 3) }); yield* tell('смотри, моргают!', 1.6);
 });
-walk('roof', 'wWish', 'загадывает желание под звездопадом', ['Только никому', 'Погасить фонарь на крыше'], null, function* () {
+walk('roof', 'wWish', 'загадывает желание под звездопадом', ['Только никому', 'Полминуты тишины на крыше'], null, function* () {
   ctl.dark = true; ctl.sky = 'night'; yield* at(W / 2); lookAt({ x: W * .6, y: 10 }); const S1 = []; rear(() => S1.forEach(s => { for (let i = 0; i < 12; i++) { ctx.globalAlpha = 1 - i / 12; rect('#fff6c8', s.x + i * 2.4, s.y - i * 1.5, 2, 1); } ctx.globalAlpha = 1; })); const fall = T => during(T, () => { if (Math.random() < dT * 5) { S1.push({ x: rand(W * .2, W * 1.3), y: -4 }); sfx(rand(1400, 2200), .25, 'sine', .03, 700); } for (const s of S1) { s.x -= 95 * dT; s.y += 60 * dT; } while (S1.length && S1[0].y > FLOOR) S1.shift(); }); yield* fall(1.6); ctl.eyes = 'wide'; speak('загадывай. быстро', 1.4); yield* fall(1.6); ctl.eyes = 'closed'; speak('...', 1.6); yield* fall(2.2); ctl.eyes = 'open'; speak('не скажу, а то не сбудется', 1.9); yield* fall(2.1); speak(opts.name ? 'ладно. там было слово «мы»' : 'ладно. я загадал имя', 2); emote('heart', 2); yield* fall(2.2);
 });
 walk('space', 'wSelfie', 'делает селфи с Землёй', ['Все в кадре', 'Сфотографировать планету с Луны'], 'camera', function* () {
@@ -5049,7 +5088,7 @@ walk('space', 'wAlien', 'звонит соседям по галактике', [
 walk('space', 'wEclipse', 'устраивает печенное затмение', ['Конус из крошек', 'Закрыть солнце печеньем'], 'cookie', function* () {
   yield* at(W * .3); dir = 1; const sx = W * .7, sy = Math.max(40, FLOOR * .33); let k = 1, n = 0; rear(() => { for (let i = 0; i < 12; i++) { const a = i / 12 * TAU + time * .2; for (let r = 19; r < 25 + i % 2 * 5; r++) rect('#ffd24a', sx + Math.cos(a) * r, sy + Math.sin(a) * r, 1, 1); } disc('#ffbd59', sx, sy, 17); disc('#fff2a8', sx, sy, 14); }); front(() => { if (n) { ctx.globalAlpha = n * .6; rect('#05030f', 0, 0, W, H); ctx.globalAlpha = 1; ring(sx, sy, 18, 90).forEach(([a, b]) => rect('#fff2a8', a, b, 2, 2)); } }); const q = { x: body.cx + 18, y: body.cy - 6, z: 1 }; front(() => spr(k < 1 ? 'cookie1' : 'cookie', q.x, q.y, 0, 1, q.z)); ctl.arms = true; hold(18, -6); wear('shades', { eyes: true }); yield* tell('смотреть только через очки', 1.6); const f = { ...q }; yield* during(2.6, (u, t) => { const e = ease2(u); q.x = f.x + (sx - f.x) * e; q.y = f.y + (sy - f.y) * e; q.z = 1 + e * 1.4; n = clamp((u - .7) / .3, 0, 1); lookAt(q); hum(t, 5, 330 - u * 200, 'sine', .07); }); yield* wait(1.4); yield* tell('полное. печенное. затмение', 1.9); const c = real(); if (c) yield* reply(c, 'я требую корону... доесть', 1.5); k = 0; noise(.08, .25, 1400); puff(sx + 10, sy, 12, { v: 50, c: ['#d9975a', '#9b5a35'] }); yield* during(1, u => { n = 1 - u; q.y += 60 * dT; }); yield* tell('солнце надкусило. вкус одобрен', 1.8);
 });
-walk('space', 'wSilence', 'слушает тишину', ['Самое тихое место', 'Погасить фонарь на Луне'], null, function* () {
+walk('space', 'wSilence', 'слушает тишину', ['Самое тихое место', 'Полминуты тишины на Луне'], null, function* () {
   ctl.dark = true; yield* at(W / 2); yield* tell('слышишь?', 1.3); radioSong = 'space'; ctl.eyes = 'wide'; yield* wait(1.4); yield* tell('вот и я не слышу', 1.5); lookAt({ x: W * .34, y: 40 }); ctl.eyes = null; yield* wait(1.4); yield* tell('там внизу наша комната. и лампа', 2); const c = real(); if (c) { lead(c, body.cx + 26); yield* wait(.6); yield* reply(c, 'подвинься. тоже хочу молчать', 1.7); } yield* during(3.4, (u, t) => { if (tick(t, 1.1)) { sfx(64, .16, 'sine', .22, 48); ctl.squash = .06; } ctl.squash *= .93; }); lookAt(null); ctl.eyes = 'happy'; yield* tell('с тобой и тишина не пустая', 2); emote('heart', 2); yield* wait(.8);
 });
 const ease2 = u => u * u * (3 - 2 * u), hop0 = () => { push(0, -50); };
@@ -5063,12 +5102,12 @@ paint('bulk', 9, 11, 'Db 4 6 4|Yb 4 0 8 5 1 5|EB 4 6 2 3|Rw 2 5 1 3');
 paint('cup', 13, 13, 'Ry 2 0 9 6|Ry 3 6 7 2|Ry 0 1 2 1|Ry 0 2 1 3|Ry 1 5 1 1|Ry 11 1 2 1|Ry 12 2 1 3|Ry 11 5 1 1|Ry 6 8 1 2|Rn 3 10 7 2|Rw 3 1 1 4|Ro 9 1 1 6');
 const ACH_PAY = 10, MEDAL_PAY = [0, 10, 15, 25];
 function ecoFrom(s) {
-  const n = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0, e = { earn: 0, spent: 0, own: [], set: {}, pals: {}, cups: 0, day: null, fed: 0, puz: '', puzN: 0, gift: '', bed: [null, null, null], crops: 0 };
+  const n = v => Number.isFinite(v) && v > 0 ? Math.floor(v) : 0, e = { earn: 0, spent: 0, own: [], set: {}, pals: {}, cups: 0, day: null, fed: 0, puz: '', puzN: 0, gift: '', bed: [null, null, null], crops: 0, kit: [], tricks: [] };
   if (!s || typeof s !== 'object') return e;
   e.earn = n(s.earn); e.spent = n(s.spent); e.cups = n(s.cups); e.own = (Array.isArray(s.own) ? s.own : []).filter(id => DECOR[id]);
   for (const k in SLOTS) if (e.own.includes((s.set || {})[k])) e.set[k] = s.set[k];
   for (const k in PALS2) { const p = (s.pals || {})[k]; if (p) e.pals[k] = { love: n(p.love), want: Number.isInteger(p.want) && PALS2[k].ask[p.want] ? p.want : null, bad: n(p.bad), i: n(p.i) }; }
-  e.fed = n(s.fed); e.crops = n(s.crops); e.bed = bedFrom(s.bed); e.puzN = n(s.puzN); for (const k of ['puz', 'gift']) if (typeof s[k] === 'string') e[k] = s[k].slice(0, 10); e.day = dayFrom(s.day); return e;
+  e.kit = (Array.isArray(s.kit) ? s.kit : []).filter(id => PAID[id]); e.tricks = (Array.isArray(s.tricks) ? s.tricks : []).filter(id => TRICKS[id]); e.fed = n(s.fed); e.crops = n(s.crops); e.bed = bedFrom(s.bed); e.puzN = n(s.puzN); for (const k of ['puz', 'gift']) if (typeof s[k] === 'string') e[k] = s[k].slice(0, 10); e.day = dayFrom(s.day); return e;
 }
 const bulks = () => Math.max(0, gotAch.size * ACH_PAY + mem.eco.earn - mem.eco.spent);
 const bulkWord = n => { const a = n % 100, b = n % 10; return a > 10 && a < 20 || b === 0 || b > 4 ? 'бульков' : b === 1 ? 'бульк' : 'булька'; };
@@ -5170,8 +5209,8 @@ function fillShop() {
   for (const t of ['Buy', 'Day', 'Cup']) { const on = t === shopTab; sEl('shop' + t).setAttribute('aria-selected', String(on)); sEl('shopPane' + t).hidden = !on; }
   sEl('bulkOut').textContent = `${bulks()} ${bulkWord(bulks())}`;
   if (shopTab === 'Buy') {
-    const s = sEl('shopSlot'), list = k => Object.keys(DECOR).filter(id => DECOR[id].slot === (WARE_OF[k] || k)); if (!s.options.length) for (const [name, ks] of RACKS) { const g = document.createElement('optgroup'); g.label = name; for (const k of ks) g.append(new Option('', k)); s.append(g); }
-    [...s.options].forEach(o => { o.textContent = `${SLOTS[o.value]}  ${list(o.value).filter(id => mem.eco.own.includes(id)).length}/${list(o.value).length}`; }); s.value = shopSlot; sEl('shopList').replaceChildren(...['', ...list(shopSlot)].map(id => card(shopSlot, id)));
+    const s = sEl('shopSlot'), list = k => WARES[k] ? Object.keys(WARES[k].list) : Object.keys(DECOR).filter(id => DECOR[id].slot === (WARE_OF[k] || k)); if (!s.options.length) for (const [name, ks] of RACKS) { const g = document.createElement('optgroup'); g.label = name; for (const k of ks) g.append(new Option('', k)); s.append(g); }
+    [...s.options].forEach(o => { o.textContent = WARES[o.value] ? WARES[o.value].label() : `${SLOTS[o.value]}  ${list(o.value).filter(id => mem.eco.own.includes(id)).length}/${list(o.value).length}`; }); s.value = shopSlot; sEl('shopList').replaceChildren(...WARES[shopSlot] ? list(shopSlot).map(id => wareCard(shopSlot, id)) : ['', ...list(shopSlot)].map(id => card(shopSlot, id)));
   } else if (shopTab === 'Day') fillDay(); else {
     sEl('cupWins').textContent = mem.eco.cups ? `Выиграно турниров: ${mem.eco.cups}` : 'Кубок пока ничей'; sEl('cupWho').textContent = `Соперники: ${cupRivals().map(r => r.name).join(', ')}. Три случайные мини-игры, за место дают очки.`; sEl('matchGo').disabled = sEl('cloneChess').disabled = !real(); sEl('matchHint').textContent = real() ? 'Слайм играет сам и может проиграть. В мяче можно помочь: нажми, когда мяч подлетает к нему.' : 'Нужен клон. Его делает клонирователь.';
     sEl('palList').replaceChildren(...Object.entries(PALS2).map(([k, p]) => { const li = document.createElement('li'), m = palMem(k); li.textContent = `${p.name}, ${PLACES[k].name.toLowerCase()}: ${m.love ? '♥'.repeat(Math.min(8, m.love)) : 'ещё не дружите'}`; return li; }));
@@ -5514,20 +5553,57 @@ sEl('albSnap').addEventListener('click', () => { draw(); snapShot(actName ? `С�
 </script>
 <script>
 'use strict';
+/* Товары для самого слайма: сильные вещи для крафта, забавы на один раз и трюки навсегда */
+const FUN = {
+  feast: { name: 'Дождь из печенья', cost: 15, icon: 'cookie', ach: 'Осадки в виде печенья', tip: 'накормит досыта', *run() { ctl.eyes = 'hearts'; ctl.mouth = 'big'; speak('ОНО ПАДАЕТ!', 1.6); const C = []; front(() => C.forEach(c => c.on && spr('cookie', c.x, c.y, c.r))); yield* during(5, (u, t) => { if (u < .8 && tick(t, 6)) C.push({ x: rand(12, W - 12), y: -6, r: 0, on: true }); let near = null; for (const c of C) { if (!c.on) continue; c.y = Math.min(FLOOR - 5, c.y + 90 * dT); c.r += dT * 4; if (Math.hypot(c.x - body.cx, c.y - body.cy) < BODYR() + 6) { c.on = false; noise(.04, .14, 1500); puff(c.x, c.y, 4, { c: ['#d9975a', '#9b5a35'], v: 40 }); } else if (!near || Math.abs(c.x - body.cx) < Math.abs(near.x - body.cx)) near = c; } if (near) { dir = Math.sign(near.x - body.cx) || dir; push(clamp((near.x - body.cx) * 4, -90, 90) * .2 - body.vx * .12, 0); if (body.ground && tick(t, 3)) launch(dir * 14, 10); } }); mood.hunger = 0; feel({ joy: .3, trust: .03 }); ctl.squash = .2; yield* tell('я круглее, чем был', 1.8); } },
+  spa: { name: 'День отдыха', cost: 15, icon: 'pillow', ach: 'Перезагрузка желе', tip: 'снимет злость, страх и усталость', *run() { ctl.form = 'flat'; ctl.eyes = 'closed'; ctl.mouth = 'smile'; speak('ммм... пузырьки', 2); yield* during(4.5, (u, t) => { ctl.squash = Math.sin(t * 2) * .06; if (tick(t, 7)) fx.push({ x: body.cx + rand(-16, 16), y: FLOOR - 4, vx: 0, vy: -rand(14, 30), g: 0, life: 1.4, c: pick(['#c0e6ff', '#ffffff', '#ffd0de']), r: pick([2, 3]), sway: 6 }); if (tick(t, 1.2)) sfx(pick(NOTES), .4, 'sine', .05); }); ctl.form = 'ball'; Object.assign(mood, { anger: 0, fear: 0, energy: 1, bore: Math.min(mood.bore, .2) }); feel({ joy: .15 }); ctl.eyes = 'happy'; yield* hop(0, 24); yield* tell('как новенький. свеженалитый', 1.7); } },
+  salute: { name: 'Большой салют', cost: 20, icon: 'popper', ach: 'Небо в крапинку', tip: 'двадцать залпов', *run() { ctl.eyes = 'wide'; lookAt({ x: W / 2, y: 20 }); speak('это всё мне?!', 1.6); for (let i = 0; i < 20; i++) { firework(rand(16, W - 16), rand(16, FLOOR * .6)); if (i % 5 === 4) push(0, -60); yield* wait(i > 14 ? .13 : .28); } ctl.eyes = 'hearts'; feel({ joy: .25, bore: -.5 }); yield* tell('у меня внутри тоже салют', 1.9); } },
+  float: { name: 'Невесомость', cost: 20, icon: 'balloon', ach: 'Пол необязателен', tip: 'двенадцать секунд полёта', *run() { speak('ой. пол, ты куда?', 1.6); ctl.grav = 0; ctl.eyes = 'wide'; yield* during(12, (u, t) => { const X = W / 2 + Math.sin(t * .7) * W * .3, Y = FLOOR * .55 + Math.sin(t * 1.1) * FLOOR * .2; push((X - body.cx) * .18 - body.vx * .06, (Y - body.cy) * .18 - body.vy * .06); ctl.lean = Math.sin(t) * .4; if (t > 3) ctl.eyes = 'happy'; if (tick(t, .25)) speak(pick(['я планета', 'тут мягко везде', 'не спускайте меня']), 1.6); }); ctl.lean = 0; ctl.grav = 1; yield* land(4); yield* tell('пол, я скучал', 1.5); feel({ joy: .2, bore: -.4 }); } },
+  giant: { name: 'Сироп роста', cost: 25, icon: 'juice', ach: 'Больше не маленький', tip: 'станет огромным ненадолго', *run() { speak('буль-буль-буль', 1); yield* during(1.2, u => { ctl.size = 1 + u * 2.4; }); ctl.eyes = 'angry'; ctl.mouth = 'grin'; yield* tell('Я ОГРОМНЫЙ', 1.6); for (let i = 0; i < 5; i++) { yield* hop((body.cx > W / 2 ? -1 : 1) * rand(18, 36), 12); room.shake = .8; noise(.2, .3, 200); puff(body.cx, FLOOR - 2, 12, { v: 80, c: ['#c9d3de', '#ffffff'] }); } ctl.eyes = 'wide'; yield* tell('ой, проходит...', 1.2); yield* during(1.2, u => { ctl.size = 3.4 - u * 2.4; }); ctl.size = 1; feel({ joy: .2, bore: -.4, fear: -.3 }); yield* tell('зато внутри я такой же', 1.6); } },
+  recipe: { name: 'Подсказка рецепта', cost: 20, icon: 'book', ach: 'Записка на полях', tip: 'назовёт обе детали', ok: () => nextCraft().length ? '' : 'всё уже собрано', *run() { const [a, b, r] = pick(nextCraft()); yield* tell('у меня записано...', 1.2); tag(`${nameOf(a)} + ${nameOf(b)}`, W / 2, FLOOR * .4, { cls: 'foe', life: 9, keep: true }); sfx(880, .2, 'triangle', .12, 1320); yield* tell(`получится: ${nameOf(r)}`, 3); } },
+  grow: { name: 'Удобрение', cost: 30, icon: 'leaf', ach: 'Два часа за секунду', tip: 'всё на грядке подрастёт на два часа', ok: () => beds().some(p => p && !ripe(p)) ? '' : 'на грядке нечему расти', *run() { beds().forEach(p => { if (p && !ripe(p)) p.t -= 2 * HOUR; }); remember(); ctl.eyes = 'happy'; emote('leaf', 4); yield* tell('растите большие. как я, только зелёные', 2.2); } },
+};
+const TRICKS = {
+  flip: { name: 'Сальто', cost: 60, icon: 'spring', ach: 'Через голову. То есть через всё', tip: 'переворот в воздухе', *run() { ctl.eyes = 'angry'; ctl.squash = .4; yield* wait(.45); ctl.squash = -.1; const d = body.cx < W / 2 ? 1 : -1; dir = d; launch(d * 26, 52); ctl.roll = d * 1.2; yield* land(); ctl.roll = 0; ctl.eyes = 'happy'; emote('star', 3); sfx(784, .15, 'triangle', .12, 1175); yield* tell(pick(['ап!', 'судьи, оценки?', 'все части на месте']), 1.3); } },
+  juggle: { name: 'Жонглирование', cost: 90, icon: 'ball', ach: 'Себя не уронил', tip: 'жонглирует своими каплями', *run() { ctl.arms = true; hold(14, 0); const c = pal; let n = 1; front(() => { for (let i = 0; i < n; i++) { const u = (time * .9 + i / n) % 1, X = body.cx - 18 + 36 * u, Y = body.cy - 4 - Math.sin(u * Math.PI) * 34; disc(c.outline, X, Y, 4); disc(c.base, X, Y, 3); rect(c.light, X - 1, Y - 2, 1, 1); } }); ctl.eyes = 'wide'; lookAt({ x: body.cx, y: body.cy - 40 }); yield* during(5, (u, t) => { n = 1 + Math.min(4, Math.floor(t)); hold(14, Math.sin(t * 11) * 4); ctl.free = { x: -14, y: -Math.sin(t * 11) * 4 }; if (tick(t, 3.6)) sfx(500 + n * 80, .05, 'triangle', .07); }); n = 0; ctl.arms = false; ctl.eyes = 'happy'; yield* tell('и ни одной капли на полу', 1.6); } },
+  moon: { name: 'Лунная походка', cost: 110, icon: 'hatTop', ach: 'Вперёд, но назад', tip: 'едет спиной вперёд', *run() { wear('hatTop', { sink: 5 }); const d = body.cx < W / 2 ? 1 : -1; ctl.arms = true; hold(12, -10); yield* during(3.2, (u, t) => { dir = -d; push(d * 34 - body.vx, 0); ctl.lean = -d * .16; ctl.squash = Math.abs(Math.sin(t * 6)) * .07; if (tick(t, 4)) { sfx(tick(t, 2) ? 98 : 147, .08, 'square', .08); noise(.03, .07, 3000); } }); push(-body.vx, 0); ctl.lean = 0; launch(0, 18); yield* land(); ctl.eyes = 'happy'; yield* tell('хи!', .9); } },
+  magic: { name: 'Исчезновение', cost: 140, icon: 'wand', ach: 'А где слайм?', tip: 'пропадёт и появится в другом месте', *run() { wear('hatWizard', { sink: 6 }); yield* tell('смотри внимательно', 1.3); poof(body.cx, body.cy, 24); sfx(900, .3, 'triangle', .12, 200); ctl.hidden = true; const X = body.cx < W / 2 ? W * .76 : W * .24; yield* wait(1.4); moveBody(X - body.cx, FLOOR - 40 - body.cy); push(-body.vx, -body.vy); poof(X, FLOOR - 40, 24); sfx(300, .3, 'triangle', .12, 1200); ctl.hidden = false; ctl.eyes = 'happy'; yield* land(); yield* tell('та-дам! я был в подвале', 1.7); } },
+};
+const WARES = {
+  gear: { list: PAID, label: () => `Вещи для крафта  ${mem.eco.kit.length}/${Object.keys(PAID).length}` },
+  fun: { list: FUN, label: () => 'Забавы на один раз' },
+  trick: { list: TRICKS, label: () => `Трюки  ${mem.eco.tricks.length}/${Object.keys(TRICKS).length}` },
+};
+RACKS.unshift(['Слайму в руки', ['gear', 'fun', 'trick']]);
+const wareNow = (gen, name) => { shopDlg.close(); if (held) letGo(false); setAct(null); setAct(gen, name, 'cursor'); };
+function wareCard(kind, id) {
+  const w = kind === 'gear' ? { name: ITEMS[id].name, cost: PAID[id], icon: id } : WARES[kind].list[id], own = kind === 'gear' ? mem.eco.kit.includes(id) : kind === 'trick' && mem.eco.tricks.includes(id), miss = own ? 0 : w.cost - bulks(), no = w.ok ? w.ok() : '', b = document.createElement('button'), c = document.createElement('canvas'), n = document.createElement('b'), t = document.createElement('small'), s = document.createElement('small'), uses = kind === 'gear' ? CHAINS.flatMap(q => q.steps).filter(q => q[0] === id || q[1] === id).length : 0;
+  c.width = 62; c.height = 42; ctxSwap(c.getContext('2d'), () => { rect('#b1cad9', 0, 0, 62, 42); rect('#4d7ea8', 0, 34, 62, 8); const q = SPR[w.icon], z = q.height > 17 || q.width > 28 ? 1 : 2; spr(w.icon, 31, 34 - q.height * z / 2, 0, 1, z); });
+  b.type = 'button'; b.dataset.id = id; b.className = own ? 'own' : miss > 0 || no ? 'shut' : ''; b.disabled = kind === 'gear' && own || !own && (miss > 0 || !!no); n.textContent = w.name[0].toUpperCase() + w.name.slice(1); t.textContent = kind === 'gear' ? `рецептов: ${uses}` : w.tip; t.className = 'tip';
+  s.textContent = own ? kind === 'gear' ? 'уже в меню' : 'показать' : no || (miss > 0 ? `${w.cost}, не хватает ${miss}` : `купить за ${w.cost}`); b.append(c, n, t, s); b.addEventListener('click', () => buyWare(kind, id)); return b;
+}
+function buyWare(kind, id) {
+  const e = mem.eco; if (kind === 'trick' && e.tricks.includes(id)) { wareNow(TRICKS[id].run(), 'показывает трюк'); return; } const w = WARES[kind].list[id], cost = kind === 'gear' ? w : w.cost; if (kind === 'gear' && e.kit.includes(id) || bulks() < cost || w.ok && w.ok()) return;
+  e.spent += cost; sfx(700, .1, 'square', .08, 1200); setTimeout(() => sfx(1320, .2, 'triangle', .12), 90); feat('buy');
+  if (kind === 'gear') { e.kit.push(id); feat('gear1'); if (e.kit.length === Object.keys(PAID).length) feat('gearAll'); remember(); refreshBar(); markPairs(); checkAch(); fillShop(); speak(`${nameOf(id)}! теперь моё. ищи в меню`, 2.4); sEl('shopSlot').focus(); return; }
+  if (kind === 'trick') { e.tricks.push(id); feat('trick:' + id); } else feat('fun:' + id); remember(); checkAch(); wareNow(w.run(), kind === 'trick' ? 'показывает трюк' : 'радуется покупке');
+}
+</script>
+<script>
+'use strict';
 /* Соседи. Живут каждый в своём месте, загадывают, что им принести, и платят бульками.
    Вещь надо поднести соседу; кто промахнулся дважды, увидит подсказку */
-const palEars = (o, X, Y) => { const c = PALS[o.pal]; for (const s of [-1, 1]) for (let i = 0; i < 6; i++) rect(i < 5 ? c[2] : c[0], X + s * 6 - 3 + i / 2, Y - 8 - i, 6 - i, 1); for (const s of [-1, 1]) { rect(c[3], X + s * 7 - (s < 0 ? 5 : 0), Y + 1, 5, 1); rect(c[3], X + s * 7 - (s < 0 ? 5 : 0), Y + 3, 5, 1); } const t = Math.sin(time * 2) * 3; for (let i = 0; i < 9; i++) rect(c[2], X + 9 + i * .7, Y + 6 - i + Math.sin(i * .5) * t * .4, 2, 2); };
-const palQuills = (o, X, Y) => { for (let i = 0; i < 13; i++) { const a = -Math.PI * .02 + i / 12 * Math.PI * .95 - Math.PI * .5, d = 10 + i % 2 * 2; for (let k = 6; k < d; k++) rect(k > 9 ? '#3a1c33' : '#7a4630', X + Math.cos(a) * k, Y - 1 + Math.sin(a) * k, 2, 2); } rect('#2b1024', X - 9, Y + 1, 2, 2); };
+const palQuills = (o, X, Y) => { const s = -(o.dir || -1); for (let i = 0; i < 13; i++) { const a = -Math.PI * .02 + i / 12 * Math.PI * .95 - Math.PI * .5, d = 10 + i % 2 * 2; for (let k = 6; k < d; k++) rect(k > 9 ? '#3a1c33' : '#7a4630', X + s * Math.cos(a) * k - (s < 0 ? 1 : 0), Y - 1 + Math.sin(a) * k, 2, 2); } rect('#2b1024', X - s * 9 - (s < 0 ? 1 : 0), Y + 1 + (Math.sin(time * 9) > .8 ? -1 : 0), 2, 2); };
 const PALS2 = {
-  yard: { name: 'Фыр', k: .8, gift: 'g_hog', look: { r: 9, pal: ['#3a1c33', '#c08457', '#d9a066', '#f3dfb4'], over: palQuills }, at: () => [W * .66, FLOOR],
+  yard: { name: 'Фыр', k: .8, gift: 'g_hog', look: { r: 9, pal: ['#3a1c33', '#c08457', '#d9a066', '#f3dfb4'], over: palQuills }, at: () => [W * .66, FLOOR], roam: () => [W * .52, W * .74],
     hi: ['фыр. дело есть', 'фыр-фыр. поможешь?', 'я тут подумал...'], idle: ['пока всё есть. фыр', 'сижу, шуршу', 'зайди попозже, придумаю'], thanks: ['оно! фыр от счастья', 'в норку унесу', 'ты добрый. и круглый'], no: ['не то. фыр', 'уколю. шучу. но не то'],
     chat: [['как колется?', 'с душой'], ['можно обнять?', 'на свой страх и риск'], ['что под листьями?', 'секреты. и жуки'], ['ты подушечка?', 'я личность']],
     ask: [['umbrella', 'раскрывается, когда небо плачет'], ['melon', 'зелёный шар, а внутри закат'], ['torch', 'палка с маленьким солнцем'], ['water', 'её пьют цветы. и я'], ['pillow', 'мягкая. на ней смотрят сны'], ['bubbles', 'шарики, которые боятся моих иголок'], ['cookie', 'круглое, хрустит, в точечку'], ['leash', 'верёвка, с ней гуляют вдвоём']] },
-  roof: { name: 'Труба', k: 1, gift: 'g_cat', look: { r: 9, pal: 'soot', over: palEars, iris: '#4fae5b' }, at: () => [(plats[1].x0 + plats[1].x1) / 2, plats[1].y],
+  roof: { name: 'Труба', k: 1, gift: 'g_cat', look: { r: 9, pal: 'soot', over: catEars, under: catTail, iris: '#4fae5b' }, at: () => [(plats[1].x0 + plats[1].x1) / 2, plats[1].y], roam: () => [plats[1].x0 + 10, plats[1].x1 - 10],
     hi: ['мяу. ты вовремя', 'у меня к тебе мур-мур-дело', 'слушай сюда, желе'], idle: ['я сплю. не видно?', 'мне ничего не надо. пока', 'труба тёплая. уйди'], thanks: ['мур. запишу тебя в хорошие', 'приемлемо. даже очень', 'можешь меня погладить. раз'], no: ['ты издеваешься? мяу', 'уронила бы это с крыши'],
     chat: [['что внизу?', 'всё, что я уронила'], ['ты одна живёшь?', 'с городом'], ['а мыши?', 'мы в мирном договоре'], ['научишь мурчать?', 'ты и так булькаешь']],
     ask: [['rod', 'палка, на которой приезжает рыба'], ['ball', 'круглый, убегает, если тронуть лапой'], ['gum', 'жуёшь, а съесть нельзя'], ['radio', 'коробка, в ней живут чужие голоса'], ['telescope', 'труба, но не я, а для звёзд'], ['coffee', 'чёрное, горячее, после него не спят'], ['specs', 'два окошка на нос'], ['key', 'маленький, а дверь его слушается']] },
-  space: { name: 'Пых', k: 1.1, gift: 'g_ufo', look: { r: 9, pal: 'green', hat: 'hatAntenna', sink: 4 }, at: () => [W * .68, FLOOR],
+  space: { name: 'Пых', k: 1.1, gift: 'g_ufo', look: { r: 9, pal: 'green', hat: 'hatAntenna', sink: 4 }, at: () => [W * .68, FLOOR], roam: () => [W * .6, W * .8],
     hi: ['приём, круглый', 'моя тарелка просит помощи', 'пых. изучаю землян'], idle: ['данные собраны. отдыхаю', 'сигнала нет. и хорошо', 'считаю кратеры. пых'], thanks: ['образец принят!', 'отправлю маме. она в другой галактике', 'земляне лучше, чем в отчёте'], no: ['это не соответствует описанию', 'ошибка. пых'],
     chat: [['тебе не одиноко?', 'я звоню тебе. сейчас'], ['какая у вас погода?', 'метан, местами кисель'], ['у вас есть слаймы?', 'у нас ты в учебнике'], ['ты надолго?', 'лет на триста']],
     ask: [['phone', 'говоришь в него, а отвечают далеко'], ['battery', 'еда для роботов'], ['cactus', 'растение, которое не обнимают'], ['hourglass', 'время, только сыплется'], ['ice', 'вода, которая задумалась'], ['magnet', 'подкова, её любит железо'], ['duck', 'жёлтая, плавает, крякает'], ['camera', 'один глаз, а помнит всё']] },
@@ -5537,12 +5613,12 @@ const LOVE_GIFT = 3, LOVE_MAX = 8; let pal1 = null, palRest = {};
 /* Кто сейчас рядом. На время сцен и игр сосед отходит, чтобы не было двух ёжиков */
 function palHere() {
   const p = PALS2[room.place]; if (!p || gameOn || cup || actKind === 'ref') return null;
-  if (pal1 && pal1.id !== room.place && pal1.tag) untag(pal1.tag); if (!pal1 || pal1.id !== room.place) pal1 = { ...p.look, id: room.place, sq: 0, blink: 2, talk: 0, eyes: 'open', mouth: 'smile', dir: 1, up: 12, glad: 0, tag: null }; [pal1.x, pal1.y] = p.at(); return pal1;
+  if (pal1 && pal1.id !== room.place && pal1.tag) untag(pal1.tag); if (!pal1 || pal1.id !== room.place) pal1 = { ...p.look, id: room.place, sq: 0, blink: 2, talk: 0, eyes: 'open', mouth: 'smile', dir: -1, up: 12, glad: 0, tag: null, x: p.at()[0], hop: 0, vy: 0, go: null, wait: 2, prey: null }; const [a, b] = p.roam(); pal1.x = clamp(pal1.x, a, Math.max(a, b)); pal1.y = p.at()[1] - pal1.hop; return pal1;
 }
 function palSay(n, text, t = 3) { if (n.tag) untag(n.tag); const g = n.tag = tag(text, n.x, n.y, { cls: 'foe', life: t, keep: true, follow: () => [n.x, n.y - n.r * 2 - n.up - 6] }); n.talk = Math.min(t, say3(n, text) || 1); void g; }
 function palTap(n) {
   const p = PALS2[n.id], m = palMem(n.id); n.sq = .25; feat('pal:' + n.id);
-  if (m.want === null) { if (time < (palRest[n.id] || 0)) { palSay(n, pick(p.idle)); return; } m.want = m.i++ % p.ask.length; m.bad = 0; remember(); palSay(n, pick(p.hi), 1.4); setTimeout(() => { if (palHere() === n && m.want !== null) palSay(n, p.ask[m.want][1], 5); }, 1400); return; }
+  if (m.want === null) { if (time < (palRest[n.id] || 0)) { palSay(n, pick(p.idle)); return; } do m.want = m.i++ % p.ask.length; while (locked(p.ask[m.want][0])); m.bad = 0; remember(); palSay(n, pick(p.hi), 1.4); setTimeout(() => { if (palHere() === n && m.want !== null) palSay(n, p.ask[m.want][1], 5); }, 1400); return; }
   palSay(n, m.bad > 1 ? `ну ${nameOf(p.ask[m.want][0])} же` : p.ask[m.want][1], 5);
 }
 function palTake(n, it) {
@@ -5550,18 +5626,31 @@ function palTake(n, it) {
   if (m.love === LOVE_GIFT) giftDecor(p.gift, `Подарок, ${p.name}`); if (m.love === LOVE_MAX) feat('bff:' + n.id); remember(); checkAch();
 }
 const palAt = (X, Y) => { const n = palHere(); return n && Math.hypot(n.x - X, n.y - n.r - Y) < n.r + 5 ? n : null; };
+/* На что сосед сейчас смотрит: курсор рядом, вещь в полёте, иначе слайм */
+function palWatch(n) { const mouse = ptr.seen && ago(ptr.movedAt) < 2 && Math.hypot(ptr.x - n.x, ptr.y - n.y) < 90; if (mouse) return { x: ptr.x, y: ptr.y, k: 'mouse' }; const it = items.find(i => i.state !== 'gone' && Math.hypot(i.vx || 0, i.vy || 0) > 40 && Math.hypot(i.x - n.x, i.y - n.y) < 110); if (it) return { x: it.x, y: it.y, k: 'item' }; const c = real(); if (c && Math.abs(c.x - n.x) < Math.abs(body.cx - n.x)) return { x: c.x, y: c.y - c.r, k: 'clone' }; return { x: body.cx, y: body.cy, k: 'slime' }; }
+function palLive(n, dt) {
+  n.vy -= 420 * dt; n.hop += n.vy * dt; if (n.hop <= 0) { if (n.vy < -60) n.sq = .2; n.hop = 0; n.vy = 0; } const see = palWatch(n), dx = see.x - n.x, [a, b] = PALS2[n.id].roam(); n.look = see; n.alert = false;
+  if (n.talk > 0 || n.stay > time) { n.go = null; n.dir = Math.sign(body.cx - n.x) || n.dir; return; }
+  if (n.id === 'roof' && n.hop === 0 && see.k !== 'slime' && Math.abs(dx) < 46 && see.y > n.y - 60) {   // охотится: припадает, потом прыгает
+    n.dir = Math.sign(dx) || n.dir; n.alert = true; n.prey = (n.prey || 0) + dt; n.sq = .16 + Math.sin(time * 26) * .03; if (n.prey > .9) { n.prey = -1.4; n.vy = 115; n.go = clamp(see.x, a, b); n.sq = -.25; sfx(620, .08, 'triangle', .07, 900); feat('hunt'); } return;
+  }
+  if (n.id === 'yard' && see.k === 'item' && Math.abs(dx) < 40 && !(n.ball > 0)) { n.ball = 1.6; n.sq = .3; } n.ball = (n.ball || 0) - dt; if (n.ball > 0) { n.go = null; return; }   // ёжик пугается и сжимается
+  if (n.go !== null) { const g = n.go - n.x, v = (n.id === 'roof' ? n.hop ? 60 : 16 : n.id === 'yard' ? 12 : 20) * dt; n.dir = Math.sign(g) || n.dir; if (Math.abs(g) <= v) { n.go = null; n.wait = rand(2, 6); } else { n.x += Math.sign(g) * v; if (n.hop === 0 && n.id !== 'space' && Math.floor(time * 5) !== Math.floor((time - dt) * 5)) n.vy = 42; } }
+  else if ((n.wait -= dt) < 0) { if (Math.random() < .3) { n.wait = rand(1, 2); n.vy = 70; n.sq = -.15; } else n.go = rand(a, b); } else if (n.hop === 0) n.dir = Math.sign(dx) || n.dir;
+  if (n.id === 'space' && n.hop < 3 && n.vy <= 0) n.vy = 34;   // на Луне всё подпрыгивает
+}
 function stepPals(dt) {
   const n = palHere(); if (!n) { if (pal1 && pal1.tag) { untag(pal1.tag); pal1.tag = null; } return; } const m = palMem(n.id), p = PALS2[n.id];
-  n.blink -= dt; if (n.blink < -.12) n.blink = rand(2, 5); n.shut = n.blink < 0; n.talk -= dt; n.glad -= dt; n.sq -= n.sq * ease(8, dt); n.eyes = n.shut ? 'closed' : n.glad > 0 ? 'happy' : n.id === 'roof' && m.want === null && n.talk <= 0 ? 'sleepy' : 'open';
+  n.blink -= dt; if (n.blink < -.12) n.blink = rand(2, 5); n.shut = n.blink < 0; n.talk -= dt; n.glad -= dt; n.sq -= n.sq * ease(8, dt); palLive(n, dt); n.eyes = n.ball > 0 ? 'closed' : n.alert ? 'wide' : n.shut ? 'closed' : n.glad > 0 ? 'happy' : n.id === 'roof' && m.want === null && n.talk <= 0 && n.wait > 3 ? 'sleepy' : 'open';
   if (m.want === null) return; const want = p.ask[m.want][0];
   for (const it of [...items]) { if (it.state !== 'loose' && it.state !== 'drag' || Math.hypot(it.x - n.x, it.y - n.y + n.r) > n.r + it.r + 4) continue; if (it.id === want) { palTake(n, it); return; } if (it.state === 'loose' && it.nope !== m.i) { it.nope = m.i; m.bad++; n.sq = .2; palSay(n, m.bad > 1 ? `не то. нужна вещь: ${nameOf(want)}` : pick(p.no), 3); it.vx = -90; it.vy = -110; it.cool = 2; sfx(200, .15, 'square', .1, 120); remember(); } }
 }
 function drawPals() {
-  const n = palHere(); if (!n) return; if (n.y >= FLOOR) shadow(n.x, n.r, n.y); blob({ ...n, blink: 0 }); const m = palMem(n.id); if (n.talk > 0 || n.tag && tags.includes(n.tag)) return;
+  const n = palHere(); if (!n) return; if (n.y + n.hop >= FLOOR) shadow(n.x, n.r, n.y); blob({ ...n, blink: 0 }); const m = palMem(n.id); if (n.talk > 0 || n.tag && tags.includes(n.tag)) return;
   if (m.want !== null) { const id = PALS2[n.id].ask[m.want][0], Y = n.y - n.r * 2 - 17 + Math.sin(time * 3) * 1.5; if (m.bad > 1) spr(id, n.x, Y); else spr('ask', n.x, Y); } else if (time > (palRest[n.id] || 0)) spr('bang', n.x, n.y - n.r * 2 - 14 + Math.sin(time * 4) * 1.5);
 }
 function* palChat() {
-  const n = palHere(); if (!n) return; yield* goTo(clamp(n.x - 30, 18, W - 18), 10, 7); facing(n); const [a, b] = pick(PALS2[n.id].chat); yield* tell(a, 1.7); if (palHere() !== n) return; palSay(n, b, 2.2); yield* wait(2.3); ctl.eyes = 'happy'; emote('heart', 1); feel({ joy: .07, bore: -.2 }); yield* wait(.6);
+  const n = palHere(); if (!n) return; n.stay = time + 12; yield* goTo(clamp(n.x - 30, 18, W - 18), 10, 7); facing(n); const [a, b] = pick(PALS2[n.id].chat); yield* tell(a, 1.7); if (palHere() !== n) return; palSay(n, b, 2.2); yield* wait(2.3); ctl.eyes = 'happy'; emote('heart', 1); feel({ joy: .07, bore: -.2 }); yield* wait(.6); n.stay = 0;
 }
 </script>
 <script>
@@ -5578,7 +5667,8 @@ const ago = t => time - t;
 try {
   const s = JSON.parse(localStorage.getItem('slime') || '{}');
   if (typeof s.trust === 'number') mood.trust = clamp(s.trust, .15, 1);
-  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.eco = ecoFrom(s.eco); mem.place = s.place; (s.tricks || []).forEach(k => { mem.tricks.add(k === 'chessbox:играет сам с собой и жульничает' ? 'chessbox:двигает фигуры, пока ты не смотришь' : k); }); mem.xp = s.xp ?? mem.tricks.size * 2;
+  mem.met = s.met || 0; mem.clone = s.clone; mem.best = s.best; mem.eco = ecoFrom(s.eco); mem.place = s.place; if (!(s.eco && s.eco.kit)) mem.eco.kit = Object.keys(PAID).filter(id => (s.tricks || []).some(k => k.startsWith(id + ':')));   // чем уже играли, то остаётся
+  (s.tricks || []).forEach(k => { mem.tricks.add(k === 'chessbox:играет сам с собой и жульничает' ? 'chessbox:двигает фигуры, пока ты не смотришь' : k); }); mem.xp = s.xp ?? mem.tricks.size * 2;
 } catch { /* память недоступна, знакомимся заново */ }
 if (!mem.eco) mem.eco = ecoFrom();
 function remember() { try { localStorage.setItem('slime', JSON.stringify({ trust: mood.trust, met: mem.met + 1, xp: mem.xp, tricks: [...mem.tricks], best: mem.best, eco: mem.eco, place: room.place, clone: (c => c ? { name: c.name, char: c.char, pal: c.pal, love: c.love, own: c.own } : null)(clones.find(c => !c.tmp)) })); } catch { /* не страшно */ } }
@@ -5676,7 +5766,7 @@ function letGo(say = true) {
 }
 let bagOf = '';
 function playItem() {
-  const it = held, all = ITEMS[it.id].acts;
+  const it = held, all = ITEMS[it.id].acts.filter(q => room.place === 'room' && !deskFree() || !/room\.lampX/.test(q.f)); bag = bag.filter(q => all.includes(q));   // лампа есть только в комнате
   let a;
   if (bagOf !== it.id) { bagOf = it.id; bag = []; plays = 0; }
   if (plays && cursorNear() && mood.trust > .4 && mood.anger < .5 && Math.random() < .13) { plays++; setAct(rideCursor(), 'катается на курсоре', 'item'); return; }
@@ -5721,11 +5811,11 @@ const IDLE = [
   ['пытается съесть курсор', () => cursorNear() ? .3 + mood.hunger : 0, () => eatCursor(), 'cursor'],
   ['дразнит курсор', () => cursorNear() ? .7 * mood.joy * (1 - mood.fear) : 0, () => teaseCursor(), 'cursor'],
   ['крутится вокруг курсора', () => cursorNear() ? .5 * mood.joy * mood.energy : 0, () => spinCursor(), 'cursor'],
-  ['достаёт реквизит', () => 1.3 + mood.bore * 3, () => stageProps(), 'item'],
+  ['достаёт реквизит', () => ago(propAt) > 45 ? 1.3 + mood.bore * 1.8 : 0, () => stageProps(), 'item'],
   ['вспоминает сцену', () => withClone(() => 1), function* () { yield* refRun(nextRef()); }, 'ref'],
   ['предлагает партию', () => cursorNear() && !(offerT > time) ? .25 + mood.bore * .7 : 0, () => offerChess(), 'item'],
   ...PAIRLIFE,
-  ['что-то мастерит сам', () => craftWait < 0 && items.length < 5 ? .6 + mood.bore * 1.5 : 0, () => selfCraft(), 'item'],
+  ['что-то мастерит сам', () => craftWait < 0 && items.length < 5 ? .35 + mood.bore * .9 : 0, () => selfCraft(), 'item'],
   ['гуляет', () => .9 * mood.energy, function* () { yield* goTo(rand(20, W - 20), 10, 5); }],
   ['катится колобком', () => .7 * mood.joy * mood.energy, function* () { const d = body.cx < W / 2 ? 1 : -1; dir = d; ctl.eyes = 'happy'; ctl.roll = d; yield* during(2, () => { if (body.cx > W - 20 || body.cx < 20) ctl.roll = 0; }); ctl.roll = 0; yield* wait(.6); feel({ joy: .04, bore: -.1 }); }],
   ['залезает на пуфик', () => .5 + (1 - mood.energy), function* () { yield* ontoPouf(); ctl.squash = .1; yield* wait(1); if (mood.energy < .45) yield* sleep(); else { chatter(); yield* wait(2.5); } }],
@@ -5735,6 +5825,7 @@ const IDLE = [
   ['болтает с соседом', () => palHere() ? .9 : 0, palChat],
   ['играет с клоном', () => matchT < 0 && real() ? 1 : 0, () => matchRun(), 'ref'],
   ['ухаживает за грядкой', () => room.place === 'yard' && beds().some(Boolean) ? beds().some(p => p && thirsty(p)) ? 1.8 : .7 : 0, tendBeds],
+  ['показывает трюк', () => mem.eco.tricks.length ? .8 * mood.joy : 0, () => TRICKS[pick(mem.eco.tricks)].run()],
   ['играет с питомцем', () => petHere() ? .9 : 0, petPlay],
   ['выгуливает питомца', () => petHere() ? .45 * mood.energy : 0, petWalk],
   ['радуется празднику', () => holiday() ? has('feat:holi:' + holiday()) ? .35 : 2 : 0, holidayLife],
@@ -5742,7 +5833,7 @@ const IDLE = [
   ['гоняется за бабочкой', () => room.place === 'yard' ? 1 : 0, function* () { const b = { x: clamp(body.cx + away() * 50, 20, W - 20), y: body.cy - 18 }; prop({ draw: () => { const w = Math.sin(time * 18) > 0 ? 3 : 1; rect('#ffd24a', b.x - w, b.y - 2, w, 3); rect('#ffd24a', b.x + 1, b.y - 2, w, 3); rect('#3a1c33', b.x, b.y - 2, 1, 4); } }); lookAt(b); ctl.eyes = 'wide'; for (let i = 0; i < 5; i++) { const X = clamp(b.x + rand(-60, 60), 16, W - 16), Y = body.cy - rand(14, 44), x0 = b.x, y0 = b.y; yield* hop(clamp(b.x - body.cx, -34, 34), 18); yield* during(.4, u => { b.x = x0 + (X - x0) * u; b.y = y0 + (Y - y0) * u; }); } yield* during(1, u => { b.x += (body.cx - b.x) * dT * 5; b.y += (body.top - 3 - b.y) * dT * 5; }); ctl.eyes = 'happy'; yield* tell('я цветок', 1.6); feel({ joy: .06, bore: -.1 }); }],
   ['смотрит на город', () => room.place === 'roof' ? 1 : 0, function* () { yield* goTo(W * .4, 12, 6); lookAt({ x: W * .75, y: FLOOR - 50 }); yield* wait(1); yield* tell(pick(['вон то окно моргнуло', 'кто-то там тоже не спит', 'я махнул. вдруг увидят', 'сколько ламп! и все не мои']), 1.8); yield* wait(1); feel({ bore: -.1 }); }],
   ['прыгает по Луне', () => room.place === 'space' ? 1.2 : 0, function* () { ctl.eyes = 'happy'; for (let i = 0; i < 3; i++) yield* hop(away() * rand(20, 50), rand(34, 70)); yield* tell(pick(['маленький шлёп для слайма', 'я почти не падаю', 'тут даже скука лёгкая']), 1.7); feel({ joy: .06, bore: -.12 }); }],
-  ['щёлкает лампой', () => room.place !== 'room' ? .12 : room.lamp ? .22 : 1, function* () { yield* goTo(room.lampX - 22, 9, 8); lookAt({ x: room.lampX, y: FLOOR - 54 }); yield* wait(.3); yield* hop(6, 32); room.lamp = !room.lamp; sfx(1300, .04, 'square', .08); line('lamp'); yield* wait(.6); }],
+  ['щёлкает лампой', () => room.place !== 'room' ? 0 : room.lamp ? .22 : 1, function* () { yield* goTo(room.lampX - 22, 9, 8); lookAt({ x: room.lampX, y: FLOOR - 54 }); yield* wait(.3); yield* hop(6, 32); room.lamp = !room.lamp; sfx(1300, .04, 'square', .08); line('lamp'); yield* wait(.6); }],
   ['делает зарядку', () => .4 * mood.energy + mood.bore * .4, function* () { for (const f of ['tall', 'flat', 'cube', 'star'].sort(() => Math.random() - .5).slice(0, 3)) { ctl.form = f; sfx(rand(300, 500), .1, 'triangle', .08); yield* wait(.8); } ctl.form = 'ball'; yield* hop(0, 20); feel({ bore: -.1 }); }],
   ['корчит рожи', () => mood.bore * mood.trust, function* () { lookAt(null); for (let i = 0; i < 4; i++) { ctl.mouth = pick(['tongue', 'zig', 'big', 'smirk']); ctl.eyes = pick(['wide', 'happy', 'sleepy', 'angry']); face.shake = .25; babble(); yield* wait(.7); } }],
   ['размышляет', () => .6, function* () { lookAt({ x: body.cx + 20, y: body.cy - 50 }); ctl.mouth = 'flat'; yield* wait(.7); chatter(); yield* wait(3); }],
@@ -5824,7 +5915,7 @@ function think(dt) {
     if (held && mood.anger > .7) { const it = held, c = target(); faceTo(c.x); it.state = 'loose'; held = null; it.cool = 8; it.vx = Math.sign(c.x - body.cx) * 220; it.vy = -90; line('anger'); feel({ anger: -.15 }); idleT = 1; }
     else if (held && partner() && Math.random() < .55) setAct(bringPartner(partner()), 'что-то придумал', 'item');
     else if (held) playItem();
-    else { const list = IDLE.map(b => [b, Math.max(0, b[1]()) * (b[0] === mem.did ? .25 : 1)]), b = weighted(list); mem.did = b[0]; setAct(b[2](), b[0], b[3]); }
+    else { const list = IDLE.filter(b => !desk || !DESK_OFF.includes(b[0])).map(b => [b, Math.max(0, b[1]()) * (b[0] === mem.did ? .25 : 1)]), b = weighted(list); mem.did = b[0]; setAct(b[2](), b[0], b[3]); }
   }
   if (ptr.item && !held && !ptr.held && !['beg', 'ref'].includes(actKind) && actKind !== 'react' && mood.fear < .6 && mood.anger < .6) setAct(beg(ptr.item), 'тянется за вещью', 'beg');
   // подарок коснулся слайма
@@ -5832,7 +5923,7 @@ function think(dt) {
   if (held && !ptr.held) for (const it of items) if ((it.state === 'loose' && it.thrown > 0 || it.state === 'drag' && ago(it.born || 0) > .15 && (comboOf(held.id, it.id) || held.id === 'cloner' || it.id === 'cloner')) && Math.hypot(it.x - body.cx, it.y - body.cy) < BODYR() + it.r) { it.thrown = 0; if (ptr.item === it) ptr.item = null; give(it); break; }
 
   if ((talkT -= dt) < 0) { talkT = rand(9, 17) * [1, 2.4, 1, .4][opts.talk]; if (!ptr.held && bubble.t <= 0 && actKind === 'idle' && ctl.eyes !== 'closed') chatter(); }
-  carry(dt); stepClones(dt); stepTriggers(dt); stepGames(dt); stepPlace(dt); stepPals(dt); stepPet(dt); stepGarden(); stepAlbum(); stepShop(); matchT -= dt; stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
+  carry(dt); stepClones(dt); if (!desk) { stepTriggers(dt); stepGames(dt); } stepPlace(dt); stepPals(dt); stepPet(dt); stepGarden(); stepAlbum(); stepShop(); matchT -= dt; stepStage(dt); stepHat(dt); stepToast(dt); stepGaze(dt); stepHands(dt); stepPalette(dt); showHud(dt);
 }
 function carry(dt) {
   if (ctl.off) {   // вторая рука
@@ -5862,10 +5953,10 @@ const bars = HUD.map(([k, n, c]) => {
 function showHud(dt) {
   for (const b of bars) { const v = Math.round((b[0] === 'grow' ? growth() : mood[b[0]]) * 24) / 24; if (v !== b[2]) { b[2] = v; b[1].style.transform = `scaleX(${v})`; } }
   const d = ptr.held ? face.shake > .4 ? 'взбалтывается' : 'висит в воздухе' : face.dizzy > 0 ? 'собирает лицо' : act ? actName : held ? 'придумывает, что сделать' : 'осматривается';
-  const d2 = room.place === 'room' ? d : d.replace('пуфик', PLACES[room.place].seat).replace('лампой', 'фонарём'); if (doingEl.textContent !== d2) doingEl.textContent = d2;
+  const d2 = room.place === 'room' ? d : d.replace('пуфик', PLACES[room.place].seat); if (doingEl.textContent !== d2) doingEl.textContent = d2;
   if (bubble.t > 0) {
     bubble.t -= dt; if (bubble.talk > 0) { bubble.talk -= dt; }
-    const cx = body.cx * P, x0 = clamp(cx - bubble.w / 2, 8, innerWidth - bubble.w - 8); let Y = (body.top - 6) * P - bubble.h - 8;
+    const cx = body.cx * P, x0 = clamp(cx - bubble.w / 2, 8, viewW() - bubble.w - 8); let Y = (body.top - 6) * P - bubble.h - 8;
     const under = Y < 8; if (under) Y = body.bottom * P + 16;
     sayEl.classList.toggle('under', under); sayEl.style.transform = `translate(${Math.round(x0)}px,${Math.round(Y)}px)`; sayEl.style.setProperty('--tail', clamp(cx - x0 - bubble.w / 2, -bubble.w / 2 + 12, bubble.w / 2 - 12) + 'px');
     if (bubble.t <= 0) sayEl.style.visibility = 'hidden';
@@ -6085,7 +6176,7 @@ function fillCraft() {
     const h = document.createElement('p'), done = ch.steps.filter(s => !locked(s[2])).length; h.className = 'lab'; h.textContent = `${ch.name}, ${done}/${ch.steps.length}`; box.append(h);
     const upto = Math.min(ch.steps.length, ch.steps.findIndex(s => locked(s[2])) + 1 || ch.steps.length);
     for (const [a, b, r] of ch.steps.slice(0, upto)) {
-      const row = document.createElement('div'), ok = !locked(r), name = document.createElement('span'); row.className = 'recipe'; name.textContent = ok ? ITEMS[r].name : locked(a) ? 'сначала предыдущий этап' : 'чего-то не хватает';
+      const row = document.createElement('div'), ok = !locked(r), name = document.createElement('span'); row.className = 'recipe'; name.textContent = ok ? ITEMS[r].name : locked(a) ? PAID[a] ? 'деталь продаётся в лавке' : 'сначала предыдущий этап' : 'чего-то не хватает';
       row.append(cell(a, !locked(a)), sign('+'), cell(b, ok), sign('='), cell(r, ok, 'out'), name); box.append(row);
     }
     if (upto < ch.steps.length) { const m = document.createElement('p'), k = ch.steps.length - upto; m.className = 'hint'; m.textContent = `и дальше ещё ${k} ${k === 1 ? 'этап' : k < 5 ? 'этапа' : 'этапов'}`; box.append(m); }
@@ -6359,6 +6450,9 @@ const COMBO_ACH = {
   'baby+popper': 'Первый день рождения', 'chili+water': 'Живой чайник', 'balloon+gum': 'Липкий полёт', 'skate+spring': 'Трюк «ой»', 'alarm+hammer': 'Доктор будильников', 'leash+rocket': 'Кто кого выгулял', 'glider+vacuum': 'Пылесос авиалинии', 'dice+wand': 'Чистое везение', 'baby+pillow': 'Тс-с', 'battery+guitar': 'Акустика в шоке', 'duck+telescope': 'Планета Кря', 'gold+umbrella': 'Золотой дождь, а я под зонтом', 'boomerang+melon': 'Нарезка с возвратом', 'mask+radio': 'Ночной эфир', 'book+key': 'Не читай чужое', 'baby+chili': 'Весь в папу',
 };
 const FEATS = {
+  desk: ['Сбежал из игры', 'Выпустить слайма поверх экрана', 'house'],
+  hunt: ['Охотница', 'Подразнить Трубу курсором, пока она не прыгнет', 'fish'], gear1: ['Серьёзный инструмент', 'Купить вещь для крафта', 'hammer'], gearAll: ['Полный набор', 'Купить все вещи для крафта', 'key'],
+  ...Object.fromEntries(Object.entries(FUN).map(([k, f]) => ['fun:' + k, [f.ach, `Купить в лавке: ${f.name.toLowerCase()}`, f.icon]])), ...Object.fromEntries(Object.entries(TRICKS).map(([k, f]) => ['trick:' + k, [f.ach, `Научить слайма трюку: ${f.name.toLowerCase()}`, f.icon]])),
   chessClone: ['Сам себе соперник', 'Досмотреть шахматы слайма с клоном', 'chessbox'], 'cwin:chess': ['Обыграл сам себя', 'Слайм выиграл у клона в шахматы', 'cKw'], 'close:chess': ['Ученик превзошёл', 'Слайм проиграл клону в шахматы', 'cKb'], ctie: ['Мы же одно', 'Ничья слайма с клоном в шахматах', 'cPw'],
   'cwin:ball': ['Подача навылет', 'Слайм выиграл у клона в мяч', 'ball'], 'close:ball': ['Солнце в глаза', 'Слайм проиграл клону в мяч', 'sweat'],
   puz1: ['Мат в два', 'Решить шахматную задачу', 'cQw'], puz10: ['Задачник', 'Решить 10 задач дня', 'cNw'],
@@ -6429,7 +6523,7 @@ canvas.addEventListener('pointerdown', e => {
     if (it.state === 'held') onRob(); else if (it.state === 'act') setAct(null);
     dragItem(it, e); it.born = time + .9; canvas.setPointerCapture(e.pointerId); return;
   }
-  if (Math.abs(ptr.x - room.lampX) < 13 && Math.abs(ptr.y - FLOOR + 54) < 12) { feat('lamp'); lampTap(); room.lamp = !room.lamp; sfx(1300, .04, 'square', .08); return; }
+  if (lampHere(ptr.x, ptr.y)) { feat('lamp'); lampTap(); room.lamp = !room.lamp; sfx(1300, .04, 'square', .08); return; }
   if (!inside(ptr.x, ptr.y)) return;
   canvas.setPointerCapture(e.pointerId);
   Object.assign(ptr, { held: true, id: e.pointerId, tx: ptr.x, ty: ptr.y, tvx: 0, tvy: 0, moved: 0, downAt: performance.now(), sx: ptr.x, sy: ptr.y, told: false });
@@ -6437,19 +6531,20 @@ canvas.addEventListener('pointerdown', e => {
   for (let i = 0; i < N; i++) { grabX[i] = x[i] - ptr.x; grabY[i] = y[i] - ptr.y; sum += grabW[i] = Math.exp(-(grabX[i] ** 2 + grabY[i] ** 2) / 160) + 1e-4; }
   for (let i = 0; i < N; i++) grabW[i] = Math.min(1.5, grabW[i] * N * .32 / sum);
 });
-addEventListener('pointermove', e => {
+addEventListener('pointermove', onMove);
+function onMove(e) {
   if ((ptr.held || ptr.item || ptr.clone) && e.pointerId !== ptr.id) return;
   const ox = ptr.x, oy = ptr.y; track(e);
   if (ptr.held) { ptr.moved = Math.max(ptr.moved, Math.hypot(ptr.x - ptr.sx, ptr.y - ptr.sy)); if (ptr.moved > 2 && !ptr.told) { ptr.told = true; onGrab(); } }
   else if (ptr.item || ptr.clone) ptr.moved += Math.hypot(ptr.x - ox, ptr.y - oy);
   else if (e.target === canvas && inside(ptr.x, ptr.y)) onPet(Math.min(8, Math.hypot(ptr.x - ox, ptr.y - oy)));
-});
+}
 function release(e) {
   if (e.pointerId !== ptr.id) return;
   if (ptr.clone) dropClone();
   else if (ptr.item) {
     const it = ptr.item; ptr.item = null; document.body.classList.remove('dragging');
-    const over = e.type === 'pointerup' && document.elementFromPoint(e.clientX, e.clientY)?.closest('#dock');   // вернул в меню или в корзину
+    const over = e.type === 'pointerup' && document.elementFromPoint(e.clientX, e.clientY)?.closest('#dock') && !desk;   // вернул в меню или в корзину
     if (over && !(ptr.fromBar && ptr.moved < 4)) { ptr.fromBar = false; ptr.id = null; discard(it); return; }
     it.state = 'loose'; it.cool = 0; it.thrown = 2.5;
     it.vx = clamp(it.vx, -380, 380); it.vy = clamp(it.vy, -380, 380); const near = cloneAt(ptr.x, ptr.y);
@@ -6463,7 +6558,7 @@ function release(e) {
   if (e.pointerType !== 'mouse') setTimeout(() => { if (!ptr.held && !ptr.item) ptr.seen = false; }, 1500);
 }
 canvas.addEventListener('dblclick', e => {   // двойной щелчок в воздухе: зовёт прокатиться на курсоре
-  track(e); if (ptr.held || ptr.item || ctl.hidden || actKind === 'ref' || cloneAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y) || Math.abs(ptr.x - room.lampX) < 13 && Math.abs(ptr.y - FLOOR + 54) < 12) return;
+  track(e); if (ptr.held || ptr.item || ctl.hidden || actKind === 'ref' || cloneAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y) || lampHere(ptr.x, ptr.y)) return;
   setAct(rideCursor(12), 'катается на курсоре', held ? 'item' : 'cursor');
 });
 for (const t of ['pointerup', 'pointercancel']) addEventListener(t, release);
@@ -6514,7 +6609,7 @@ function refreshBar() {
   document.getElementById('combos').textContent = `сочетания ${COMBO_KEYS.filter(k => mem.tricks.has('combo:' + k)).length}/${COMBO_KEYS.length} · крафт ${craftCount()}/${CRAFTED.length}`; $('scenes').title = `Достижения: ${gotAch.size}/${ACH.length}`;
   for (const [id, { b, n }] of Object.entries(slots)) {
     const a = ITEMS[id].acts, k = a.filter(q => mem.tricks.has(q.key)).length; n.textContent = `${k}/${a.length}`;
-    const no = locked(id); b.classList.toggle('locked', no); b.title = no ? 'Ещё не собрано. Нажми, он подскажет' : ITEMS[id].name; if (no) { n.textContent = '?'; b.setAttribute('aria-label', 'Закрытая вещь, её надо собрать'); continue; }
+    const no = locked(id); b.classList.toggle('locked', no); b.classList.toggle('paid', no && !!PAID[id]); b.title = no ? PAID[id] ? `${ITEMS[id].name}: ${PAID[id]} ${bulkWord(PAID[id])} в лавке` : 'Ещё не собрано. Нажми, он подскажет' : ITEMS[id].name; if (no) { n.textContent = PAID[id] || '?'; b.setAttribute('aria-label', PAID[id] ? `${ITEMS[id].name}, купить за ${PAID[id]}` : 'Закрытая вещь, её надо собрать'); continue; }
     b.setAttribute('aria-label', `${ITEMS[id].name}, открыто действий: ${k} из ${a.length}`);
   }
 }
@@ -6531,18 +6626,60 @@ function advance(dt) {
   think(dt); stepFx(dt);
   const h = held && held.id; if (h !== shownHeld) { if (shownHeld) slots[shownHeld].b.classList.remove('held'); if (h) slots[h].b.classList.add('held'); markPairs(); shownHeld = h; }
 }
-function frame(now) {
+let loop = 0;
+function frame(now, my) {
   const dt = clamp((now - last) / 1000 || 1 / 60, .001, .05); last = now;
   advance(dt * ctl.slow); draw(); drawPortrait(); drawFoe(dt);
   canvas.style.cursor = ctl.curHide ? 'none' : ctl.tap ? 'pointer' : ptr.held || ptr.item || ptr.clone ? 'grabbing' : ptr.seen && (cloneAt(ptr.x, ptr.y) || palAt(ptr.x, ptr.y) || petAt(ptr.x, ptr.y) || giftAt(ptr.x, ptr.y) || bedAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y)) ? 'grab' : 'default';
-  requestAnimationFrame(frame);
+  (pip || window).requestAnimationFrame(t => { if (my === loop) frame(t, my); });
 }
+function startLoop() { const my = ++loop; (pip || window).requestAnimationFrame(t => { if (my === loop) frame(t, my); }); }
 showPage(0); if (PLACES[mem.place] && (mem.place !== 'space' || has('craft:ship'))) room.place = mem.place; refreshWhere(); restoreClone(mem.clone); refreshGrowth(); checkHats(true); refreshBar(); { const h = new Date().getHours(); if (h < 5) setTimeout(() => feat('night'), 4000); }
 addEventListener('keydown', e => { if (e.code === 'Space' && ctl.tap && (e.target === document.body || e.target === canvas)) { e.preventDefault(); if (!e.repeat) ctl.tap(target().x, target().y); } });
  resize(); addEventListener('resize', resize);
 spawnBody(W / 2, FLOOR * .4);
 setTimeout(() => line(mem.met ? 'again' : 'hello'), 1400); if (!opts.name) setTimeout(() => line('noname'), 5500); remember();
-requestAnimationFrame(frame);
+startLoop();
+</script>
+<script>
+'use strict';
+/* Слайм вне игры. free: прозрачный слой поверх экрана, его держит программа для Mac или Android.
+   mini: маленькое окошко поверх других окон, его умеет Chrome на компьютере */
+const host = window.webkit?.messageHandlers?.slime ? m => window.webkit.messageHandlers.slime.postMessage(m) : window.SlimeApp ? m => window.SlimeApp.post(m) : null;
+const canPip = () => 'documentPictureInPicture' in window;
+const DESK_OFF = ['достаёт реквизит', 'вспоминает сцену', 'предлагает партию', 'залезает на пуфик', 'смотрит в окно', 'любуется обновкой', 'болтает с соседом', 'играет с клоном', 'ухаживает за грядкой', 'радуется празднику', 'зовёт гулять', 'гоняется за бабочкой', 'смотрит на город', 'прыгает по Луне', 'щёлкает лампой', 'что-то мастерит сам', 'играет с клоном в шахматы'];
+const deskFree = () => desk === 'free';
+function enterDesk(mode = 'free') {
+  if (desk || gameOn || cup) return false; document.querySelectorAll('dialog[open]').forEach(d => d.close()); setAct(null); if (room.place !== 'room') switchPlace('room'); desk = mode; document.documentElement.classList.toggle('desk', mode === 'free'); for (const it of items) it.vx = it.vy = 0; resize(); feat('desk'); speak(mode === 'free' ? 'ого. тут просторно' : 'уютно. как в аквариуме', 2.2); return true;
+}
+function leaveDesk() { if (!desk) return; setAct(null); desk = ''; document.documentElement.classList.remove('desk'); resize(); speak('я дома!', 1.8); remember(); }
+/* Программа сообщает, где мышь, а в ответ узнаёт, ловить ли нажатие или пропустить его к другим окнам */
+function deskMouse(X, Y) { X /= P; Y /= P; if (Math.hypot(X - ptr.x, Y - ptr.y) > .5 && !ptr.held && !ptr.item && !ptr.clone) { ptr.movedAt = time; ptr.x = X; ptr.y = Y; } ptr.seen = true; return !!(ptr.held || ptr.item || ptr.clone || !ctl.hidden && inside(X, Y) || itemAt(X, Y) || cloneAt(X, Y) || petAt(X, Y)); }
+function deskGive(id) { const it = fetchFromBar(id); if (it) { it.state = 'loose'; serve(it); } }
+
+const pipParts = ['c', 'say', 'tags', 'cap'];
+async function openPip() {
+  if (desk || gameOn || cup) return; let w; try { w = await documentPictureInPicture.requestWindow({ width: 340, height: 320 }); } catch { speak('браузер не пустил. попробуй ещё раз', 2.4); return; }
+  document.querySelectorAll('style, link[rel=stylesheet]').forEach(s => w.document.head.append(s.cloneNode(true))); w.document.title = opts.name || 'Слайм'; const mark = document.createComment('c'); canvas.before(mark); pipParts.forEach(id => w.document.body.append(document.getElementById(id) || ''));
+  pip = w; $('away').hidden = false; if (!enterDesk('mini')) desk = 'mini'; w.addEventListener('pointermove', onMove); for (const t of ['pointerup', 'pointercancel']) w.addEventListener(t, release); w.document.documentElement.addEventListener('pointerleave', () => { if (!ptr.held && !ptr.item) ptr.seen = false; }); w.addEventListener('resize', resize); startLoop();
+  w.addEventListener('pagehide', () => { pipParts.map(id => w.document.getElementById(id)).filter(Boolean).reverse().forEach(el => mark.after(el)); mark.remove(); pip = null; $('away').hidden = true; leaveDesk(); startLoop(); }, { once: true });
+}
+$('deskGo').addEventListener('click', () => { dlg.close(); if (host) host('desk'); else openPip(); });
+$('awayBack').addEventListener('click', () => { if (pip) pip.close(); });
+
+/* Установка с сайта. Игра целиком лежит в памяти телефона, интернет нужен только для обновлений */
+let askInstall = null; const standalone = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+function fillApp() {
+  $('deskGo').hidden = !host && !canPip(); $('deskHint').textContent = host ? window.SlimeApp ? 'Слайм выйдет поверх других приложений. Вернуть его можно через уведомление или значок игры.' : 'Слайм выйдет поверх других окон. Вернуть его можно через значок слайма в верхней строке экрана.' : canPip() ? 'Слайм переедет в маленькое окошко поверх других окон. Закрой его, и он вернётся.' : 'Поверх экрана слайм выходит в Chrome на компьютере и в программе для Mac. На телефоне для этого нужно приложение APK.';
+  const phone = /android/i.test(navigator.userAgent) ? 'Меню браузера (три точки), потом «Установить приложение».' : /iphone|ipad/i.test(navigator.userAgent) ? 'Кнопка «Поделиться», потом «На экран Домой».' : 'В Chrome значок установки стоит справа в адресной строке.'; $('installGo').hidden = !askInstall; $('installHint').textContent = host || standalone() ? 'Игра уже установлена и работает без интернета.' : location.protocol !== 'https:' ? 'Поставить игру на телефон можно с сайта. После этого она работает без интернета.' : `После установки игра работает без интернета. ${askInstall ? '' : phone}`;
+}
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); askInstall = e; fillApp(); }); addEventListener('appinstalled', () => { askInstall = null; fillApp(); });
+$('installGo').addEventListener('click', async () => { if (!askInstall) return; askInstall.prompt(); await askInstall.userChoice; askInstall = null; fillApp(); });
+$('gear').addEventListener('click', fillApp); fillApp();
+if (!host && /^https?:$/.test(location.protocol)) {
+  const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'app.webmanifest'; document.head.append(l);
+  if ('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => { /* без установки тоже играется */ });
+}
 </script>
 </body>
 </html>

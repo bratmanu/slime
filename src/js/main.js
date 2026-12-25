@@ -16,7 +16,7 @@ canvas.addEventListener('pointerdown', e => {
     if (it.state === 'held') onRob(); else if (it.state === 'act') setAct(null);
     dragItem(it, e); it.born = time + .9; canvas.setPointerCapture(e.pointerId); return;
   }
-  if (Math.abs(ptr.x - room.lampX) < 13 && Math.abs(ptr.y - FLOOR + 54) < 12) { feat('lamp'); lampTap(); room.lamp = !room.lamp; sfx(1300, .04, 'square', .08); return; }
+  if (lampHere(ptr.x, ptr.y)) { feat('lamp'); lampTap(); room.lamp = !room.lamp; sfx(1300, .04, 'square', .08); return; }
   if (!inside(ptr.x, ptr.y)) return;
   canvas.setPointerCapture(e.pointerId);
   Object.assign(ptr, { held: true, id: e.pointerId, tx: ptr.x, ty: ptr.y, tvx: 0, tvy: 0, moved: 0, downAt: performance.now(), sx: ptr.x, sy: ptr.y, told: false });
@@ -24,19 +24,20 @@ canvas.addEventListener('pointerdown', e => {
   for (let i = 0; i < N; i++) { grabX[i] = x[i] - ptr.x; grabY[i] = y[i] - ptr.y; sum += grabW[i] = Math.exp(-(grabX[i] ** 2 + grabY[i] ** 2) / 160) + 1e-4; }
   for (let i = 0; i < N; i++) grabW[i] = Math.min(1.5, grabW[i] * N * .32 / sum);
 });
-addEventListener('pointermove', e => {
+addEventListener('pointermove', onMove);
+function onMove(e) {
   if ((ptr.held || ptr.item || ptr.clone) && e.pointerId !== ptr.id) return;
   const ox = ptr.x, oy = ptr.y; track(e);
   if (ptr.held) { ptr.moved = Math.max(ptr.moved, Math.hypot(ptr.x - ptr.sx, ptr.y - ptr.sy)); if (ptr.moved > 2 && !ptr.told) { ptr.told = true; onGrab(); } }
   else if (ptr.item || ptr.clone) ptr.moved += Math.hypot(ptr.x - ox, ptr.y - oy);
   else if (e.target === canvas && inside(ptr.x, ptr.y)) onPet(Math.min(8, Math.hypot(ptr.x - ox, ptr.y - oy)));
-});
+}
 function release(e) {
   if (e.pointerId !== ptr.id) return;
   if (ptr.clone) dropClone();
   else if (ptr.item) {
     const it = ptr.item; ptr.item = null; document.body.classList.remove('dragging');
-    const over = e.type === 'pointerup' && document.elementFromPoint(e.clientX, e.clientY)?.closest('#dock');   // вернул в меню или в корзину
+    const over = e.type === 'pointerup' && document.elementFromPoint(e.clientX, e.clientY)?.closest('#dock') && !desk;   // вернул в меню или в корзину
     if (over && !(ptr.fromBar && ptr.moved < 4)) { ptr.fromBar = false; ptr.id = null; discard(it); return; }
     it.state = 'loose'; it.cool = 0; it.thrown = 2.5;
     it.vx = clamp(it.vx, -380, 380); it.vy = clamp(it.vy, -380, 380); const near = cloneAt(ptr.x, ptr.y);
@@ -50,7 +51,7 @@ function release(e) {
   if (e.pointerType !== 'mouse') setTimeout(() => { if (!ptr.held && !ptr.item) ptr.seen = false; }, 1500);
 }
 canvas.addEventListener('dblclick', e => {   // двойной щелчок в воздухе: зовёт прокатиться на курсоре
-  track(e); if (ptr.held || ptr.item || ctl.hidden || actKind === 'ref' || cloneAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y) || Math.abs(ptr.x - room.lampX) < 13 && Math.abs(ptr.y - FLOOR + 54) < 12) return;
+  track(e); if (ptr.held || ptr.item || ctl.hidden || actKind === 'ref' || cloneAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y) || lampHere(ptr.x, ptr.y)) return;
   setAct(rideCursor(12), 'катается на курсоре', held ? 'item' : 'cursor');
 });
 for (const t of ['pointerup', 'pointercancel']) addEventListener(t, release);
@@ -101,7 +102,7 @@ function refreshBar() {
   document.getElementById('combos').textContent = `сочетания ${COMBO_KEYS.filter(k => mem.tricks.has('combo:' + k)).length}/${COMBO_KEYS.length} · крафт ${craftCount()}/${CRAFTED.length}`; $('scenes').title = `Достижения: ${gotAch.size}/${ACH.length}`;
   for (const [id, { b, n }] of Object.entries(slots)) {
     const a = ITEMS[id].acts, k = a.filter(q => mem.tricks.has(q.key)).length; n.textContent = `${k}/${a.length}`;
-    const no = locked(id); b.classList.toggle('locked', no); b.title = no ? 'Ещё не собрано. Нажми, он подскажет' : ITEMS[id].name; if (no) { n.textContent = '?'; b.setAttribute('aria-label', 'Закрытая вещь, её надо собрать'); continue; }
+    const no = locked(id); b.classList.toggle('locked', no); b.classList.toggle('paid', no && !!PAID[id]); b.title = no ? PAID[id] ? `${ITEMS[id].name}: ${PAID[id]} ${bulkWord(PAID[id])} в лавке` : 'Ещё не собрано. Нажми, он подскажет' : ITEMS[id].name; if (no) { n.textContent = PAID[id] || '?'; b.setAttribute('aria-label', PAID[id] ? `${ITEMS[id].name}, купить за ${PAID[id]}` : 'Закрытая вещь, её надо собрать'); continue; }
     b.setAttribute('aria-label', `${ITEMS[id].name}, открыто действий: ${k} из ${a.length}`);
   }
 }
@@ -118,15 +119,17 @@ function advance(dt) {
   think(dt); stepFx(dt);
   const h = held && held.id; if (h !== shownHeld) { if (shownHeld) slots[shownHeld].b.classList.remove('held'); if (h) slots[h].b.classList.add('held'); markPairs(); shownHeld = h; }
 }
-function frame(now) {
+let loop = 0;
+function frame(now, my) {
   const dt = clamp((now - last) / 1000 || 1 / 60, .001, .05); last = now;
   advance(dt * ctl.slow); draw(); drawPortrait(); drawFoe(dt);
   canvas.style.cursor = ctl.curHide ? 'none' : ctl.tap ? 'pointer' : ptr.held || ptr.item || ptr.clone ? 'grabbing' : ptr.seen && (cloneAt(ptr.x, ptr.y) || palAt(ptr.x, ptr.y) || petAt(ptr.x, ptr.y) || giftAt(ptr.x, ptr.y) || bedAt(ptr.x, ptr.y) || inside(ptr.x, ptr.y) || itemAt(ptr.x, ptr.y)) ? 'grab' : 'default';
-  requestAnimationFrame(frame);
+  (pip || window).requestAnimationFrame(t => { if (my === loop) frame(t, my); });
 }
+function startLoop() { const my = ++loop; (pip || window).requestAnimationFrame(t => { if (my === loop) frame(t, my); }); }
 showPage(0); if (PLACES[mem.place] && (mem.place !== 'space' || has('craft:ship'))) room.place = mem.place; refreshWhere(); restoreClone(mem.clone); refreshGrowth(); checkHats(true); refreshBar(); { const h = new Date().getHours(); if (h < 5) setTimeout(() => feat('night'), 4000); }
 addEventListener('keydown', e => { if (e.code === 'Space' && ctl.tap && (e.target === document.body || e.target === canvas)) { e.preventDefault(); if (!e.repeat) ctl.tap(target().x, target().y); } });
  resize(); addEventListener('resize', resize);
 spawnBody(W / 2, FLOOR * .4);
 setTimeout(() => line(mem.met ? 'again' : 'hello'), 1400); if (!opts.name) setTimeout(() => line('noname'), 5500); remember();
-requestAnimationFrame(frame);
+startLoop();

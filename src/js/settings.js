@@ -86,7 +86,7 @@ function fillCraft() {
     const h = document.createElement('p'), done = ch.steps.filter(s => !locked(s[2])).length; h.className = 'lab'; h.textContent = `${ch.name}, ${done}/${ch.steps.length}`; box.append(h);
     const upto = Math.min(ch.steps.length, ch.steps.findIndex(s => locked(s[2])) + 1 || ch.steps.length);
     for (const [a, b, r] of ch.steps.slice(0, upto)) {
-      const row = document.createElement('div'), ok = !locked(r), name = document.createElement('span'); row.className = 'recipe'; name.textContent = ok ? ITEMS[r].name : locked(a) ? 'сначала предыдущий этап' : 'чего-то не хватает';
+      const row = document.createElement('div'), ok = !locked(r), name = document.createElement('span'); row.className = 'recipe'; name.textContent = ok ? ITEMS[r].name : locked(a) ? PAID[a] ? 'деталь продаётся в лавке' : 'сначала предыдущий этап' : 'чего-то не хватает';
       row.append(cell(a, !locked(a)), sign('+'), cell(b, ok), sign('='), cell(r, ok, 'out'), name); box.append(row);
     }
     if (upto < ch.steps.length) { const m = document.createElement('p'), k = ch.steps.length - upto; m.className = 'hint'; m.textContent = `и дальше ещё ${k} ${k === 1 ? 'этап' : k < 5 ? 'этапа' : 'этапов'}`; box.append(m); }

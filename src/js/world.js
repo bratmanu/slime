@@ -7,9 +7,12 @@ function layout() {
   plats[0] = { x0: 6, x1: 6 + pw, y: FLOOR - 11, on: false };                                   // пуфик
   const sw = Math.min(40, W * .26), sx = Math.round(W * .6);
   plats[1] = { x0: sx, x1: sx + sw, y: FLOOR - 50, on: false };                                 // полка
+  if (desk === 'free') for (const p of plats) p.y = FLOOR;   // поверх экрана мебели нет
   room.lampX = W - 13;
-  room.win.x = Math.round(W * .3 - 22); room.win.y = Math.max(Math.ceil(document.getElementById('now').getBoundingClientRect().bottom / P) + 7, FLOOR - 108);
+  room.win.x = Math.round(W * .3 - 22); room.win.y = desk ? Math.max(4, FLOOR - 82) : Math.max(Math.ceil(document.getElementById('now').getBoundingClientRect().bottom / P) + 7, FLOOR - 108);
 }
+
+const lampHere = (X, Y) => room.place === 'room' && desk !== 'free' && Math.abs(X - room.lampX) < 13 && Math.abs(Y - FLOOR + 54) < 12;
 
 /* ── Предметы ── */
 const items = [];
