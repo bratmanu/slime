@@ -1,6 +1,6 @@
 'use strict';
 /* Имя и настройки. Хранятся в браузере, применяются сразу. */
-const OPTS0 = { name: '', volume: 7, color: 'orange', talk: 2, jelly: 3, meters: true, hat: '', music: 6, voice: 'bulk' };
+const OPTS0 = { name: '', volume: 7, color: 'orange', talk: 2, jelly: 3, meters: true, hat: '', music: 6, voice: 'bulk', folded: false };
 const opts = { ...OPTS0 };
 try { Object.assign(opts, JSON.parse(localStorage.getItem('slime-settings') || '{}')); } catch { /* останутся обычные */ }
 function saveOpts() { try { localStorage.setItem('slime-settings', JSON.stringify(opts)); } catch { /* только до закрытия */ } }
@@ -39,6 +39,13 @@ function rename(v) {
   if (v) { feat('named'); feel({ joy: .15, trust: .05 }); emote('heart', 3); line('named'); } else speak('снова просто слайм');
 }
 function openSettings(focusName) { showTab(!focusName && newHats.size ? 'Hats' : 'Look'); fillForm(); applyOpts(); disarm(); dlg.showModal(); if (focusName) nameIn.select(); else $('dlgClose').focus(); sfx(440, .08, 'square', .07, 660); }
+/* Верхнее меню прячется под одну кнопку. Прыгает только само меню, комната не перестраивается */
+function foldMenu(on, quiet) {
+  const root = document.documentElement; if (!quiet) { root.classList.add('foldy'); $('fold').offsetWidth; }
+  root.classList.toggle('folded', on); $('fold').setAttribute('aria-expanded', String(!on)); $('fold').setAttribute('aria-label', on ? 'Показать меню' : 'Скрыть меню');
+  if (quiet) return; opts.folded = on; saveOpts(); sfx(on ? 620 : 380, .16, 'triangle', .1, on ? 300 : 760);
+}
+foldMenu(!!opts.folded, true); $('fold').addEventListener('click', () => { wakeAudio(); foldMenu(!opts.folded); });
 $('name').addEventListener('click', () => { wakeAudio(); openSettings(true); });
 $('gear').addEventListener('click', () => { wakeAudio(); openSettings(false); });
 $('dlgClose').addEventListener('click', () => dlg.close());

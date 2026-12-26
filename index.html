@@ -230,6 +230,21 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
 #away { position: fixed; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; text-align: center; font-size: 16px; } #away[hidden] { display: none; }
 .desk, .desk body { background: transparent !important; } .desk #now, .desk #corner, .desk #dock, .desk #toast, .desk #score { display: none !important; }
 #deskGo[hidden], #installGo[hidden] { display: none; }
+
+/* Верхнее меню: слева улетает за край, справа складывается под кнопку. По очереди, с лёгкой отдачей */
+#corner { pointer-events: none; } #corner button { pointer-events: auto; }
+#fold { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 8px; background: var(--ink); color: var(--hot); } #fold:hover { background: #553049; }
+#fold .words { display: grid; overflow: hidden; text-align: center; } #fold .words span { grid-area: 1 / 1; } #fold .words span:last-child { translate: 0 110%; }
+#fold i { width: 12px; height: 8px; flex: none; background: currentColor; clip-path: polygon(33.4% 0, 66.6% 0, 66.6% 25%, 83.3% 25%, 83.3% 50%, 100% 50%, 100% 100%, 66.6% 100%, 66.6% 75%, 50% 75%, 33.4% 75%, 33.4% 100%, 0 100%, 0 50%, 16.7% 50%, 16.7% 25%, 33.4% 25%); }
+.folded #fold .words span:first-child { translate: 0 -110%; } .folded #fold .words span:last-child { translate: 0 0; } .folded #fold i { rotate: 180deg; }
+.folded #corner:has(.fresh) #fold::after { content: '!'; position: absolute; top: -8px; right: -8px; width: 18px; height: 18px; line-height: 18px; text-align: center; background: #e8434f; color: #fff; }
+#now > *, #corner > * { --i: 0; } #now > :nth-child(2), #corner > :nth-child(3) { --i: 1; } #now > :nth-child(3), #corner > :nth-child(4) { --i: 2; } #now > :nth-child(4), #corner > :nth-child(5) { --i: 3; } #corner > :nth-child(6) { --i: 4; }
+.folded #now > *, .folded #corner > :not(#fold) { visibility: hidden; opacity: 0; pointer-events: none; } .folded #now * { pointer-events: none; }
+.folded #now > * { translate: calc(-100% - 24px) 0; } .folded #corner > :not(#fold) { translate: 0 calc(-38px - var(--i) * 38px); scale: .8; }
+.foldy #fold .words span { transition: translate .35s cubic-bezier(.3, 1.3, .5, 1); } .foldy #fold i { transition: rotate .45s cubic-bezier(.3, 1.7, .5, 1); }
+.foldy #now > *, .foldy #corner > :not(#fold) { transition: translate .5s cubic-bezier(.25, 1.35, .45, 1), scale .5s cubic-bezier(.25, 1.35, .45, 1), opacity .22s ease-out; transition-delay: calc(var(--i) * 45ms); }
+.foldy.folded #now > *, .foldy.folded #corner > :not(#fold) { transition: translate .3s cubic-bezier(.5, 0, .8, .5), scale .3s ease-in, opacity .2s ease-in .1s, visibility 0s .42s; transition-delay: calc((4 - var(--i)) * 25ms), calc((4 - var(--i)) * 25ms), calc((4 - var(--i)) * 25ms + 100ms), .42s; }
+@media (prefers-reduced-motion: reduce) { .foldy #now > *, .foldy #corner > *, .foldy #fold .words span, .foldy #fold i { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -240,7 +255,7 @@ input[type=range]:focus-visible { outline: 3px solid #3f78d6; outline-offset: 3p
 <div id="say"></div>
 <div id="toast" role="status" hidden></div>
 <div id="cap" role="status" hidden></div><div id="tags" aria-hidden="true"></div>
-<div id="corner"><button id="bulkBtn" type="button"><span id="bulkN">0</span></button><button id="where" type="button">Комната</button><button id="gear" type="button">Настройки</button><button id="mute" type="button" aria-pressed="false">Звук вкл</button><button id="scenes" type="button">Достижения</button></div>
+<div id="corner"><button id="fold" type="button" aria-expanded="true" aria-label="Скрыть меню"><span class="words" aria-hidden="true"><span>Скрыть</span><span>Показать</span></span><i aria-hidden="true"></i></button><button id="bulkBtn" type="button"><span id="bulkN">0</span></button><button id="where" type="button">Комната</button><button id="gear" type="button">Настройки</button><button id="mute" type="button" aria-pressed="false">Звук вкл</button><button id="scenes" type="button">Достижения</button></div>
 <dialog id="show" class="win" aria-labelledby="showTitle">
   <header><h2 id="showTitle">Достижения</h2><button id="showClose" class="x" type="button" aria-label="Закрыть">×</button></header>
   <div class="rows">
@@ -6413,7 +6428,7 @@ function hatIcon(id, k) { const s = SPR[HATS[id].spr], c = document.createElemen
 <script>
 'use strict';
 /* Имя и настройки. Хранятся в браузере, применяются сразу. */
-const OPTS0 = { name: '', volume: 7, color: 'orange', talk: 2, jelly: 3, meters: true, hat: '', music: 6, voice: 'bulk' };
+const OPTS0 = { name: '', volume: 7, color: 'orange', talk: 2, jelly: 3, meters: true, hat: '', music: 6, voice: 'bulk', folded: false };
 const opts = { ...OPTS0 };
 try { Object.assign(opts, JSON.parse(localStorage.getItem('slime-settings') || '{}')); } catch { /* останутся обычные */ }
 function saveOpts() { try { localStorage.setItem('slime-settings', JSON.stringify(opts)); } catch { /* только до закрытия */ } }
@@ -6452,6 +6467,13 @@ function rename(v) {
   if (v) { feat('named'); feel({ joy: .15, trust: .05 }); emote('heart', 3); line('named'); } else speak('снова просто слайм');
 }
 function openSettings(focusName) { showTab(!focusName && newHats.size ? 'Hats' : 'Look'); fillForm(); applyOpts(); disarm(); dlg.showModal(); if (focusName) nameIn.select(); else $('dlgClose').focus(); sfx(440, .08, 'square', .07, 660); }
+/* Верхнее меню прячется под одну кнопку. Прыгает только само меню, комната не перестраивается */
+function foldMenu(on, quiet) {
+  const root = document.documentElement; if (!quiet) { root.classList.add('foldy'); $('fold').offsetWidth; }
+  root.classList.toggle('folded', on); $('fold').setAttribute('aria-expanded', String(!on)); $('fold').setAttribute('aria-label', on ? 'Показать меню' : 'Скрыть меню');
+  if (quiet) return; opts.folded = on; saveOpts(); sfx(on ? 620 : 380, .16, 'triangle', .1, on ? 300 : 760);
+}
+foldMenu(!!opts.folded, true); $('fold').addEventListener('click', () => { wakeAudio(); foldMenu(!opts.folded); });
 $('name').addEventListener('click', () => { wakeAudio(); openSettings(true); });
 $('gear').addEventListener('click', () => { wakeAudio(); openSettings(false); });
 $('dlgClose').addEventListener('click', () => dlg.close());
